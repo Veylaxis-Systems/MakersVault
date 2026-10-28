@@ -1,0 +1,8 @@
+{
+  "type": "machine", "name": "Fixture Orca base", "from": "system",
+  "instantiation": "false", "printer_technology": "FFF", "printer_structure": "corexy",
+  "printable_area": ["-110x-100", "110x-100", "110x100", "-110x100"],
+  "printable_height": "250", "bed_exclude_area": [], "nozzle_diameter": ["0.4"],
+  "access_code": "fixture-private-access", "machine_start_gcode": "fixture-private-script",
+  "bed_custom_model": "/fixture-private/model.stl"
+}

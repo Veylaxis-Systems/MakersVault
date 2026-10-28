@@ -35,6 +35,8 @@ type Pick = printerpreset.Selection
 // only through private anonymous stdin to the exact self executable, never JSON
 // decoded directly into this public type or through protocol arguments.
 type Request struct {
+	AdapterID string              `json:"-"` // only adapter-* operations; empty for the original Bambu operations
+	Bundle    string              `json:"-"` // exact locally chosen vendor-index basename
 	Operation string              `json:"-"` // native-locations, accounts, list, manifest, location, discover, select or project
 	Root      string              `json:"-"`
 	Account   string              `json:"-"` // location/discover/select; empty explicitly means system-only
@@ -43,13 +45,14 @@ type Request struct {
 }
 
 type Response struct {
-	Locations  []presetfiles.BambuLocation     `json:"-"`                   // paths use only the distinct private envelope
-	Accounts   *presetfiles.AccountChoices     `json:"accounts,omitempty"`  // LOCAL-ONLY names, never an import payload
-	Names      []string                        `json:"names,omitempty"`     // local-only listing; never import payload
-	Manifest   *presetfiles.BambuManifest      `json:"manifest,omitempty"`  // local-only index, not selectable printers
-	Location   *presetfiles.LocationInspection `json:"location,omitempty"`  // local-only, no root/account identity
-	Discovery  *presetfiles.BambuDiscovery     `json:"discovery,omitempty"` // local choices, not import payload
-	Candidates []printerpreset.Candidate       `json:"candidates,omitempty"`
+	AdapterDiscovery *presetfiles.AdapterDiscovery   `json:"adapter_discovery,omitempty"`
+	Locations        []presetfiles.BambuLocation     `json:"-"`                   // paths use only the distinct private envelope
+	Accounts         *presetfiles.AccountChoices     `json:"accounts,omitempty"`  // LOCAL-ONLY names, never an import payload
+	Names            []string                        `json:"names,omitempty"`     // local-only listing; never import payload
+	Manifest         *presetfiles.BambuManifest      `json:"manifest,omitempty"`  // local-only index, not selectable printers
+	Location         *presetfiles.LocationInspection `json:"location,omitempty"`  // local-only, no root/account identity
+	Discovery        *presetfiles.BambuDiscovery     `json:"discovery,omitempty"` // local choices, not import payload
+	Candidates       []printerpreset.Candidate       `json:"candidates,omitempty"`
 }
 
 type wireInput struct {
@@ -58,6 +61,8 @@ type wireInput struct {
 	Source printerpreset.Source
 }
 type wireRequest struct {
+	AdapterID string
+	Bundle    string
 	Version   int
 	Operation string
 	Root      string
@@ -88,6 +93,12 @@ func boundedText(text string, maximum int, empty bool) bool {
 
 func validateRequest(req wireRequest) bool {
 	if req.Version != 1 {
+		return false
+	}
+	if strings.HasPrefix(req.Operation, "adapter-") {
+		return validateAdapterRequest(req)
+	}
+	if req.AdapterID != "" || req.Bundle != "" {
 		return false
 	}
 	if req.Operation == "native-locations" {
@@ -145,7 +156,7 @@ func marshalRequest(req Request) ([]byte, wireRequest, error) {
 	if len(req.Inputs) > 2 || len(req.Picks) > MaxSelected {
 		return nil, wireRequest{}, Code("worker_request_limit")
 	}
-	wire := wireRequest{Version: 1, Operation: req.Operation, Root: req.Root, Account: req.Account, Picks: req.Picks}
+	wire := wireRequest{Version: 1, Operation: req.Operation, Root: req.Root, Account: req.Account, Picks: req.Picks, AdapterID: req.AdapterID, Bundle: req.Bundle}
 	for _, input := range req.Inputs {
 		wire.Inputs = append(wire.Inputs, wireInput{input.Root, input.Files, input.Source})
 	}
@@ -255,6 +266,9 @@ func init() {
 		unsupported_source_schema unsupported_include unsupported_user_version source_hint_unavailable`) {
 		scanCodes[Code(code)] = true
 	}
+	for _, code := range strings.Fields(`invalid_ini ini_budget_exceeded invalid_ini_section ambiguous_ini_section invalid_ini_field unsupported_source_geometry unsupported_bundle_version no_printer_presets invalid_inheritance preset_count_exceeded`) {
+		scanCodes[Code(code)] = true
+	}
 }
 
 func safeCode(err error) Code {
@@ -279,10 +293,16 @@ func decodeResponse(data []byte, request wireRequest) (Response, error) {
 		return Response{}, Code("worker_response_invalid")
 	}
 	if result.Code != "" {
-		if !scanCodes[result.Code] || len(result.Locations) != 0 || len(result.Response.Names) != 0 || len(result.Response.Candidates) != 0 || result.Response.Manifest != nil || result.Response.Location != nil || result.Response.Discovery != nil || result.Response.Accounts != nil {
+		if !scanCodes[result.Code] || result.Response.AdapterDiscovery != nil || len(result.Locations) != 0 || len(result.Response.Names) != 0 || len(result.Response.Candidates) != 0 || result.Response.Manifest != nil || result.Response.Location != nil || result.Response.Discovery != nil || result.Response.Accounts != nil {
 			return Response{}, Code("worker_response_invalid")
 		}
 		return Response{}, result.Code
+	}
+	if strings.HasPrefix(request.Operation, "adapter-") {
+		return decodeAdapterResponse(result, request)
+	}
+	if result.Response.AdapterDiscovery != nil {
+		return Response{}, Code("worker_response_invalid")
 	}
 	if request.Operation == "native-locations" {
 		if runtime.GOOS != "windows" || !validNativeLocations(result.Locations) ||
@@ -379,7 +399,9 @@ func Serve(input io.Reader, output io.Writer) int {
 	} else {
 		ctx, cancel := context.WithTimeout(context.Background(), printerpreset.MaxDuration)
 		defer cancel()
-		if request.Operation == "native-locations" {
+		if strings.HasPrefix(request.Operation, "adapter-") {
+			result.Response, err = serveAdapter(ctx, request)
+		} else if request.Operation == "native-locations" {
 			if runtime.GOOS != "windows" {
 				err = presetfiles.Code("source_platform_unsupported")
 			} else {

@@ -148,6 +148,17 @@ func readBambuManifestBudget(ctx context.Context, dir *directory, catalog *print
 // version and machine_list name/sub_path pairs; every discarded value is still
 // checked for duplicate keys, malformed JSON, and structural budgets.
 func ParseBambuManifest(ctx context.Context, data []byte) (*BambuManifest, error) {
+	return parseJSONManifest(ctx, data, "Bambulab")
+}
+
+// ParseOrcaManifest projects a locally selected vendor index, never a Bambu
+// normalized result. Orca's filament-only bundles may omit machine_list; they
+// yield no printer choices and their filament references are never followed.
+func ParseOrcaManifest(ctx context.Context, data []byte) (*BambuManifest, error) {
+	return parseJSONManifest(ctx, data, "")
+}
+
+func parseJSONManifest(ctx context.Context, data []byte, vendor string) (*BambuManifest, error) {
 	ctx, cancel := context.WithTimeout(ctx, printerpreset.MaxDuration)
 	defer cancel()
 	if err := check(ctx); err != nil {
@@ -170,11 +181,16 @@ func ParseBambuManifest(ctx context.Context, data []byte) (*BambuManifest, error
 		return nil, Code("manifest_invalid")
 	}
 	fields := value.(map[string]any)
-	if fields["name"] != "Bambulab" {
+	name, nameOK := fields["name"].(string)
+	if !nameOK || !safeText(name) || name == "" || utf8.RuneCountInString(name) > 200 || (vendor != "" && name != vendor) {
 		return nil, Code("manifest_unsupported")
 	}
 	version, _ := fields["version"].(string)
 	entries, ok := fields["machine_list"].([]any)
+	if _, exists := fields["machine_list"]; !exists && vendor == "" {
+		entries = []any{}
+		ok = true
+	}
 	if !ok {
 		return nil, Code("manifest_invalid")
 	}

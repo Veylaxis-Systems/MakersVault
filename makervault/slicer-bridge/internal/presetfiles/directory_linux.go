@@ -126,7 +126,7 @@ func (d *directory) pathHandle(ctx context.Context, name string) (*os.File, erro
 	if err := check(ctx); err != nil {
 		return nil, err
 	}
-	if !fileName(name) {
+	if !profileFileName(name) {
 		return nil, Code("source_path_invalid")
 	}
 	file, err := openAt(d.file, name, oPath, true)

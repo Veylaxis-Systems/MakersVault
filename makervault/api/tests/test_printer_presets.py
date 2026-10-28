@@ -64,8 +64,8 @@ def vault(tmp_path):
     engine.dispose()
 
 
-def start(vault):
-    request = service.create_request(vault.engine, vault.principal, ORIGIN, "bambu")
+def start(vault, adapter_id="bambu"):
+    request = service.create_request(vault.engine, vault.principal, ORIGIN, adapter_id)
     capability = parse_qs(urlsplit(request["launch_url"]).query)["capability"][0]
     verifier = "a" * 64
     challenge = hashlib.sha256(verifier.encode()).hexdigest()
@@ -250,12 +250,35 @@ def test_polygon_work_is_bounded_before_expensive_validation():
         geometry_batch_budget([maximum, maximum])
 
 
-def test_bridge_golden_candidate_is_valid_and_preserves_imported_geometry():
-    projected = json.loads((Path(__file__).parent / "fixtures/preset-bambu-v1.json").read_text())
+@pytest.mark.parametrize("adapter_id,height", [("bambu", 250), ("orca", 250), ("prusa", 260)])
+def test_bridge_golden_candidate_is_valid_and_preserves_imported_geometry(adapter_id, height):
+    projected = json.loads((Path(__file__).parent / f"fixtures/preset-{adapter_id}-v1.json").read_text())
     assert candidate(projected) == projected
-    assert effective(projected, {})["max_height_mm"] == 250
+    assert effective(projected, {})["max_height_mm"] == height
     assert effective(projected, {"max_height_mm": 240})["max_height_mm"] == 240
-    assert projected["max_height_mm"] == 250
+    assert projected["max_height_mm"] == height
+
+
+@pytest.mark.parametrize("adapter_id", ["bambu", "orca", "prusa"])
+def test_independent_adapter_claim_and_golden_persistence(vault, adapter_id):
+    projected = json.loads((Path(__file__).parent / f"fixtures/preset-{adapter_id}-v1.json").read_text())
+    request, cap, verifier, challenge = start(vault, adapter_id)
+    claimed = service.claim(vault.engine, request["id"], cap, ORIGIN,
+        {"schema_version": 1, "adapter_id": adapter_id, "challenge": challenge})
+    service.approve(vault.engine, vault.principal, request["id"], {"matching_code": claimed["matching_code"]})
+    wrong = {**projected, "adapter_id": "orca" if adapter_id != "orca" else "prusa"}
+    with pytest.raises(HTTPException):
+        service.submit(vault.engine, request["id"], cap, ORIGIN, verifier,
+                       {"schema_version": 1, "presets": [wrong]})
+    submitted = service.submit(vault.engine, request["id"], cap, ORIGIN, verifier,
+                               {"schema_version": 1, "presets": [projected]})
+    service.commit(vault.engine, vault.principal, request["id"], {
+        "preview_digest": submitted["preview_digest"], "selections": [{
+            "index": 0, "machine_id": vault.machine_id, "label": projected["source"]["name"],
+            "preset_id": None, "expected_version": None, "overrides": {}}]})
+    stored = service.list_presets(vault.engine)["items"][0]["snapshot"]["content"]
+    assert stored["imported"] == projected
+    assert stored["effective"] == effective(projected, {})
 
 
 def test_schema18_raw_backup_represents_content_and_operational_state(vault, tmp_path):

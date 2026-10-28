@@ -225,7 +225,7 @@ func (d *directory) metadata(ctx context.Context, name string) (*os.File, error)
 	if err := check(ctx); err != nil {
 		return nil, err
 	}
-	if !fileName(name) {
+	if !profileFileName(name) {
 		return nil, Code("source_path_invalid")
 	}
 	if _, err := validateHandle(d.file, true, d.volume); err != nil {
