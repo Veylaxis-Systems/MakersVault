@@ -154,6 +154,7 @@ def test_golden_archive_is_deterministic_and_verifies(tmp_path):
     "expanded_bytes": 5248,
     "external": {"available": 0, "changed": 0, "failed": 0, "pending": 0, "records": 1, "unavailable": 1},
     "format": "makersvault-portable-vault", "format_version": 1, "members": 16, "valid": True,
+    "required_features": ["canonical-jsonl", "sha256-inventory"],
   }
 
 

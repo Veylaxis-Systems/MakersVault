@@ -1,7 +1,8 @@
 """Independent, standard-library verifier for MakersVault portable vault v1/v2.
 
-No server/database-framework imports. For v2, copy preset_contract.py alongside
-this file; both run with the Python standard library alone. V1 remains standalone.
+No server/database-framework imports. V2 presets need preset_contract.py alongside
+this file; plate-recipes-v1 also needs plate_contract.py, plate_geometry.py and
+plate_records.py. These modules use only the standard library. V1 is standalone.
 """
 
 from __future__ import annotations
@@ -44,18 +45,21 @@ CATALOGS = (
 )
 CATALOG_PATHS = tuple(f"mvault/catalogs/{name}.jsonl" for name in CATALOGS)
 PRESET_CATALOGS = ("printer-presets", "printer-preset-snapshots")
+PLATE_CATALOGS = ("plate-recipes", "plate-recipe-versions", "plate-recipe-instances")
 
 
-def catalogs_for_version(version):
+def catalogs_for_version(version, required_features=()):
   if version == 1:
     return CATALOGS
   if version == 2:
-    return CATALOGS + PRESET_CATALOGS
+    return CATALOGS + PRESET_CATALOGS + (PLATE_CATALOGS if "plate-recipes-v1" in required_features else ())
   _fail("unsupported format name or major version")
 
 
-def features_for_version(version):
-  return tuple(sorted(REQUIRED_FEATURES + (("printer-presets-v1",) if version == 2 else ())))
+def features_for_version(version, *, plates=False):
+  if plates and version != 2:
+    _fail("plate recipes require portable major version 2")
+  return tuple(sorted(REQUIRED_FEATURES + (("printer-presets-v1",) if version == 2 else ()) + (("plate-recipes-v1",) if plates else ())))
 
 MAX_HEADER_BYTES = 1 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1 * 1024 * 1024
@@ -330,17 +334,18 @@ def _validate_header(value: object) -> dict[str, object]:
     _fail("unsupported format name or major version")
   _timestamp(header["created_at"], "header.created_at")
   required = _string_array(header["required_features"], "header.required_features")
-  if tuple(required) != features_for_version(version):
-    unknown = sorted(set(required) - set(features_for_version(version)))
+  expected_features = features_for_version(version, plates="plate-recipes-v1" in required)
+  if tuple(required) != expected_features:
+    unknown = sorted(set(required) - set(expected_features))
     if unknown:
       _fail(f"unknown required feature(s): {', '.join(unknown)}")
-    _fail("header.required_features does not declare the v1 required feature set")
+    _fail("header.required_features does not declare a supported complete feature set")
   optional = _string_array(header["optional_features"], "header.optional_features")
   unknown_optional = sorted(set(optional) - set(KNOWN_OPTIONAL_FEATURES))
   if unknown_optional:
     _fail(f"unknown optional feature(s): {', '.join(unknown_optional)}")
-  if header["catalogs"] != list(catalogs_for_version(version)):
-    _fail("header.catalogs must contain the complete v1 catalog order")
+  if header["catalogs"] != list(catalogs_for_version(version, required)):
+    _fail("header.catalogs must contain the complete declared catalog order")
   source = _object(header["source"], "header.source")
   _exact_keys(source, {"makersvault_version", "schema_version"}, set(), "header.source")
   _string(source["makersvault_version"], "header.source.makersvault_version", empty=False)
@@ -366,7 +371,13 @@ def _record_keys(record: dict[str, object], required: set[str], optional: set[st
 
 def _validate_record(catalog: str, value: object, context: str) -> dict[str, object]:
   record = _object(value, context)
-  if catalog in PRESET_CATALOGS:
+  if catalog in PLATE_CATALOGS:
+    from plate_records import validate_record
+    try:
+      validate_record(catalog, record)
+    except (ValueError, TypeError, KeyError, OverflowError):
+      _fail("Invalid plate recipe catalog record")
+  elif catalog in PRESET_CATALOGS:
     from preset_contract import label, snapshot, digest
     if catalog == "printer-presets":
       _record_keys(record, {"id", "machine_id", "label", "current_version", "created_at", "updated_at", "archived_at"}, set(), context)
@@ -510,7 +521,9 @@ def _validate_record(catalog: str, value: object, context: str) -> dict[str, obj
 
 
 def _primary_key(catalog: str, record: dict[str, object]) -> str:
-  if catalog in {"folders", "machines", "artifacts", "revisions", "files", "projects", "project-relationships", *PRESET_CATALOGS}:
+  if catalog == "plate-recipe-instances":
+    return f"{record['version_id']}\x1f{record['instance_id']}"
+  if catalog in {"folders", "machines", "artifacts", "revisions", "files", "projects", "project-relationships", *PRESET_CATALOGS, *PLATE_CATALOGS}:
     return str(record["id"])
   if catalog == "project-memberships":
     return f"{record['project_id']}\x1f{record['asset_id']}"
@@ -547,6 +560,8 @@ def _get_record(db: sqlite3.Connection, catalog: str, key: object) -> dict[str, 
 
 def _validate_references(db: sqlite3.Connection) -> None:
   # Use the disk-backed catalog index; don't retain the entire vault in memory.
+  if db.execute("SELECT 1 FROM records WHERE catalog IN ('plate-recipes','plate-recipe-versions','plate-recipe-instances') LIMIT 1").fetchone():
+    _validate_plate_references(db)
   db.execute("CREATE TABLE IF NOT EXISTS preset_versions(preset_id TEXT, version INTEGER, PRIMARY KEY(preset_id,version))")
   for (raw,) in db.execute("SELECT data FROM records WHERE catalog='printer-preset-snapshots'"):
     record = json.loads(raw)
@@ -665,6 +680,35 @@ def _validate_references(db: sqlite3.Connection) -> None:
     _fail(f"archive contains unclaimed payload member {unclaimed[0]!r}")
 
 
+def _validate_plate_references(db):
+  from plate_records import check_instance_links, check_version_links
+  get = lambda catalog, key: _get_record(db, catalog, key)
+  db.execute("CREATE TABLE plate_versions(recipe_id TEXT, version INTEGER, PRIMARY KEY(recipe_id,version))")
+  db.execute("CREATE TABLE plate_instances(version_id TEXT, instance_id TEXT, PRIMARY KEY(version_id,instance_id))")
+  db.execute("CREATE TABLE plate_names(project_id TEXT, name TEXT, PRIMARY KEY(project_id,name))")
+  try:
+    for (raw,) in db.execute("SELECT data FROM records WHERE catalog='plate-recipe-instances'"):
+      row = json.loads(raw)
+      check_instance_links(row, get("plate-recipe-versions", row["version_id"]), get)
+      db.execute("INSERT INTO plate_instances VALUES (?,?)", (row["version_id"], row["instance_id"]))
+    for (raw,) in db.execute("SELECT data FROM records WHERE catalog='plate-recipe-versions'"):
+      row = json.loads(raw)
+      check_version_links(row, get)
+      db.execute("INSERT INTO plate_versions VALUES (?,?)", (row["recipe_id"], row["version"]))
+      identities = {r[0] for r in db.execute("SELECT instance_id FROM plate_instances WHERE version_id=?", (row["id"],))}
+      if identities != {value["id"] for value in row["content"]["instances"]}:
+        raise ValueError("Plate instance index differs from content")
+    for (raw,) in db.execute("SELECT data FROM records WHERE catalog='plate-recipes'"):
+      row = json.loads(raw)
+      count, lowest, highest = db.execute("SELECT COUNT(*),MIN(version),MAX(version) FROM plate_versions WHERE recipe_id=?", (row["id"],)).fetchone()
+      if not _exists(db, "projects", row["project_id"]) or (count, lowest, highest) != (row["current_version"], 1, row["current_version"]):
+        raise ValueError("Plate recipe Project/history missing")
+      if row["archived_at"] is None:
+        db.execute("INSERT INTO plate_names VALUES (?,lower(?))", (row["project_id"], row["name"]))
+  except (ValueError, TypeError, KeyError, sqlite3.IntegrityError):
+    _fail("Invalid plate recipe reference graph")
+
+
 def _validate_manifest(value: object, db: sqlite3.Connection, record_counts: dict[str, int], format_version=1) -> dict[str, object]:
   manifest = _object(value, "manifest")
   _exact_keys(manifest, {"catalog_records", "content", "external", "format", "format_version"}, set(), "manifest")
@@ -776,7 +820,7 @@ def verify_archive(
               _fail(f"first member must be {HEADER_PATH}")
             raw = _read_bounded(fileobj, member.size, MAX_HEADER_BYTES, "header")
             header = _validate_header(_json_loads(raw, "header"))
-            catalogs = catalogs_for_version(header["format_version"])
+            catalogs = catalogs_for_version(header["format_version"], header["required_features"])
             catalog_paths = tuple(f"mvault/catalogs/{name}.jsonl" for name in catalogs)
             record_counts = {name: 0 for name in catalogs}
             _expect_canonical(raw, header, "header")
@@ -884,6 +928,7 @@ def verify_archive(
         "external": manifest["external"],
         "format": FORMAT,
         "format_version": header["format_version"],
+        "required_features": header["required_features"],
         "members": member_count,
         "valid": True,
       }

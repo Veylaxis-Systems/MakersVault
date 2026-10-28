@@ -30,7 +30,7 @@ from mvault_verify import (
 )
 
 
-SUPPORTED_SCHEMA_VERSIONS = frozenset({12, 13, 14, 15, 16, 17, 18})
+SUPPORTED_SCHEMA_VERSIONS = frozenset({12, 13, 14, 15, 16, 17, 18, 19})
 CHUNK_BYTES = 1024 * 1024
 DEFAULT_BATCH_SIZE = 500
 DEFAULT_STORAGE_TEMPLATE = "{folder}/{model}/{filename}"
@@ -247,7 +247,8 @@ class PortableVaultExporter:
             )
         self.source_schema_version = version
         self.format_version = 2 if version >= 18 else 1
-        self.catalogs = catalogs_for_version(self.format_version)
+        self.required_features = features_for_version(self.format_version, plates=version >= 19)
+        self.catalogs = catalogs_for_version(self.format_version, self.required_features)
         self.catalog_counts = {name: 0 for name in self.catalogs}
         self.connection = connection
 
@@ -363,7 +364,7 @@ class PortableVaultExporter:
             "format": FORMAT,
             "format_version": self.format_version,
             "optional_features": ["derived-thumbnails"] if derived_count else [],
-            "required_features": list(features_for_version(self.format_version)),
+                "required_features": list(self.required_features),
             "source": {
                 "makersvault_version": self.makersvault_version,
                 "schema_version": self.source_schema_version,
@@ -474,7 +475,16 @@ class PortableVaultExporter:
         return {"available": 0, "changed": 0, "failed": 0, "pending": 0, "records": 0, "unavailable": 0}
 
     def _catalog_records(self, catalog: str, external: dict[str, int] | None) -> Iterator[dict[str, object]]:
-        if catalog == "printer-presets":
+        if catalog in ("plate-recipes", "plate-recipe-versions", "plate-recipe-instances"):
+            from plate_records import CATALOGS as plate_catalogs, TABLES
+            table = TABLES[plate_catalogs.index(catalog)]
+            order = "version_id,instance_id" if catalog == "plate-recipe-instances" else "id"
+            for row in self._rows(f"SELECT * FROM {table} ORDER BY {order}"):
+                record = dict(row)
+                if "content_json" in record:
+                    record["content"] = _json_field(record.pop("content_json"), "Plate recipe version")
+                yield record
+        elif catalog == "printer-presets":
             for row in self._rows("SELECT * FROM printerpreset ORDER BY id"):
                 yield dict(row)
         elif catalog == "printer-preset-snapshots":

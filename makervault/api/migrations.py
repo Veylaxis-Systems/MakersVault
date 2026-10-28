@@ -861,6 +861,89 @@ def _migration_018_printer_presets(conn: Connection) -> None:
         conn.exec_driver_sql(statement)
 
 
+def _migration_019_plate_recipes(conn: Connection) -> None:
+    for statement in (
+        """CREATE TABLE platerecipe (
+            id VARCHAR PRIMARY KEY NOT NULL,
+            project_id VARCHAR NOT NULL REFERENCES project(id) ON DELETE CASCADE,
+            name VARCHAR NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 200),
+            current_version INTEGER NOT NULL CHECK(current_version BETWEEN 1 AND 2147483647),
+            created_at VARCHAR NOT NULL, updated_at VARCHAR NOT NULL, archived_at VARCHAR)""",
+        "CREATE UNIQUE INDEX idx_platerecipe_active_name ON platerecipe(project_id, lower(name)) WHERE archived_at IS NULL",
+        "CREATE INDEX idx_platerecipe_project ON platerecipe(project_id)",
+        """CREATE TABLE platerecipeversion (
+            id VARCHAR PRIMARY KEY NOT NULL,
+            recipe_id VARCHAR NOT NULL REFERENCES platerecipe(id) ON DELETE CASCADE,
+            version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647),
+            preset_id VARCHAR REFERENCES printerpreset(id) ON DELETE SET NULL,
+            preset_snapshot_id VARCHAR REFERENCES printerpresetsnapshot(id) ON DELETE SET NULL,
+            machine_id VARCHAR REFERENCES machineprofile(id) ON DELETE SET NULL,
+            content_json VARCHAR NOT NULL, sha256 VARCHAR NOT NULL CHECK(length(sha256)=64),
+            created_at VARCHAR NOT NULL, UNIQUE(recipe_id, version))""",
+        "CREATE INDEX idx_platerecipeversion_recipe ON platerecipeversion(recipe_id)",
+        "CREATE INDEX idx_platerecipeversion_preset ON platerecipeversion(preset_id)",
+        "CREATE INDEX idx_platerecipeversion_snapshot ON platerecipeversion(preset_snapshot_id)",
+        "CREATE INDEX idx_platerecipeversion_machine ON platerecipeversion(machine_id)",
+        """CREATE TABLE platerecipeinstance (
+            version_id VARCHAR NOT NULL REFERENCES platerecipeversion(id) ON DELETE CASCADE,
+            instance_id VARCHAR NOT NULL,
+            asset_id VARCHAR REFERENCES asset(id) ON DELETE SET NULL,
+            revision_id VARCHAR REFERENCES artifactrevision(id) ON DELETE SET NULL,
+            PRIMARY KEY(version_id, instance_id))""",
+        "CREATE INDEX idx_platerecipeinstance_asset ON platerecipeinstance(asset_id)",
+        "CREATE INDEX idx_platerecipeinstance_revision ON platerecipeinstance(revision_id)",
+        # Existing runtimes use explicit lifecycle cleanup with SQLite FK checking
+        # normally disabled. New-table triggers enforce these relationships even
+        # there; do not silently change every older workflow's connection policy.
+        """CREATE TRIGGER platerecipe_parent BEFORE INSERT ON platerecipe
+            WHEN NOT EXISTS(SELECT 1 FROM project WHERE id=NEW.project_id)
+            BEGIN SELECT RAISE(ABORT, 'plate recipe Project missing'); END""",
+        """CREATE TRIGGER platerecipe_identity BEFORE UPDATE ON platerecipe
+            WHEN NEW.id IS NOT OLD.id OR NEW.project_id IS NOT OLD.project_id OR NEW.created_at IS NOT OLD.created_at
+            BEGIN SELECT RAISE(ABORT, 'plate recipe identity is immutable'); END""",
+        """CREATE TRIGGER platerecipeversion_links BEFORE INSERT ON platerecipeversion
+            WHEN NOT EXISTS(SELECT 1 FROM platerecipe WHERE id=NEW.recipe_id)
+              OR (NEW.preset_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM printerpreset WHERE id=NEW.preset_id))
+              OR (NEW.preset_snapshot_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM printerpresetsnapshot WHERE id=NEW.preset_snapshot_id AND preset_id=NEW.preset_id))
+              OR (NEW.machine_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM machineprofile WHERE id=NEW.machine_id))
+            BEGIN SELECT RAISE(ABORT, 'plate version reference missing'); END""",
+        """CREATE TRIGGER platerecipeversion_immutable BEFORE UPDATE ON platerecipeversion
+            WHEN NEW.id IS NOT OLD.id OR NEW.recipe_id IS NOT OLD.recipe_id OR NEW.version IS NOT OLD.version
+              OR NEW.content_json IS NOT OLD.content_json OR NEW.sha256 IS NOT OLD.sha256 OR NEW.created_at IS NOT OLD.created_at
+              OR (NEW.preset_id IS NOT OLD.preset_id AND NEW.preset_id IS NOT NULL)
+              OR (NEW.preset_snapshot_id IS NOT OLD.preset_snapshot_id AND NEW.preset_snapshot_id IS NOT NULL)
+              OR (NEW.machine_id IS NOT OLD.machine_id AND NEW.machine_id IS NOT NULL)
+            BEGIN SELECT RAISE(ABORT, 'plate version content is immutable'); END""",
+        """CREATE TRIGGER platerecipeinstance_links BEFORE INSERT ON platerecipeinstance
+            WHEN NOT EXISTS(SELECT 1 FROM platerecipeversion WHERE id=NEW.version_id)
+              OR (NEW.asset_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM asset WHERE id=NEW.asset_id))
+              OR (NEW.revision_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM artifactrevision WHERE id=NEW.revision_id AND asset_id=NEW.asset_id))
+            BEGIN SELECT RAISE(ABORT, 'plate instance reference missing'); END""",
+        """CREATE TRIGGER platerecipeinstance_immutable BEFORE UPDATE ON platerecipeinstance
+            WHEN NEW.version_id IS NOT OLD.version_id OR NEW.instance_id IS NOT OLD.instance_id
+              OR (NEW.asset_id IS NOT OLD.asset_id AND NEW.asset_id IS NOT NULL)
+              OR (NEW.revision_id IS NOT OLD.revision_id AND NEW.revision_id IS NOT NULL)
+            BEGIN SELECT RAISE(ABORT, 'plate instance identity is immutable'); END""",
+        """CREATE TRIGGER plate_project_delete AFTER DELETE ON project
+            BEGIN DELETE FROM platerecipe WHERE project_id=OLD.id; END""",
+        """CREATE TRIGGER plate_recipe_delete AFTER DELETE ON platerecipe
+            BEGIN DELETE FROM platerecipeversion WHERE recipe_id=OLD.id; END""",
+        """CREATE TRIGGER plate_version_delete AFTER DELETE ON platerecipeversion
+            BEGIN DELETE FROM platerecipeinstance WHERE version_id=OLD.id; END""",
+        """CREATE TRIGGER plate_asset_delete AFTER DELETE ON asset
+            BEGIN UPDATE platerecipeinstance SET asset_id=NULL, revision_id=NULL WHERE asset_id=OLD.id; END""",
+        """CREATE TRIGGER plate_revision_delete AFTER DELETE ON artifactrevision
+            BEGIN UPDATE platerecipeinstance SET revision_id=NULL WHERE revision_id=OLD.id; END""",
+        """CREATE TRIGGER plate_preset_delete AFTER DELETE ON printerpreset
+            BEGIN UPDATE platerecipeversion SET preset_id=NULL, preset_snapshot_id=NULL WHERE preset_id=OLD.id; END""",
+        """CREATE TRIGGER plate_snapshot_delete AFTER DELETE ON printerpresetsnapshot
+            BEGIN UPDATE platerecipeversion SET preset_snapshot_id=NULL WHERE preset_snapshot_id=OLD.id; END""",
+        """CREATE TRIGGER plate_machine_delete AFTER DELETE ON machineprofile
+            BEGIN UPDATE platerecipeversion SET machine_id=NULL WHERE machine_id=OLD.id; END""",
+    ):
+        conn.exec_driver_sql(statement)
+
+
 MIGRATIONS: tuple[Migration, ...] = (
     Migration(1, "initial_schema", _migration_001_initial_schema),
     Migration(2, "nested_folders_and_mount_sources", _migration_002_nested_folders_and_mount_sources),
@@ -880,6 +963,7 @@ MIGRATIONS: tuple[Migration, ...] = (
     Migration(16, "account_audit_and_recovery", _migration_016_account_audit_and_recovery),
     Migration(17, "origin_bound_passkey_state", _migration_017_origin_bound_passkey_state),
     Migration(18, "printer_presets", _migration_018_printer_presets),
+    Migration(19, "plate_recipes", _migration_019_plate_recipes),
 )
 
 

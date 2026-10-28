@@ -21,7 +21,7 @@ from container_privileges import process_privileges
 
 APP = Path(__file__).resolve().parents[1]
 REPO = APP.parent
-SCHEMA = 18  # An explicit assertion, not dynamically accepted from the tested image.
+SCHEMA = 19  # An explicit assertion, not dynamically accepted from the tested image.
 HOST = "vault.example.test"
 
 

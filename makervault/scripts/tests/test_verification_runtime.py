@@ -18,7 +18,7 @@ spec.loader.exec_module(lifecycle)
 
 class RawRestoreAssertions(unittest.TestCase):
     def fixture(self):
-        before = {"schema": 18, "files": {"file": "sha256"}, "tables": {
+        before = {"schema": 19, "files": {"file": "sha256"}, "tables": {
             "useraccount": [{"id": "user", "password_hash": "hash"}],
             "webauthncredential": [{"id": "credential", "public_key": "key"}],
             "authenticatorpolicy": [{"mode": "optional"}],
@@ -27,6 +27,9 @@ class RawRestoreAssertions(unittest.TestCase):
             "webauthnchallenge": [{"id": "challenge", "consumed_at": None}],
             "printerpreset": [{"id": "preset"}], "printerpresetsnapshot": [{"id": "snapshot"}],
             "presetimportrequest": [{"id": "request", "state": "pending"}],
+            "platerecipe": [{"id": "recipe", "current_version": 2}],
+            "platerecipeversion": [{"id": "version", "content_json": "immutable", "sha256": "digest"}],
+            "platerecipeinstance": [{"version_id": "version", "instance_id": "instance", "revision_id": None}],
         }}
         after = copy.deepcopy(before)
         after["tables"]["browsersession"][0]["revoked_at"] = 1
@@ -39,7 +42,7 @@ class RawRestoreAssertions(unittest.TestCase):
         lifecycle.assert_raw_restore(*self.fixture())
 
     def test_content_identity_policy_and_credentials_cannot_silently_change(self):
-        for table in ("useraccount", "webauthncredential", "authenticatorpolicy", "project", "printerpreset", "printerpresetsnapshot"):
+        for table in ("useraccount", "webauthncredential", "authenticatorpolicy", "project", "printerpreset", "printerpresetsnapshot", "platerecipe", "platerecipeversion", "platerecipeinstance"):
             with self.subTest(table=table):
                 before, after = self.fixture()
                 after["tables"][table] = []

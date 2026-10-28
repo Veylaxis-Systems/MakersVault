@@ -147,6 +147,37 @@ class PresetImportRequest(SQLModel, table=True):
   receipt_json: Optional[str] = None
 
 
+class PlateRecipe(SQLModel, table=True):
+  id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+  project_id: str = Field(foreign_key="project.id", index=True)
+  name: str
+  current_version: int = Field(default=1)
+  created_at: str
+  updated_at: str
+  archived_at: Optional[str] = None
+
+
+class PlateRecipeVersion(SQLModel, table=True):
+  __table_args__ = (UniqueConstraint("recipe_id", "version"),)
+  id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+  recipe_id: str = Field(foreign_key="platerecipe.id", index=True)
+  version: int
+  # Nullable live links are NOT part of the immutable embedded content/digest.
+  preset_id: Optional[str] = Field(default=None, foreign_key="printerpreset.id")
+  preset_snapshot_id: Optional[str] = Field(default=None, foreign_key="printerpresetsnapshot.id")
+  machine_id: Optional[str] = Field(default=None, foreign_key="machineprofile.id")
+  content_json: str
+  sha256: str
+  created_at: str
+
+
+class PlateRecipeInstance(SQLModel, table=True):
+  version_id: str = Field(foreign_key="platerecipeversion.id", primary_key=True)
+  instance_id: str = Field(primary_key=True)
+  asset_id: Optional[str] = Field(default=None, foreign_key="asset.id", index=True)
+  revision_id: Optional[str] = Field(default=None, foreign_key="artifactrevision.id", index=True)
+
+
 class ArtifactMachine(SQLModel, table=True):
   asset_id: str = Field(foreign_key="asset.id", primary_key=True)
   machine_id: str = Field(foreign_key="machineprofile.id", primary_key=True)

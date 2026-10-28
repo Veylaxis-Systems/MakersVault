@@ -30,8 +30,8 @@ from urllib.parse import urlsplit
 
 BACKUP_FORMAT = "makersvault-backup"
 BACKUP_FORMAT_VERSION = 1
-RECOVERY_CONTRACT_VERSION = 7
-SUPPORTED_RECOVERY_CONTRACT_VERSIONS = {2, 3, 4, 5, 6, RECOVERY_CONTRACT_VERSION}
+RECOVERY_CONTRACT_VERSION = 8
+SUPPORTED_RECOVERY_CONTRACT_VERSIONS = {2, 3, 4, 5, 6, 7, RECOVERY_CONTRACT_VERSION}
 COMPONENT_NAMES = ("database.tar", "storage.tar")
 OPTIONAL_NAMES = ("config.env",)
 METADATA_NAMES = ("manifest.json", "checksums.sha256")
@@ -175,6 +175,8 @@ def database_summary(database: Path) -> dict:
                 "webauthncredential",
                 "webauthnchallenge",
                 "authenticatorpolicy",
+                "printerpreset", "printerpresetsnapshot", "presetimportrequest",
+                "platerecipe", "platerecipeversion", "platerecipeinstance",
             )
             if table in tables
         )
@@ -624,6 +626,10 @@ def consistency_audit(
         if schema_version >= 18 or {"printerpreset", "printerpresetsnapshot", "presetimportrequest"} & tables:
             from preset_recovery import audit_presets
             preset_report = audit_presets(connection)
+        plate_report = None
+        if schema_version >= 19 or {"platerecipe", "platerecipeversion", "platerecipeinstance"} & tables:
+            from plate_recovery import audit_plates
+            plate_report = audit_plates(connection)
     finally:
         connection.close()
 
@@ -1457,6 +1463,9 @@ def consistency_audit(
         critical_count += sum(len(preset_report[key]) for key in (
             "missing_preset_tables", "invalid_preset_ids", "invalid_preset_snapshot_ids", "invalid_preset_import_ids"))
     critical_count += int(missing_enabled_administrator)
+    if plate_report is not None:
+        from plate_recovery import FINDINGS
+        critical_count += sum(len(plate_report[key]) for key in FINDINGS)
     result = {
         "status": "ok" if critical_count == 0 else "inconsistent",
         "critical_finding_count": critical_count,
@@ -1636,6 +1645,8 @@ def consistency_audit(
         })
     if preset_report is not None:
         result.update(preset_report)
+    if plate_report is not None:
+        result.update(plate_report)
     return result
 
 
@@ -1865,7 +1876,7 @@ def verify_extracted_backup(
             return recorded == actual
         return recorded == actual
 
-    compatible_older_contract = recovery_contract in {None, 2, 3, 4, 5, 6}
+    compatible_older_contract = recovery_contract in {None, 2, 3, 4, 5, 6, 7}
     if not report_matches(
         manifest.get("database"),
         summary,
