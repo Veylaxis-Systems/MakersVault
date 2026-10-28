@@ -33,24 +33,24 @@ def _constant(value):
     raise ValueError("Nonfinite JSON number")
 
 
-async def bounded_json(request, limit=MAX_SUBMISSION_BYTES):
+async def bounded_json(request, limit=MAX_SUBMISSION_BYTES, *, kind="Preset"):
     if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
         raise HTTPException(415, "JSON content required")
     length = request.headers.get("content-length")
     if length is not None:
-        if not length.isdecimal():
+        if not length.isascii() or not length.isdecimal() or len(length) > 20:
             raise HTTPException(400, "Invalid content length")
         if int(length) > limit:
-            raise HTTPException(413, "Preset request exceeds its metadata budget")
+            raise HTTPException(413, f"{kind} request exceeds its metadata budget")
     data = bytearray()
     async for chunk in request.stream():
         if len(data) + len(chunk) > limit:
-            raise HTTPException(413, "Preset request exceeds its metadata budget")
+            raise HTTPException(413, f"{kind} request exceeds its metadata budget")
         data.extend(chunk)
     try:
         return json.loads(data, object_pairs_hook=_pairs, parse_constant=_constant)
     except (ValueError, UnicodeError, RecursionError) as exc:
-        raise HTTPException(422, "Invalid preset JSON") from exc
+        raise HTTPException(422, f"Invalid {kind.lower()} JSON") from exc
 
 
 async def invoke(function, *args):

@@ -48,6 +48,7 @@ _OBJECT_PARAMETERS = {
     "machine_id": "machine",
     "request_id": "preset_import",
     "preset_id": "printer_preset",
+    "recipe_id": "plate_recipe",
 }
 _EXPLICIT_ACTIONS: Mapping[tuple[str, str], str] = {
     ("POST", "/login"): "identity.login",
@@ -80,6 +81,13 @@ _EXPLICIT_ACTIONS: Mapping[tuple[str, str], str] = {
     ("GET", "/handoff/redeem"): "handoff.redeem",
     ("POST", "/preset-imports/{request_id}/claim"): "preset.import.claim",
     ("POST", "/preset-imports/{request_id}/submit"): "preset.import.submit",
+    ("POST", "/project/{project_id}/plate-analysis"): "plate.analyze",
+    ("POST", "/project/{project_id}/plate-layout"): "plate.layout",
+    ("POST", "/project/{project_id}/plates"): "plate.create",
+    ("POST", "/plate-recipes/{recipe_id}/versions"): "plate.save",
+    ("POST", "/plate-recipes/{recipe_id}/archive"): "plate.archive",
+    ("POST", "/plate-recipes/{recipe_id}/restore"): "plate.restore",
+    ("POST", "/plate-recipes/{recipe_id}/permanent"): "plate.delete",
 }
 _MUTATION_ACTIONS: Mapping[Permission, str] = {
     Permission.PRESET_IMPORT: "preset.import",
