@@ -23,7 +23,8 @@ required for v5.1. The agent does not publish; the owner will submit the release
 
 The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
 and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). MP-1 is in progress;
-MP-2–MP-4 have not started. A successful bridge/parser test is not a completed
+MP-2 has inactive geometry/worker foundations; MP-3–MP-4 have not started.
+A successful bridge/parser test is not a completed
 user-facing feature. New Mac preset import, desktop Gate 12 and CNC remain
 deferred. The owner's G13-01 performance-tuning deferral is unchanged.
 
@@ -367,3 +368,21 @@ unchanged pending matched/native qualification; MP-1 is still open. Continue saf
 plate-planning foundations without claiming later work closes that gap. The
 friend's task remains reserved, owner documents untouched, and no release/push or
 final UI-review container is implied by this checkpoint.
+
+### Plate geometry/worker entry slice
+
+MP-2 now has full streaming binary/ASCII STL analysis, exact source-byte hashing,
+explicit mm/inch conversion primitives, deterministic conservative bounding-box
+placement, manual Z-rotation validation and actual bed/exclusion/height/spacing
+checks. No source bytes are rewritten and no dimensions come from thumbnails.
+The private Linux worker enforces CPU/memory/pipe budgets, cancellation and bounded
+concurrency without inheriting app secrets or arbitrary file descriptors. These
+are planning-operation limits, not new library upload limits or a full OS sandbox.
+
+All 533 API tests pass, including 58 new cases; no skips. Evidence and initial
+budgets are recorded in the [geometry manifest](evidence/gate-13/make-plate-geometry-20261028.json)
+and [MP-2 entry checkpoint](MAKE_PLATE_RUNBOOK.md#mp-2-entry-full-geometry-and-bounded-computation).
+This slice does not add routes, database tables, an interactive editor, unit
+confirmation UI, saved recipes or 3MF output. Next implement recipes with the
+complete schema-19/portable/raw-recovery/Project-export counterpart before enabling
+persistence. MP-1's native qualification and production-dispatch gaps stay open.

@@ -3,7 +3,8 @@
 **2026-10-28 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
 and requests automated checks instead of mandatory owner hands-on testing. See
 the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
-progress; MP-2–MP-4 are not started. The older hands-on-next-step wording below is
+progress; MP-2 now has inactive geometry/worker foundations, while MP-3–MP-4 have
+not started. The older hands-on-next-step wording below is
 historical. Native/platform properties still need evidence or an explicit support
 decision; mocks and cross-builds are not real-device passes. No activation or
 security exception is granted by this testing-workflow change.
@@ -188,7 +189,7 @@ import requires the [accepted decision's safety/qualification checkpoints](evide
 | UP-1 | Shared transfer progress plus accessible UI; truthful finalizing/error states, nested folders/Project membership, mixed file sizes, empty files, unknown progress and session failure. Unit/type/build plus browser transport/workflow checks | VERIFIED — [84 tests and three-engine results](evidence/gate-13/UPLOAD_PROGRESS_RESULTS.md); owner directed continuation on 2026-09-12 |
 | MP-0 | Final preset/recipe/import contracts, authority and migration/recovery decisions; existing manual-installer parity/macOS pairing repairs with failing-old-source regressions; fixture inventories for named slicer versions | ACCEPTED 2026-09-12 — [contracts/29 bridge tests/six cross-builds](evidence/gate-13/MAKE_PLATE_MP0_RESULTS.md); native device checks remain open |
 | MP-1 | Windows/Linux Bambu preset discovery/import/explicit refresh, inheritance/geometry/secret filtering and authorization negative controls; saved snapshots usable without relay. Then Orca and Prusa conformance recorded independently | IN PROGRESS — Mac-local import deferred by owner; Windows/Linux discovery/consent, native Windows/lifecycle and persistence/recovery remain open; browser planning scope unchanged |
-| MP-2 | STL instances, saved recipe lifecycle, deterministic conservative packing/manual editing, source preservation, boundary/height checks, cancellation and memory/time limits, tablet interaction | NOT STARTED |
+| MP-2 | STL instances, saved recipe lifecycle, deterministic conservative packing/manual editing, source preservation, boundary/height checks, cancellation and memory/time limits, tablet interaction | IN PROGRESS — inactive pure geometry/worker entry slice; no recipe/API/editor activation |
 | MP-3 | Editable unsliced 3MF, scoped generated-artifact handoff and actual Bambu/Orca/Prusa round trips; no stale prepared data, silent scale changes or shell/default-opener fallback | NOT STARTED |
 | MP-4 | Migration/export/backup/restore/rollback, auth/audit/abuse checks, matched web/API/bridge evidence and updated release limitations; rejoin Gate 13C | NOT STARTED |
 
@@ -371,6 +372,63 @@ re-cock protocol. New gate numbers do not reset or falsely close Gates 0–13.
 
 These slices sequence the accepted scope; they do not close MP-1 early or defer
 its data-recovery requirements to MP-4.
+
+### MP-2 entry: full geometry and bounded computation
+
+The first slice is pure STL analysis/placement plus a private Linux API-runtime
+worker, not a route, schema, storage migration or UI. It does not depend on new
+workstation UI permission and does not close MP-1's native/activation gaps.
+The [entry-slice evidence](evidence/gate-13/make-plate-geometry-20261028.json)
+records 533 passing API tests, including 58 new geometry/worker cases, with no
+skips in the unprivileged isolated Linux container. Real child-process tests cover
+resource limits, denied memory allocation, timeout/cancellation/reaping, bounded
+pipes, descriptor/environment restrictions and original-byte preservation.
+
+Initial implementation bounds, separate from **unchanged library upload limits**:
+
+- One analyzed STL: 128 MiB and 2,000,000 triangles, streamed in at most 1,024-facet
+  binary blocks or 4,096-byte ASCII lines. Check every coordinate and the SHA-256
+  of the complete original bytes, not sampled/flattened preview geometry.
+- A layout: at most 100 expanded instances, a two-million-operation geometric
+  work budget, deterministic area/extent/identity ordering and only 0/90-degree
+  automatic rotations. A budget/heuristic failure means not placed by this
+  arrangement, not mathematical impossibility. No shrink-to-fit.
+- One worker: 15 seconds CPU/cooperative computation, 20 seconds parent wall
+  budget, 512 MiB address-space ceiling, 512 KiB request and 64 KiB response.
+  Two in-flight workers per API process; no unbounded queue. Source descriptors
+  must already be authorized, read-only and regular; no path arrives in the worker
+  request. No ambient app secrets or unrelated descriptors are inherited.
+- Cancellation kills/reaps the owned child. If a kernel-blocked child cannot be
+  reaped promptly, its capacity slot remains reserved for the bounded background
+  reaper. This is not a hard-real-time guarantee, filesystem/network sandbox or
+  proof of cleanup after parent crash. Non-Linux API runtimes refuse this worker;
+  the supported Docker API runtime is Linux regardless of browser/workstation OS.
+- Default spacing is 2 mm and bed clearance 1 mm, each explicitly adjustable
+  within 0–100 mm. Layout tolerance is 0.000001 mm. Test the actual bed/exclusion
+  polygons, all conservative envelopes, inter-object gaps and maximum height;
+  disallow floating/below-bed placement. Manual Z rotation is supported by the
+  core; interactive manipulation still needs implementation and tablet checks.
+
+STL analysis reports units as undeclared. The later UI/API must require explicit
+mm/inch dimension confirmation before planning, recording conversion 1 or 25.4.
+The original coordinate system is retained; a recorded translation grounds the
+rotated envelope without modifying bytes. No manifoldness, wall thickness,
+support, machine compatibility or print-safety certification is implied. Binary
+attribute words are not interpreted as colors/settings; source bytes remain intact.
+Multiple ASCII solids and malformed/nonfinite/ambiguous input fail explicitly.
+
+Format and process references: [original STL interface description](https://www.fabbers.com/tech/STL_Format),
+[Python subprocess descriptor/session controls](https://docs.python.org/3.11/library/subprocess.html)
+and [OS resource-limit semantics](https://docs.python.org/3.11/library/resource.html).
+The resource choices above are MakersVault implementation budgets, not claims
+that the formats or Python mandate those numbers.
+
+Next coherent persistence slice: immutable Project recipes with exact source and
+preset snapshots, nullable live links/tombstones, migration 19, portable v2
+`plate-recipes-v1`, Project export format 3 and raw recovery contract 8 together.
+Do not add a migration without its recovery/export counterpart. Then wire source
+selection/unit review, cancellation, the editor and saved-layout workflows. MP-3
+still owns editable unsliced 3MF and real consumer qualification.
 
 ## Verification and release posture
 

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "mp2_geometry_worker_foundation_verified_no_routes_or_persistence",
+  "source": {
+    "base_revision": "4082925409da6cfec10ad1bc52e1bcca912fe73f",
+    "uncommitted_during_checks": true,
+    "scope": "makervault/api excluding Markdown; no clean-worktree claim.",
+    "files": 125,
+    "sha256": "df257d1aa8be6b386f496343fece48e0e04c1debacba5393754be33bef0b8739",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted deduplicated array of {file,sha256}) from git ls-files -co --exclude-standard.",
+    "timing": "Final API bytes unchanged during full plate-api1 capture; earlier focused checks predate two extra source-integrity tests."
+  },
+  "runtime": {
+    "image_id": "sha256:d8c9e37c5110983b93649ca13a339b3d5368b7e31244a72fc87f01894f9a0951",
+    "source_bind": "Current API source read-only over test image; not a new runtime release image.",
+    "platform": "Linux",
+    "uid": 1000,
+    "network": "none",
+    "capabilities": "all dropped",
+    "no_new_privileges": true
+  },
+  "checks": {
+    "initial_geometry_tests": 43,
+    "initial_geometry_and_worker_tests": 56,
+    "final_full_api_tests": 533,
+    "final_new_tests": 58,
+    "skips": 0,
+    "real_subprocess_limits": true,
+    "memory_allocation_negative": true,
+    "deadline_cancellation_reaping": true,
+    "descriptor_and_environment_allowlists": true,
+    "bounded_pipe_IO": true,
+    "streamed_complete_source_hash": true,
+    "concave_bed_and_exclusion_negatives": true,
+    "deterministic_cardinal_packing": true,
+    "explicit_unit_conversion_and_manual_Z_rotation": true
+  },
+  "budgets": {
+    "max_stl_bytes": 134217728,
+    "max_triangles": 2000000,
+    "max_instances": 100,
+    "max_geometric_work": 2000000,
+    "worker_cpu_seconds": 15,
+    "parent_wall_seconds": 20,
+    "address_space_bytes": 536870912,
+    "request_bytes": 524288,
+    "response_bytes": 65536,
+    "inflight_per_api_process": 2,
+    "default_spacing_mm": 2,
+    "default_clearance_mm": 1,
+    "tolerance_mm": 0.000001
+  },
+  "limitations": [
+    "Inactive foundation only: no API routes, user-facing unit confirmation/editor, recipe persistence or schema change.",
+    "MP-1 native UI/installed-profile/version/matched activation gaps remain open.",
+    "No manufacturing geometry derived from previews, source rewriting, automatic shrink, slicing or print-safety certification.",
+    "Process/resource limits are not a filesystem/network sandbox or hard-real-time kernel/parent-crash guarantee.",
+    "Schema-19 recipes, portability/recovery, Project export v3 and MP-3/MP-4 remain required.",
+    "Owner documents and contributor task untouched; no push/release/live-vault action."
+  ],
+  "captures": [
+    {
+      "name": "containment-release-completion-20261028-plate-geometry1",
+      "started_at": "2026-10-28T17:50:19.547Z",
+      "finished_at": "2026-10-28T17:50:21.680Z",
+      "duration_seconds": 2.133,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 99,
+          "sha256": "0796d17f4f40c81ddd64ddf27688ae79b15b19354000cf24f44b468cfb5eb2b7"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-worker1",
+      "started_at": "2026-10-28T17:54:23.662Z",
+      "finished_at": "2026-10-28T17:54:26.831Z",
+      "duration_seconds": 3.169,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 99,
+          "sha256": "0b05e8841b5303d261bc829a0b65a84eea4da470ea5f8b352576cafb94029aa8"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-api1",
+      "started_at": "2026-10-28T17:55:57.745Z",
+      "finished_at": "2026-10-28T17:57:44.223Z",
+      "duration_seconds": 106.479,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 672,
+          "sha256": "ed3386d0b94a046c6e54ee4c23cbd55a2cd309fb3ad991bfd50cac96280e1674"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}
