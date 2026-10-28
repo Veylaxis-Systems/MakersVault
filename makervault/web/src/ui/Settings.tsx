@@ -646,7 +646,7 @@ export default function Settings({
             the makersvault-slicer:// protocol. Download the installer from{" "}
             <a
               className="underline"
-              href="https://github.com/VincentCinque/MakersVault/releases/latest"
+              href="https://github.com/GhostLabs-ent/MakersVault/releases/latest"
               target="_blank"
               rel="noreferrer"
             >
@@ -723,7 +723,7 @@ export default function Settings({
             the makersvault-engrave:// protocol. Download the installer from{" "}
             <a
               className="underline"
-              href="https://github.com/VincentCinque/MakersVault/releases/latest"
+              href="https://github.com/GhostLabs-ent/MakersVault/releases/latest"
               target="_blank"
               rel="noreferrer"
             >

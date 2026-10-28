@@ -2,11 +2,21 @@
 
 **Status:** Governing working document
 
+**Active checkpoint — 2026-10-28:** See the [release-readiness audit](RELEASE_READINESS_2026-10-28.md)
+for fresh results at `f7a5360`. Make Plate remains required and unfinished. The
+owner requests automated acceptance instead of a mandatory hands-on checklist;
+unobserved device behavior is not a pass. Fresh security findings, a WebKit menu
+failure and final artifact qualification remain open. The follow-up fixes the
+old-owner publishing guard and refreshes dependencies locally; native-image risk
+review is still open. September's exact-image exceptions have expired. The
+following baseline/evidence narrative is historical; no Gate 13 closeout or
+publication is implied by the new audit.
+
 **Baseline date:** 2026-09-14
 
 **Committed baseline:** `main` inactive Linux fixed-tool UI foundation at `47943b0`, after Windows UI helper/owned-URL launch foundation at `e8eddf2`, after bounded local HTTP consent host at `c7099ad`, after Bambu local consent/session/page and bounded hint-worker foundation at `dafb3fb`, after local account choices/native hints at `9a72c91`, saved-user machine projection at `ff310d7`, explicit-machine discovery/selection at `535a0a1`, location planning/anchored inspection at `123e0ba`, manifest index/worker at `a9a44ca`, experimental-only macOS reader at `907cddd` (default unsupported, new Mac preset import deferred), MP-1b-2 Windows reader/isolated supervisor at `60bd90c`, MP-1b-1 Linux reader at `8a9b424`, MP-1a parser at `a88de92`, MP-0 bridge repairs at `d116997`, UP-1 web progress at `b059dd7` and approved six-package native update at `6306ccf` (schema 17; Gate 13B accepted at `2f61b37`, 13C qualification open and not accepted)
 
-**Latest full verification:** clean committed `6306ccf`;
+**September full verification (historical):** clean committed `6306ccf`;
 [native-update evidence](evidence/gate-13/SECURITY_NATIVE_UPDATE_RESULTS.md).
 424 API tests, 58 reexecuted web tests, 25 Python / 28 Node harness tests,
 HTTPS upgrade/recovery/rollback and exact-image containment pass. Actual API/Nginx
@@ -21,7 +31,7 @@ supports two additional source-precondition exclusions, now
 [explicitly approved](evidence/gate-13/SECURITY_HOLD_OWNER_ACCEPTANCE.md).
 The [five-risk package](evidence/gate-13/SECURITY_REMAINING_DECISION.md) is now
 [explicitly approved](evidence/gate-13/SECURITY_REMAINING_OWNER_ACCEPTANCE.md).
-Current native totals are **E4/R57/F26/H0**: all local native dispositions recorded,
+September native totals were **E4/R57/F26/H0**: all local native dispositions recorded,
 not all vulnerabilities fixed. C1–C7/deadline and native-memory/DoS uncertainties
 remain unchanged. The subsequent [platform/operator slice](evidence/gate-13/PLATFORM_OPERATOR_RESULTS.md)
 passes fresh exact-image HTTPS, 25 bridge race tests, six cross-builds, container-only
@@ -1520,6 +1530,16 @@ The next gate begins only after this reset. A schedule may change; the product
 invariants and evidence standard do not change silently.
 
 ## 15. Immediate next action
+
+**2026-10-28 active direction:** Follow the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md).
+The repository-identity/dependency refresh is implemented locally. Review remaining
+native-image findings, complete the required Make
+Plate import/storage/recovery and plate/export work, resolve the WebKit interaction
+failure, then qualify one matched candidate with automation. The owner will submit
+the release; the agent does not push or publish. Leave the
+[reserved first-PR task](CONTRIBUTOR_STARTER_TASK.md) for the maintainer's friend.
+This supersedes the older hands-on-next-step sequencing below, not the safety
+contracts or the truth of historical evidence.
 
 **2026-09-12 scope amendment:** The owner authorizes upload progress and the bounded
 [Make Plate + workstation relay runbook](MAKE_PLATE_RUNBOOK.md), explicitly deferring

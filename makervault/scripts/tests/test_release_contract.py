@@ -1,0 +1,93 @@
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+SCRIPTS = Path(__file__).resolve().parents[1]
+
+
+def load_script(name):
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+contract = load_script("verify-release-contract")
+metadata = load_script("release-metadata")
+
+
+class ReleaseRepositoryTests(unittest.TestCase):
+    def setUp(self):
+        self.guard = "    if: github.repository == 'GhostLabs-ent/MakersVault'\n"
+        self.workflow = "jobs:\n  verify:\n    runs-on: ubuntu-latest\n  publish:\n" + self.guard + "    needs: verify\n"
+
+    def test_canonical_repository_is_allowed(self):
+        contract.verify_publication_repository(self.workflow)
+
+    def test_old_owner_fork_and_lookalike_are_rejected(self):
+        for repository in ("VincentCinque/MakersVault", "contributor/MakersVault", "GhostLabs-ent/MakersVault-copy"):
+            with self.subTest(repository=repository), self.assertRaises(RuntimeError):
+                contract.verify_publication_repository(self.workflow.replace(contract.REPOSITORY, repository))
+
+    def test_missing_or_broadened_guard_is_rejected(self):
+        for guard in ("", "    if: true\n", self.guard.rstrip() + " || true\n", self.guard + "    if: true\n"):
+            with self.subTest(guard=guard), self.assertRaises(RuntimeError):
+                contract.verify_publication_repository(self.workflow.replace(self.guard, guard))
+
+    def test_comment_or_other_job_does_not_supply_the_guard(self):
+        for workflow in (
+            "# " + self.guard.strip() + "\n" + self.workflow.replace(self.guard, ""),
+            self.workflow.replace("    runs-on: ubuntu-latest\n", self.guard).replace("  publish:\n" + self.guard, "  publish:\n"),
+            self.workflow.replace(self.guard, "      " + self.guard.strip() + "\n"),
+        ):
+            with self.subTest(workflow=workflow), self.assertRaises(RuntimeError):
+                contract.verify_publication_repository(workflow)
+
+    def test_missing_or_duplicate_publish_job_is_rejected(self):
+        for workflow in ("jobs:\n  verify:\n" + self.guard, self.workflow + "  publish:\n" + self.guard):
+            with self.subTest(workflow=workflow), self.assertRaises(RuntimeError):
+                contract.verify_publication_repository(workflow)
+
+    def test_oci_source_requires_exact_canonical_url(self):
+        label = f'LABEL org.opencontainers.image.source="{contract.SOURCE_URL}"\n'
+        contract.verify_source_label(label)
+        for value in ("", label + label, label.replace(contract.REPOSITORY, "VincentCinque/MakersVault"),
+                      label.replace(contract.REPOSITORY, contract.REPOSITORY + "-copy")):
+            with self.subTest(value=value), self.assertRaises(RuntimeError):
+                contract.verify_source_label(value)
+
+    def test_go_verification_release_and_scan_must_match(self):
+        image = "golang:1.26.10@sha256:" + "a" * 64
+        sources = {"test": image, "release": image, "audit": image}
+        contract.verify_go_toolchain(sources)
+        for mismatch in ("golang:1.26.10", image.replace("1.26.10", "1.26.6"),
+                         image.replace("a" * 64, "b" * 64)):
+            with self.subTest(mismatch=mismatch), self.assertRaises(RuntimeError):
+                contract.verify_go_toolchain({**sources, "release": mismatch})
+
+    def test_metadata_accepts_canonical_image_and_refuses_old_owner(self):
+        labels = {"org.opencontainers.image.version": "v5.1.0",
+                  "org.opencontainers.image.revision": "fixture-revision",
+                  "org.opencontainers.image.created": "fixture-date",
+                  "org.opencontainers.image.source": contract.SOURCE_URL}
+        image = {"Id": "sha256:fixture", "Config": {"Labels": labels}}
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "image.json"
+            target.write_text(json.dumps([image]), encoding="utf-8")
+            with patch.object(metadata, "normalized_runtime_digests", return_value=("config", "filesystem")) as inspect:
+                result = metadata.image_record(target, "v5.1.0", "fixture-revision", "fixture-date")
+                self.assertEqual(result["labels"]["org.opencontainers.image.source"], contract.SOURCE_URL)
+                inspect.assert_called_once()
+            labels["org.opencontainers.image.source"] = "https://github.com/VincentCinque/MakersVault"
+            target.write_text(json.dumps([image]), encoding="utf-8")
+            with patch.object(metadata, "normalized_runtime_digests") as inspect, self.assertRaises(RuntimeError):
+                metadata.image_record(target, "v5.1.0", "fixture-revision", "fixture-date")
+            inspect.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,5 +1,10 @@
 # MakersVault v5.1.0
 
+**October 28 readiness:** [Current checklist](RELEASE_READINESS_2026-10-28.md).
+Make Plate remains required but unfinished. Repository identity and dependency
+updates are verified locally; native security review, the WebKit interaction fix
+and final artifact qualification remain. This draft is not a release approval.
+
 **Working draft:** The highlights below include later local roadmap work through
 Gate 13C security hardening. The qualified Gate 5 source remains `f6ff55b` at schema 5. These edits do
 not replace that frozen candidate or establish a new release artifact.
@@ -65,9 +70,9 @@ deployments must retain equivalent controls; native findings are not waived.
 
 Upgrade API, web, and bridge as one matched release. Do not use `latest`. Before
 pulling images, follow the tested
-[v5.1 upgrade procedure](https://github.com/VincentCinque/MakersVault/blob/v5.1.0/makervault/docs/UPGRADE_V5.1.md)
+[v5.1 upgrade procedure](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/makervault/docs/UPGRADE_V5.1.md)
 and create an off-host verified archive using
-[Backup and Recovery](https://github.com/VincentCinque/MakersVault/blob/v5.1.0/makervault/docs/BACKUP_AND_RECOVERY.md).
+[Backup and Recovery](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/makervault/docs/BACKUP_AND_RECOVERY.md).
 
 The current development schema is version 17. Existing model bytes are not rewritten merely by
 applying its additive migrations. Production deployments must provide a unique
@@ -120,7 +125,7 @@ v5.1 does not add manual thumbnail uploads, account self-registration, private
 libraries or per-object ACLs, passwordless/TOTP authentication, recovery codes, API
 keys or OIDC/SSO, slicing or printer control, automatic STEP card previews,
 continuous NAS watching, or server-wide “select every match.” See the complete
-[Known Limitations](https://github.com/VincentCinque/MakersVault/blob/v5.1.0/makervault/docs/KNOWN_LIMITATIONS.md).
+[Known Limitations](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/makervault/docs/KNOWN_LIMITATIONS.md).
 
 The full change inventory is in
-[CHANGELOG.md](https://github.com/VincentCinque/MakersVault/blob/v5.1.0/CHANGELOG.md).
+[CHANGELOG.md](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/CHANGELOG.md).

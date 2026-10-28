@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "kind": "release_readiness_audit",
+  "date": "2026-10-28",
+  "status": "not_release_ready",
+  "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+  "verification_inputs_clean_at_each_capture_start_and_end": true,
+  "worktree_note": "Owner roadmap/desktop documentation and this audit's documentation are excluded from the verification-input status. This is not a claim that the entire worktree was clean.",
+  "owner_direction": {
+    "make_plate": "Required for v5.1; not deferred",
+    "acceptance": "Automated checks replace mandatory owner hands-on testing; unobserved physical/native behavior is not converted into a pass.",
+    "contributor": "Reserve folder-search Escape/reset/focus improvement; non-blocking and not implemented by the agent.",
+    "publication": "Owner submits; no push, tag, release, deployment or workflow dispatch performed."
+  },
+  "results": {
+    "full_verify": {
+      "exit_code": 0,
+      "api_tests": 424,
+      "python_harness_tests": 25,
+      "node_harness_tests": 28,
+      "web_build_test_layer": "cached; separately reexecuted",
+      "lifecycle": "schema 4 to 17, raw backup/restore, stopped rollback, portable v1 import/startup, fresh install; passed",
+      "containment": "actual API and Nginx capabilities empty; no-new-privileges",
+      "passkeys": "Chromium virtual authenticator only"
+    },
+    "web_rerun": {
+      "exit_code": 0,
+      "tests": 84,
+      "test_files": 19,
+      "typecheck": "passed",
+      "production_build": "passed"
+    },
+    "bridge": {
+      "exit_code": 0,
+      "unit_tests_passed": 211,
+      "seeded_fuzz_targets_passed": 14,
+      "skipped_tests": [
+        "TestAccountsRejectSameDeviceBind",
+        "TestDiscoveryNestedMountAndPermissions",
+        "TestLocationRejectsSameDeviceDirectoryBind",
+        "TestSameDeviceBindMountRejected"
+      ],
+      "skip_reason": "Required mount privileges unavailable in the unprivileged container.",
+      "race": "passed",
+      "vet": "passed",
+      "tag": "makersvault_native_qualification",
+      "platform": "linux/amd64",
+      "native_windows_macos_execution": false,
+      "mutation_fuzzing": false
+    },
+    "browser": {
+      "selected_workflows": [
+        "ordering",
+        "folder-picker",
+        "mount"
+      ],
+      "initial_run": "5 failures before workflow execution; stale local trust script expected server.crt instead of ca.crt.",
+      "initial_image": "sha256:72b5b2b184b15e2cdf0135ca0108e1907a3fa2644e6f151fe9df06da18b97105",
+      "rebuilt_image": "sha256:b2c733f233ba2acf75af978d60e8b04618de54ee481b088a746469256303f20f",
+      "rebuilt_trust_script_sha256": "73ca82627458ca0a895e00b659cbd43aa68191a950ee36f72f1770a775cbeb79",
+      "rerun": {
+        "passed": [
+          "ordering-chromium",
+          "folder-picker-chromium",
+          "folder-picker-firefox",
+          "mount-chromium"
+        ],
+        "failed": [
+          "folder-picker-webkit"
+        ],
+        "mounted_source_preserved": true
+      },
+      "failure": "WebKit: Menu parent B summary click times out at 10000ms; another sidebar-menu-item intercepts pointer events. First two sidebar-menu checks passed. Cause beyond observed interception remains unqualified.",
+      "tls_bypass_used": false,
+      "deferred_performance_tuning_reopened": false
+    }
+  },
+  "security": {
+    "disposition": "Fresh triage/remediation required; audit command completion is not security clearance.",
+    "old_exceptions_not_after": "2026-10-12T00:00:00-04:00",
+    "old_exceptions_renewed": false,
+    "old_exceptions_transferred": false,
+    "counts_note": "Python advisory records may contain aliases. Go reports repeated traces. Image matches are package/advisory records, not a count of unique exploitable vulnerabilities. Development Python records overlap runtime records.",
+    "languages": {
+      "captured_at": "2026-10-28T13:05:58.816435+00:00",
+      "status": "audit_completed_not_release_clearance",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "lock_sha256": {
+        "api/requirements-build.lock": "d72227a29dc62ea3f688c01aa224673844fad5a15651f5f16969d805122332ad",
+        "api/requirements-dev.lock": "7003bd48f4d5a9ba596be0625f36ef7fdf601baf43d00f62eb9abaa5c7b19583",
+        "api/requirements.lock": "21a943baca1c298e9da2967bdb25c86854ab8235d98f5944b1e94d655d4bbd7f",
+        "benchmarks/organization/package-lock.json": "90685f4ed1d4fe25eb1ab4b7a4b58c199d3419f1e2bd9daa1c63fdf2c4fa2da2",
+        "benchmarks/preview/package-lock.json": "2bc7841853ef1546e351a9f653d35bec022e6f63bf015150c14fb3861200c799",
+        "slicer-bridge/go.mod": "49d06f23e0ec7f8e48794df1b7fcce355463df06189a378a10482c55abafe253",
+        "web/package-lock.json": "8217918e8120d05b8ecd3b51e7b5f814c112aced3f3702346e1fd0f7028b2ab9"
+      },
+      "scans": {
+        "go": {
+          "config": {
+            "db": "https://vuln.go.dev",
+            "db_last_modified": "2026-10-27T21:16:18Z",
+            "go_version": "go1.26.6",
+            "protocol_version": "v1.0.0",
+            "scan_level": "symbol",
+            "scan_mode": "source",
+            "scanner_name": "govulncheck",
+            "scanner_version": "v1.7.0"
+          },
+          "finding_records": 596,
+          "advisory_ids": [
+            "GO-2026-6599",
+            "GO-2026-6600",
+            "GO-2026-6603",
+            "GO-2026-6604",
+            "GO-2026-6605",
+            "GO-2026-6607",
+            "GO-2026-6608",
+            "GO-2026-6609",
+            "GO-2026-6610",
+            "GO-2026-6611",
+            "GO-2026-6612",
+            "GO-2026-6613",
+            "GO-2026-6617",
+            "GO-2026-6809"
+          ],
+          "symbol_level_advisory_ids": [
+            "GO-2026-6599",
+            "GO-2026-6600",
+            "GO-2026-6603",
+            "GO-2026-6605",
+            "GO-2026-6607",
+            "GO-2026-6608",
+            "GO-2026-6610",
+            "GO-2026-6611",
+            "GO-2026-6612",
+            "GO-2026-6613",
+            "GO-2026-6617",
+            "GO-2026-6809"
+          ]
+        },
+        "npm-organization": {
+          "exit_code": 0,
+          "vulnerabilities": {
+            "critical": 0,
+            "high": 0,
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "total": 0
+          }
+        },
+        "npm-preview": {
+          "exit_code": 0,
+          "vulnerabilities": {
+            "critical": 0,
+            "high": 0,
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "total": 0
+          }
+        },
+        "npm-production": {
+          "exit_code": 0,
+          "vulnerabilities": {
+            "critical": 0,
+            "high": 0,
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "total": 0
+          }
+        },
+        "npm-web": {
+          "exit_code": 1,
+          "vulnerabilities": {
+            "critical": 0,
+            "high": 3,
+            "info": 0,
+            "low": 0,
+            "moderate": 3,
+            "total": 6
+          }
+        },
+        "python-build": {
+          "advisories": 1,
+          "dependencies": 2,
+          "exit_code": 1,
+          "skipped": []
+        },
+        "python-development": {
+          "advisories": 54,
+          "dependencies": 43,
+          "exit_code": 1,
+          "skipped": []
+        },
+        "python-runtime": {
+          "advisories": 54,
+          "dependencies": 35,
+          "exit_code": 1,
+          "skipped": []
+        }
+      }
+    },
+    "images": {
+      "captured_at": "2026-10-28T13:10:36.052514+00:00",
+      "status": "audit_completed_not_release_clearance",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "images": {
+        "api": {
+          "id": "sha256:926d4327e610c08e2294ebe2fa3f8f24079141d74747717f72a06047d5e4cc6d",
+          "labels": {
+            "org.opencontainers.image.created": "unknown",
+            "org.opencontainers.image.revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+            "org.opencontainers.image.source": "https://github.com/VincentCinque/MakersVault",
+            "org.opencontainers.image.title": "MakersVault API",
+            "org.opencontainers.image.version": "development-gate13b"
+          }
+        },
+        "web": {
+          "id": "sha256:9e133586e0db491cb3564bfba4cedd83896202ebb7ff1aa53f64622ef8d29662",
+          "labels": {
+            "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+            "org.opencontainers.image.created": "unknown",
+            "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+            "org.opencontainers.image.licenses": "Apache-2.0",
+            "org.opencontainers.image.revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+            "org.opencontainers.image.source": "https://github.com/VincentCinque/MakersVault",
+            "org.opencontainers.image.title": "MakersVault Web",
+            "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+            "org.opencontainers.image.version": "development-gate13b"
+          }
+        }
+      },
+      "scans": {
+        "image-api": {
+          "matches": 271,
+          "severity": {
+            "Critical": 7,
+            "High": 99,
+            "Low": 24,
+            "Medium": 94,
+            "Negligible": 47
+          },
+          "scanner": "0.118.0",
+          "database_built": "2026-10-28T06:23:30Z",
+          "database_valid": true
+        },
+        "image-web": {
+          "matches": 39,
+          "severity": {
+            "Critical": 3,
+            "High": 11,
+            "Low": 8,
+            "Medium": 15,
+            "Unknown": 2
+          },
+          "scanner": "0.118.0",
+          "database_built": "2026-10-28T06:23:30Z",
+          "database_valid": true
+        }
+      }
+    }
+  },
+  "release_identity": {
+    "current_repository": "GhostLabs-ent/MakersVault",
+    "publish_guard_in_workflow": "VincentCinque/MakersVault",
+    "static_release_check": "Passed but does not detect the repository-owner mismatch.",
+    "dockerhub_namespace": "shotgunwilly555",
+    "registry_migration_authorized": false,
+    "release_candidate_selected": false
+  },
+  "captures": [
+    {
+      "directory": "containment-release-20261028-pkou1raz-full",
+      "started_at": "2026-10-28T13:04:49.093Z",
+      "finished_at": "2026-10-28T13:09:37.887Z",
+      "duration_seconds": 288.794,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 30182,
+          "sha256": "6f541e2e3180f25b1c936621210b64b73f8eda5396246c940be940fac7464928"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 14194,
+          "sha256": "e41858929c5361e6295f145f89b64a3d4cd9e8cf9639ef648146a1f97c03cb63"
+        }
+      ]
+    },
+    {
+      "directory": "containment-release-20261028-pkou1raz-web-rerun",
+      "started_at": "2026-10-28T13:10:34.827Z",
+      "finished_at": "2026-10-28T13:10:44.511Z",
+      "duration_seconds": 9.685,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 3238,
+          "sha256": "5f3ce7016731949c2c5a2f7dea1b0da519fdb69f954c9df42be6b30b4675d8ac"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 2561,
+          "sha256": "51140b785fec4438328e76887961942a0c4bedd49b0f52fee3ff11ccbde8ff30"
+        }
+      ]
+    },
+    {
+      "directory": "containment-release-20261028-pkou1raz-bridge",
+      "started_at": "2026-10-28T13:11:27.380Z",
+      "finished_at": "2026-10-28T13:12:33.922Z",
+      "duration_seconds": 66.542,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 412615,
+          "sha256": "e412d973a261f5dc0677c9fa708b3a501a6fa8d20d10568b2a883034e88998a0"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "directory": "containment-release-20261028-pkou1raz-language-audit",
+      "started_at": "2026-10-28T13:05:58.743Z",
+      "finished_at": "2026-10-28T13:06:24.261Z",
+      "duration_seconds": 25.518,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 521924,
+          "sha256": "e6819b5116ff56a6923f252e74897c7ad03563d05ec5ab4fd35e2bbb6a8eb5fa"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "directory": "containment-release-20261028-pkou1raz-image-audit",
+      "started_at": "2026-10-28T13:10:35.982Z",
+      "finished_at": "2026-10-28T13:13:04.849Z",
+      "duration_seconds": 148.867,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 7459,
+          "sha256": "59f1bf330c201380590f8529090d4e6d9c8a7e1f8ca33eceb5df95f946f67060"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "directory": "containment-release-20261028-pkou1raz-browser",
+      "started_at": "2026-10-28T13:12:28.771Z",
+      "finished_at": "2026-10-28T13:13:07.803Z",
+      "duration_seconds": 39.032,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 2444,
+          "sha256": "c499f81ef6863a1bdd5a8be284288fb6c80bad644f60053ad001db344bebfbc9"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "directory": "containment-release-20261028-pkou1raz-browser-build",
+      "started_at": "2026-10-28T13:15:16.284Z",
+      "finished_at": "2026-10-28T13:15:16.860Z",
+      "duration_seconds": 0.576,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 2084,
+          "sha256": "ae421f40f62a49029a2f8021c7057cb5e91100f9b993e965a272b9a737504387"
+        }
+      ]
+    },
+    {
+      "directory": "containment-release-20261028-pkou1raz-browser-current",
+      "started_at": "2026-10-28T13:16:07.980Z",
+      "finished_at": "2026-10-28T13:18:05.391Z",
+      "duration_seconds": 117.411,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 2444,
+          "sha256": "c887490704d14891b4c07312be8ee6ac245eeead4cf1f7ddd800a5e4ebfe776c"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "raw_evidence": {
+    "root": "Private verification state; not published",
+    "aggregate_directory": "release-readiness-20261028.Pkou1rAz",
+    "subdirectories": [
+      "language-audit",
+      "image-audit",
+      "browser",
+      "browser-current"
+    ],
+    "capture_driver": "security-hardening-run.cjs",
+    "failed_attempts_retained": true,
+    "disposable_test_stacks_cleaned": true
+  },
+  "limits": [
+    "No Make Plate application implementation or activation in this audit.",
+    "No runtime, dependency, migration or release-workflow changes.",
+    "No remote device access, physical YubiKey interaction, slicer launch or native GUI qualification.",
+    "Fresh images are development-gate13b, not the frozen Gate 5 candidate or a new public release.",
+    "No gate accepted or security exception approved by this audit."
+  ]
+}

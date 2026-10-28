@@ -1,0 +1,252 @@
+# MakersVault v5.1 release readiness
+
+**Status: not ready to publish.** The repository-identity fix and dependency
+refresh are implemented locally. Make Plate is still unfinished, native-image
+findings need disposition, the WebKit interaction failure remains open, and final
+release artifacts are not qualified. These are remaining work, not additional scope.
+
+This checkpoint supersedes older “next: owner hands-on testing” instructions.
+The owner requested automated checks instead and explicitly kept Make Plate
+required for v5.1. The agent does not publish; the owner will submit the release.
+
+## What remains
+
+| Work | Done when |
+| --- | --- |
+| Finish printer-preset import (MP-1) | The existing inactive bridge foundations are integrated with explicit consent, scoped claim/review/commit, immutable preset storage, roles/revocation and offline saved presets. Add the migration and portable/raw recovery together. Prove Windows/Linux behavior with automated evidence; qualify Bambu, Orca and Prusa separately. |
+| Build Make Plate (MP-2) | Project STL instances and quantities, a saved printer preset, deterministic packing, manual editing, bed/exclusion/height checks and immutable recipes work end to end. Preserve source bytes and scale. |
+| Deliver export and handoff (MP-3) | Editable, unsliced multi-object 3MF and exact-file slicer handoff pass automated geometry/placement/scale checks, including version-specific consumer evidence. No slicing, G-code generation or printer control. |
+| Complete feature recovery and integration (MP-4) | Fresh install, upgrade, failed/repeated migration, portable export/import, raw restore, rollback, authorization and source deletion/trash behavior pass against the finished feature. |
+| Refresh security qualification | Remediate supported dependency/base-image findings, rescan exact images and document remaining applicability and risks. Any residual acceptance is a new explicit decision, not reuse of expired exceptions. |
+| Resolve the WebKit interaction failure | Diagnose the intercepted folder-menu click below, fix the application or demonstrate and repair a harness defect, and pass the three-engine picker matrix without force-clicking through the problem. |
+| Assemble the release | Repository identity and regression checks are fixed locally. Qualify one matched API/web/bridge candidate with checksums, SBOMs, recovery evidence and accurate release notes. The owner publishes it. |
+
+The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
+and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). MP-1 is in progress;
+MP-2–MP-4 have not started. A successful bridge/parser test is not a completed
+user-facing feature. New Mac preset import, desktop Gate 12 and CNC remain
+deferred. The owner's G13-01 performance-tuning deferral is unchanged.
+
+## Initial audit checks
+
+All captures used `f7a5360a8fb46a38d1032adc6ce1a957055e136a`, with unchanged,
+clean verification inputs at each capture's start and end. Owner documentation
+edits were present; this is not a claim of a wholly clean worktree. During the
+audit, the branch moved from `1e7b3d9` to this merge revision; their only source
+diff is one README line. The agent did not merge or push it.
+
+| Automated check | Result |
+| --- | --- |
+| `make -k verify` | Passed: 424 API tests, ordinary bridge tests/build, Compose checks, smoke, containment, virtual passkeys, release contract, 25 Python and 28 Node harness tests, and HTTPS lifecycle/recovery. |
+| Web verification reexecuted outside Docker build cache | Passed: 84 tests in 19 files, TypeScript and production build. |
+| Tagged bridge race tests and vet | Passed: 211 unit tests and 14 seeded fuzz targets; four mount-related tests skipped in the unprivileged container. No mutation fuzzing or native Windows/macOS execution in this run. |
+| Current browser image | Four workflows passed: Chromium ordering, Chromium/Firefox folder picker and Chromium mounted import. WebKit folder picker failed. Mounted source bytes were preserved. |
+| Language and exact-image audits | Completed with findings; not security clearance. See below. |
+
+The lifecycle drill exercised schema 4 → 17, raw backup/restore, exact stopped
+rollback, portable v1 import/startup and fresh install. The API and Nginx processes
+retained empty capability sets and no-new-privileges. These images are labelled
+`development-gate13b`; they are not a selected public release candidate.
+
+The bridge skips are `TestAccountsRejectSameDeviceBind`,
+`TestDiscoveryNestedMountAndPermissions`, `TestLocationRejectsSameDeviceDirectoryBind`
+and `TestSameDeviceBindMountRejected`. Re-run those on an appropriately isolated
+Linux fixture with the required mount privileges; do not count them as passes.
+
+### Browser failure and retained attempts
+
+The first five browser cases failed before workflow execution because the reused
+local test image expected `/fixture/server.crt`, while the current harness mounts
+`/fixture/ca.crt`. Rebuilding the browser image from the current source fixed this
+fixture mismatch without changing application code or bypassing TLS verification.
+
+The rerun's WebKit failure is separate. After the first two sidebar-menu checks
+passed, clicking the `Menu parent B` action summary timed out after 10 seconds:
+another folder's `sidebar-menu-item` intercepted pointer events. The failing step
+is in [sidebar-menu-regression.mjs](../benchmarks/organization/sidebar-menu-regression.mjs)
+after opening parent A's menu and renaming A through the fixture API. Whether the
+remaining fault is application behavior, fixture ordering or layout is not yet
+established. It is an open interaction failure, not the deferred latency work.
+
+Both failed attempts and the successful checks are retained. Do not hide this
+failure with a forced click, a larger timeout or a blanket browser exclusion.
+
+## Initial security findings
+
+The September E4/R57/F26/H0 accounting applied only to its exact old development
+images. The [owner acceptance](evidence/gate-13/security-remaining-owner-acceptance-2026-09-12.json)
+expired no later than October 12, 2026 at 00:00 America/New_York and never authorized
+public release. It is not renewed or transferred to today's images.
+
+Fresh October 28 findings:
+
+- Production npm, organization benchmark and preview benchmark audits: zero reported
+  findings. Web development tooling: six affected packages, three high and three
+  moderate.
+- Python runtime: 54 advisory records across Pillow and PyJWT, including aliases.
+  The development audit repeats those records; the build audit adds one setuptools
+  advisory. These are not 109 independent vulnerabilities.
+- Go 1.26.6: 14 advisory IDs across 596 repeated finding records; 12 IDs have
+  symbol-level traces. This requires review, not a claim of demonstrated exploitation.
+- Grype 0.118.0 with an October 28 database: 271 API-image matches (7 critical,
+  99 high) and 39 web-image matches (3 critical, 11 high). These are raw
+  package/advisory matches, not distinct exploitable application vulnerabilities.
+
+The follow-up below verifies fixes against primary vendor advisories, updates
+locked dependencies/toolchains/base images and reruns regression and exact-image
+scans. Remaining matches still need disposition; no records were suppressed to
+obtain a clean total.
+An audit process exiting zero means it captured results, not that its findings
+passed a release policy.
+
+## Release identity fix and final artifacts
+
+The initial audit found that origin was `GhostLabs-ent/MakersVault`, but
+[release.yml](../../.github/workflows/release.yml) gated publishing on the old
+`VincentCinque/MakersVault` identity. The initial static release check missed it.
+The implementation follow-up corrects the publishing guard, OCI source labels,
+release metadata validation, Settings download links and current-facing repository
+links. Eight new tests cover identity/guard drift, old-owner image rejection and
+matching Go test/build/audit toolchains. Historical evidence is unchanged.
+
+The Docker Hub namespace stays `shotgunwilly555`; no registry migration occurred.
+Release-environment protection and secrets still need verification without exposing
+their values or triggering a release. Local contract checks do not inspect the
+repository's remote settings.
+
+After the feature and fixes are complete, select a new matched candidate and
+rerun its automation. September's schema-5 Gate 5 candidate remains historical;
+today's schema-17 development images do not replace it. Update release notes,
+support limitations, operator recovery instructions and artifact manifests to the
+actual candidate. No tag, push, deployment or workflow dispatch occurs in this audit.
+
+## Automated acceptance instead of owner test chores
+
+No mandatory Dell tablet, Mac or physical YubiKey checklist is assigned to the
+owner. Use browser automation, virtual authenticators, native-OS tests, versioned
+slicer fixtures and recovery drills for the properties they can establish.
+Native device/UI access still requires explicit scoped consent; this direction
+does not authorize unattended GUI actions or renewed use of old SSH credentials.
+
+Record unobserved physical credential prompts, actual OS handler behavior and
+real-slicer round trips as unobserved, not passed. Add automated target-platform
+coverage where needed; a Linux test or cross-build alone cannot qualify Windows
+or macOS. If a required property cannot be automated, identify the precise gap
+and obtain a support-scope decision instead of silently removing the check or
+marking a gate accepted. Keep existing fail-closed behavior while integration is
+unfinished.
+
+## Contributor task and next implementation slice
+
+The [folder-search keyboard task](CONTRIBUTOR_STARTER_TASK.md) is reserved for the
+maintainer's friend. It includes source pointers, acceptance criteria and a first
+PR workflow. The agent must leave it unimplemented; it does not block release.
+
+The initial security/repository-identity implementation is local. Review the
+remaining native-image findings and complete MP-1's consented preset import and
+persistence/recovery slice.
+Continue through MP-2–MP-4 using the existing gates rather than adding another
+planning hierarchy. Retain the automated evidence and report only decisions that
+actually need owner input.
+
+The [sanitized audit manifest](evidence/gate-13/release-readiness-20261028.json)
+records image IDs, lock hashes, capture times, exit codes and log hashes. Full logs
+remain in private verification storage under the capture basenames in that file.
+Disposable test stacks were removed; unrelated services and owner files were
+untouched. That initial audit changed documentation only; the subsequent authorized
+implementation is recorded separately below.
+
+## Local implementation follow-up
+
+The owner authorized the next implementation with “alright lets do it”. The work
+remains uncommitted on top of `f7a5360`; no push, tag, deployment or remote workflow
+dispatch is authorized or performed. Make Plate and the contributor task are not
+implemented by this security/release-configuration slice.
+
+The refresh uses Pillow 13.0.0, PyJWT 2.15.1, setuptools 84.1.0, Go 1.26.10,
+Vite 8.2.4, Vitest 4.1.12, brace-expansion 2.1.7, postcss-selector-parser 6.1.5 and
+source-map-js 1.2.2. Python 3.11 and Nginx 1.30 stay on their existing release lines
+with refreshed digest-pinned images; Node build/test tooling moves from EOL 20 to
+22 LTS. PCRE2 advances to Debian `10.46-1~deb13u3`. The web runtime additionally
+pins Alpine `musl`/`musl-utils` `1.2.6-r3` and `zlib` `1.3.2-r1`, retaining signed
+repository verification and avoiding a broad package upgrade.
+
+Primary references: [Pillow release notes](https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html),
+[PyJWT changelog](https://pyjwt.readthedocs.io/en/stable/changelog.html),
+[setuptools advisory](https://github.com/pypa/setuptools/security/advisories/GHSA-xmj3-9gf7-h52w),
+[Go security release](https://groups.google.com/g/golang-announce/c/66pojueaQek),
+[Python security release](https://www.python.org/downloads/release/python-31118/),
+[Vite advisory](https://github.com/vitejs/vite/security/advisories/GHSA-9jrq-w75r-8gcw),
+[Vitest release](https://github.com/vitest-dev/vitest/releases/tag/v4.1.12),
+[Node release status](https://nodejs.org/en/about/previous-releases),
+[Debian PCRE2 update](https://security-tracker.debian.org/tracker/DSA-6530-1) and
+[Alpine security release](https://www.alpinelinux.org/posts/Alpine-3.21.9-3.22.7-3.23.7-3.24.3-released.html).
+
+The bundled npm 10.9.9 failed twice during lockfile generation with a null
+`edgesOut` error, including in an isolated manifest-only container. Pinned npm
+11.21.1 generated the targeted lock updates successfully without `--force` or
+`--legacy-peer-deps`. No host Node/npm installation or local `node_modules` was
+changed. The normal Docker `npm ci` and web verification then passed.
+
+### Verification after the updates
+
+The final `make -k verify` passed on October 28, 13:53:41–13:58:31 UTC:
+424 API tests, 84 web tests in 19 files, 33 Python harness tests (including eight
+new release-contract tests), 28 Node harness tests, ordinary bridge tests/build,
+Compose checks, smoke, containment, virtual passkeys and HTTPS lifecycle/recovery.
+The web test layer executed again rather than relying on a cached test result.
+Schema 4 → 17 upgrade, raw restore contract 6, portable recovery, exact stopped
+rollback and generated-preview persistence passed; API/web capabilities remained
+empty with no-new-privileges.
+
+The separate Go 1.26.10 run passed 211 unit tests and 14 seeded fuzz targets under
+the race detector, tagged vet and six Linux/Windows/macOS amd64/arm64 cross-builds.
+The same four mount-dependent tests listed above skipped explicitly. This is not
+mutation fuzzing, native Windows/macOS execution, physical-key testing or slicer
+qualification. No remote devices or native UI were accessed.
+
+The final audit finished at 14:02:19 UTC against the exact development images
+used by the final lifecycle drill:
+
+| Audit | Initial audit | After updates |
+| --- | --- | --- |
+| Python runtime / development / build advisory records | 54 / 54 / 1 | 0 / 0 / 0; no skipped dependencies |
+| npm web / production / organization / preview affected packages | 6 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| Go advisory IDs / repeated finding records | 14 / 596 | 0 / 0 |
+| API image raw matches | 271 (7 critical, 99 high) | 166 (0 critical, 55 high, 54 medium, 10 low, 47 negligible) |
+| Web image raw matches | 39 (3 critical, 11 high) | 3 (all medium) |
+
+Grype 0.118.0 used the valid database built October 28 at 06:23:30 UTC. The first
+refreshed web image still had six matches; the subsequent three-package Alpine
+update removed the fixable musl/zlib matches, and the full suite and final scan
+ran again. The three remaining web matches share one BusyBox advisory,
+[CVE-2025-60876](https://security.alpinelinux.org/vuln/CVE-2025-60876), across
+`busybox`, `busybox-binsh` and `ssl_client`; they are not three independent flaws.
+
+The API's 166 records cover 74 advisory IDs. The scanner reports 159 Debian
+matches as not-fixed or wont-fix and seven CPython matches with fixes on other
+Python release lines. Neither classification establishes application
+applicability. In particular, the newer
+[CPython temporary-directory cleanup advisory](https://cveawg.mitre.org/api/cve/CVE-2026-12345)
+needs a fresh caller/permissions review; it is not automatically excluded because
+the Python 3.11 base was refreshed. Native findings remain open, with no renewed
+exception, suppression or release clearance.
+
+The three-engine folder-picker matrix was not rerun on this dirty source: its
+qualification collector intentionally requires committed verification inputs.
+That guard remains unchanged. The prior WebKit interception failure is still
+open; passing unit tests and virtual-passkey automation do not close it.
+
+The [implementation evidence manifest](evidence/gate-13/release-fixes-20261028.json)
+records exact image IDs, lock hashes, ten capture results/log hashes and the
+402-file core source/configuration fingerprint, which stayed unchanged from the
+final full verification through the final audit. That fingerprint covers the
+application, bridge, scripts, benchmarks, Makefile, GitHub configuration and
+canonical Compose manifests, not documentation or every worktree file. The
+images explicitly carry `development-gate13b-dirty`; the base HEAD is not a claim
+that the implementation is committed or qualified for release. Disposable test
+stacks were cleaned up; unrelated services and owner files were untouched.
+
+Next: reconcile the remaining native-image risks and complete the required
+Make Plate MP-1 integration, then MP-2–MP-4, the WebKit fix and final matched
+artifact qualification. The friend's reserved keyboard task is still untouched.

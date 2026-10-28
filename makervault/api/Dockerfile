@@ -1,4 +1,4 @@
-FROM python:3.11-slim@sha256:9534e5a8e315485d4061ed659af0fd78a284c015f9b73661b41d6bab25604534 AS base
+FROM python:3.11-slim@sha256:673719e071ecf27434fd2635bbd8d00f49f4fdd81f243143438a42ced8bedf60 AS base
 ARG SOURCE_DATE_EPOCH=0
 ENV SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH"
 WORKDIR /app
@@ -36,7 +36,7 @@ LABEL org.opencontainers.image.title="MakersVault API" \
   org.opencontainers.image.version="$MAKERSVAULT_VERSION" \
   org.opencontainers.image.revision="$MAKERSVAULT_REVISION" \
   org.opencontainers.image.created="$MAKERSVAULT_CREATED" \
-  org.opencontainers.image.source="https://github.com/VincentCinque/MakersVault"
+  org.opencontainers.image.source="https://github.com/GhostLabs-ent/MakersVault"
 ENV MAKERSVAULT_VERSION="$MAKERSVAULT_VERSION" \
   MAKERSVAULT_REVISION="$MAKERSVAULT_REVISION"
 COPY docker-entrypoint.sh /usr/local/bin/

@@ -4,7 +4,7 @@
 ![Status](https://img.shields.io/badge/status-Beta%20release-brightgreen)
 ![Version](https://img.shields.io/badge/version-5.1.0--rc-blue)
 ![Docker Pulls](https://img.shields.io/docker/pulls/shotgunwilly555/makersvault-web)
-![License](https://img.shields.io/github/license/VincentCinque/MakersVault)
+![License](https://img.shields.io/github/license/GhostLabs-ent/MakersVault)
 
 
 <h1>Makers Vault</h1>
@@ -279,7 +279,7 @@ In the future there are plans to add support for more websites, but in this curr
 <h2>Slicer Bridge</h2>
 <p>For the Open in Slicer function to work, a standalone executable will need to be installed (supported for Windows and Linux). The bridge will need to be installed on any standalone machine, with the slicer installed. Example: You host Makers Vault on a Ubuntu Server but utilize the slicer on a Window's Laptop, the slicer bridge will need to be installed only once on the windows Laptop. Makers Vault is then accessed via the web browser from the Windows laptop, Open in Slicer button is clicked and the model is loaded into the Slicer of your choice.</p>
 
-<a href="https://github.com/VincentCinque/MakersVault/tree/main/makervault/slicer-bridge">The Slicer Bridge can be downloaded here.</a>
+<a href="https://github.com/GhostLabs-ent/MakersVault/tree/main/makervault/slicer-bridge">The Slicer Bridge can be downloaded here.</a>
 
 <h2>Model Bundles</h2>
 <p>Each model can include visible supporting files such as assembly PDFs, text notes, and other documentation. Expand <strong>Supporting files</strong> on a model card to add, download, or remove them. Supporting documents are included when models are downloaded as a ZIP.</p>

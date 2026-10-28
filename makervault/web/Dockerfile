@@ -1,4 +1,4 @@
-FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS dependencies
+FROM node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS dependencies
 ARG SOURCE_DATE_EPOCH=0
 ENV SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH"
 WORKDIR /app
@@ -16,7 +16,7 @@ COPY . .
 RUN npm run build
 
 # HTTP/static proxy only; image-processing/mail modules are not used by MakersVault.
-FROM nginxinc/nginx-unprivileged:1.30-alpine-slim@sha256:b1d850535f815f18e9dd12ca7e9f4d36de36a49e246ccd8ef64289b0d06bde49
+FROM nginxinc/nginx-unprivileged:1.30-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
 ARG SOURCE_DATE_EPOCH=0
 ENV SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH"
 ARG MAKERSVAULT_VERSION=development
@@ -26,10 +26,14 @@ LABEL org.opencontainers.image.title="MakersVault Web" \
   org.opencontainers.image.version="$MAKERSVAULT_VERSION" \
   org.opencontainers.image.revision="$MAKERSVAULT_REVISION" \
   org.opencontainers.image.created="$MAKERSVAULT_CREATED" \
-  org.opencontainers.image.source="https://github.com/VincentCinque/MakersVault"
+  org.opencontainers.image.source="https://github.com/GhostLabs-ent/MakersVault"
 COPY nginx.conf /etc/nginx/conf.d/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 USER root
+COPY native-packages.lock /usr/local/share/makersvault/native-packages.lock
+# Apply only these signed stable-branch fixes; no broad upgrade or untrusted APKs.
+RUN test -s /usr/local/share/makersvault/native-packages.lock \
+  && xargs -r apk add --no-cache --upgrade < /usr/local/share/makersvault/native-packages.lock
 COPY 40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 RUN chmod +x /docker-entrypoint.d/40-runtime-config.sh \
   && rm -f /etc/nginx/conf.d/default.conf \

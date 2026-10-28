@@ -88,5 +88,5 @@ match.”
 - Initial public self-hosted MakersVault beta with browser library management,
   folders/tags, model previews, link import, mounted import, and slicer bridge.
 
-[5.1.0]: https://github.com/VincentCinque/MakersVault/compare/v5...v5.1.0
-[5]: https://github.com/VincentCinque/MakersVault/releases/tag/v5
+[5.1.0]: https://github.com/GhostLabs-ent/MakersVault/compare/v5...v5.1.0
+[5]: https://github.com/GhostLabs-ent/MakersVault/releases/tag/v5

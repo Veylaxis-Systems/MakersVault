@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "local_implementation_verified_not_release_clearance",
+  "scope": "Repository identity, targeted dependency/toolchain/base-image refresh; no Make Plate implementation.",
+  "source": {
+    "base_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+    "uncommitted_changes": true,
+    "commit_created": false,
+    "fingerprint_scope": [
+      ".github",
+      "Makefile",
+      "makervault/api",
+      "makervault/web",
+      "makervault/scripts",
+      "makervault/benchmarks",
+      "makervault/slicer-bridge",
+      "makervault/docker-compose.yml",
+      "makervault/docker-compose.deploy.yml",
+      "makervault/docker-deploy.yml"
+    ],
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted array of {file,sha256}); file paths are deduplicated git ls-files -co --exclude-standard within scope, existing regular files; each sha256 hashes file bytes.",
+    "excluded_from_fingerprint": "Documentation and root README/CHANGELOG/SECURITY/CONTRIBUTING; this is not a clean-worktree claim.",
+    "initial_core_source": {
+      "files": 401,
+      "sha256": "140f285c34e1a08fe750305c8393f42acfb0ae74c73fd4e38634076bdc21abb7",
+      "unchanged_through_initial_scans": true
+    },
+    "final_core_source": {
+      "files": 402,
+      "sha256": "b208ebcbe306b1220f90bbb4b1a387dbb0680a2e341770936db03cb9f4e1fb10",
+      "unchanged_through_final_full_verification_and_audit": true
+    },
+    "changed_core_files": [
+      {
+        "file": ".github/ISSUE_TEMPLATE/config.yml",
+        "sha256": "f6595223f5f816447c0e5b18974eab2ba0cbd1ae8fc197d9b2f6ccce2453307c"
+      },
+      {
+        "file": ".github/workflows/release.yml",
+        "sha256": "b61fd14311f222876df80c4780a066c1b81f4c51efc122502e8e154f575a206b"
+      },
+      {
+        "file": "Makefile",
+        "sha256": "59a3a43355ab6875c1aacd31fed7f8dbb330327f8503ca69051b42ddf4265ff2"
+      },
+      {
+        "file": "makervault/api/Dockerfile",
+        "sha256": "812343c95340f488c40682bc073282dc6ebe452264173d61537c9b295b1a14d8"
+      },
+      {
+        "file": "makervault/api/native-packages.lock",
+        "sha256": "117da93027adf13a71a1b5f2651548515901e475d258c407ae612993c6a660c3"
+      },
+      {
+        "file": "makervault/api/requirements-build.lock",
+        "sha256": "44edd4d33957642b02f57e75e1c860cb30ac3e453e7de67ba4a77bf3a7ebcab8"
+      },
+      {
+        "file": "makervault/api/requirements-dev.lock",
+        "sha256": "54d242403e0ad9870b855a23cb03da7ce6059cd78985a3d0b2f771c5209514f5"
+      },
+      {
+        "file": "makervault/api/requirements.lock",
+        "sha256": "573a7f8b64c9e4bbd91c45d60168e23543aa84b54774db09f0a37cc32b3ffa1b"
+      },
+      {
+        "file": "makervault/api/requirements.txt",
+        "sha256": "33beda9b12cc86ffdaf95607bc1eea5fc61d2be881288ee5f374c76c6b5c226d"
+      },
+      {
+        "file": "makervault/scripts/build-release.sh",
+        "sha256": "23ae6e39f23b401711bc0724c61a880c7795e4ca21f8932b42b1ebd6b0912f2e"
+      },
+      {
+        "file": "makervault/scripts/gate13-advisory-audit.py",
+        "sha256": "5b2210842c7c04da7543780a12f96901fa13777b13e56c8ccd788fca70294f17"
+      },
+      {
+        "file": "makervault/scripts/gate13-lifecycle-drill.py",
+        "sha256": "b65899fa751150c166d909911e38de2efa8cceb9a25a05162b05e1b1a351d99a"
+      },
+      {
+        "file": "makervault/scripts/release-metadata.py",
+        "sha256": "1ad32538d4c68085ab85f87eee53c0a739ec0e948fcc58743f8ab257542ab54d"
+      },
+      {
+        "file": "makervault/scripts/tests/test_release_contract.py",
+        "sha256": "d448ca265ad3f1bb85797844b2e5ca8364538eb471082728f3630e7c275a7cd1"
+      },
+      {
+        "file": "makervault/scripts/verify-release-contract.py",
+        "sha256": "7bfe2799866b77284776e1d86f3cce22c2d1a7bec18c932407cd4b08f4042307"
+      },
+      {
+        "file": "makervault/web/Dockerfile",
+        "sha256": "efeb426d9c55222c3bc8979066506dd2b4590c3d128b478fe3429fd29cea156d"
+      },
+      {
+        "file": "makervault/web/native-packages.lock",
+        "sha256": "a6f595ec4308dd2b2ff20e42c46bd1133c49e44c6d8827425c3cd97e5139e63b"
+      },
+      {
+        "file": "makervault/web/package-lock.json",
+        "sha256": "0e4ad972300bab01cbde455bf9ff8a8b46c3624c8b64c33dae22c1f95b649a08"
+      },
+      {
+        "file": "makervault/web/package.json",
+        "sha256": "e3e029de1334b15e7424a5b70f80624b05d2c6cece68d4781419acc8602b6f1c"
+      },
+      {
+        "file": "makervault/web/src/ui/Settings.tsx",
+        "sha256": "30264b8fa89d3c4dbe7e33f9f28d4fee20f1f8ff5eca002eda7268f78b927554"
+      }
+    ]
+  },
+  "boundaries": {
+    "push": false,
+    "tag": false,
+    "deploy": false,
+    "workflow_dispatch": false,
+    "remote_device_access": false,
+    "native_ui": false,
+    "make_plate_changes": false,
+    "contributor_task_implemented": false,
+    "expired_exceptions_renewed": false,
+    "findings_suppressed": false
+  },
+  "repository": {
+    "canonical": "GhostLabs-ent/MakersVault",
+    "docker_hub_namespace_unchanged": "shotgunwilly555",
+    "remote_release_environment_and_secrets_verified": false,
+    "regression_tests_added": 8
+  },
+  "versions": {
+    "Pillow": "13.0.0",
+    "PyJWT": "2.15.1",
+    "setuptools": "84.1.0",
+    "Go": "1.26.10",
+    "Vite": "8.2.4",
+    "Vitest": "4.1.12",
+    "brace-expansion": "2.1.7",
+    "postcss-selector-parser": "6.1.5",
+    "source-map-js": "1.2.2",
+    "PCRE2": "10.46-1~deb13u3",
+    "musl": "1.2.6-r3",
+    "musl-utils": "1.2.6-r3",
+    "zlib": "1.3.2-r1"
+  },
+  "base_images": {
+    "python": "python:3.11-slim@sha256:673719e071ecf27434fd2635bbd8d00f49f4fdd81f243143438a42ced8bedf60",
+    "node": "node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+    "web": "nginxinc/nginx-unprivileged:1.30-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6",
+    "go": "golang:1.26.10@sha256:c141012f2b79382f9cb7438104ae0cd324cc548c1a605f393ef7402b87a1bd8b"
+  },
+  "final_images": {
+    "api": {
+      "id": "sha256:81839f18b867634f65f9724e9468b96328829445f0cd92b30ec56ddc0cbdecd5",
+      "labels": {
+        "org.opencontainers.image.created": "unknown",
+        "org.opencontainers.image.revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+        "org.opencontainers.image.source": "https://github.com/GhostLabs-ent/MakersVault",
+        "org.opencontainers.image.title": "MakersVault API",
+        "org.opencontainers.image.version": "development-gate13b-dirty"
+      }
+    },
+    "web": {
+      "id": "sha256:e7ebda5c0ea59389c83b7fb76366497b7f1ee4683d4038389c4b6ecfebbdfd66",
+      "labels": {
+        "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+        "org.opencontainers.image.created": "unknown",
+        "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+        "org.opencontainers.image.source": "https://github.com/GhostLabs-ent/MakersVault",
+        "org.opencontainers.image.title": "MakersVault Web",
+        "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+        "org.opencontainers.image.version": "development-gate13b-dirty"
+      }
+    }
+  },
+  "lock_sha256": {
+    "api/native-packages.lock": "117da93027adf13a71a1b5f2651548515901e475d258c407ae612993c6a660c3",
+    "api/requirements-build.lock": "44edd4d33957642b02f57e75e1c860cb30ac3e453e7de67ba4a77bf3a7ebcab8",
+    "api/requirements-dev.lock": "54d242403e0ad9870b855a23cb03da7ce6059cd78985a3d0b2f771c5209514f5",
+    "api/requirements.lock": "573a7f8b64c9e4bbd91c45d60168e23543aa84b54774db09f0a37cc32b3ffa1b",
+    "benchmarks/organization/package-lock.json": "90685f4ed1d4fe25eb1ab4b7a4b58c199d3419f1e2bd9daa1c63fdf2c4fa2da2",
+    "benchmarks/preview/package-lock.json": "2bc7841853ef1546e351a9f653d35bec022e6f63bf015150c14fb3861200c799",
+    "slicer-bridge/go.mod": "49d06f23e0ec7f8e48794df1b7fcce355463df06189a378a10482c55abafe253",
+    "web/native-packages.lock": "a6f595ec4308dd2b2ff20e42c46bd1133c49e44c6d8827425c3cd97e5139e63b",
+    "web/package-lock.json": "0e4ad972300bab01cbde455bf9ff8a8b46c3624c8b64c33dae22c1f95b649a08"
+  },
+  "final_tests": {
+    "command": "make -k verify",
+    "exit_code": 0,
+    "api_passed": 424,
+    "web_passed": 84,
+    "web_test_files": 19,
+    "web_test_layer_reexecuted": true,
+    "python_harness_passed": 33,
+    "node_harness_passed": 28,
+    "checks": [
+      "ordinary bridge tests/build",
+      "canonical Compose checks",
+      "smoke",
+      "containment",
+      "virtual passkeys",
+      "release contract",
+      "HTTPS lifecycle and recovery"
+    ],
+    "lifecycle": {
+      "upgrade": "4-to-17",
+      "raw_restore_contract": 6,
+      "portable_staged_schema": 12,
+      "portable_startup_schema": 17,
+      "portable_exact_members": 18,
+      "exact_stopped_rollback": true,
+      "generated_preview_persists_restart": true,
+      "empty_api_and_web_capability_sets": true,
+      "no_new_privileges": true
+    }
+  },
+  "bridge": {
+    "go": "1.26.10",
+    "host": "linux/amd64",
+    "race": true,
+    "qualification_tag": "makersvault_native_qualification",
+    "unit_tests_passed": 211,
+    "seeded_fuzz_targets_passed": 14,
+    "mutation_fuzzing": false,
+    "vet_passed": true,
+    "skipped": [
+      "TestAccountsRejectSameDeviceBind",
+      "TestDiscoveryNestedMountAndPermissions",
+      "TestLocationRejectsSameDeviceDirectoryBind",
+      "TestSameDeviceBindMountRejected"
+    ],
+    "skip_reason": "Mount privileges unavailable in the unprivileged Linux fixture; not counted as passes.",
+    "cross_builds": [
+      "linux/amd64",
+      "linux/arm64",
+      "windows/amd64",
+      "windows/arm64",
+      "darwin/amd64",
+      "darwin/arm64"
+    ],
+    "cross_builds_are_native_qualification": false
+  },
+  "final_audit": {
+    "captured_at": "2026-10-28T13:59:25.843420+00:00",
+    "status": "audit_completed_not_release_clearance",
+    "scans": {
+      "go": {
+        "config": {
+          "db": "https://vuln.go.dev",
+          "db_last_modified": "2026-10-27T21:16:18Z",
+          "go_version": "go1.26.10",
+          "protocol_version": "v1.0.0",
+          "scan_level": "symbol",
+          "scan_mode": "source",
+          "scanner_name": "govulncheck",
+          "scanner_version": "v1.7.0"
+        },
+        "finding_records": 0
+      },
+      "image-api": {
+        "matches": 166,
+        "severity": {
+          "High": 55,
+          "Low": 10,
+          "Medium": 54,
+          "Negligible": 47
+        },
+        "scanner": "0.118.0",
+        "database_built": "2026-10-28T06:23:30Z",
+        "database_valid": true
+      },
+      "image-web": {
+        "matches": 3,
+        "severity": {
+          "Medium": 3
+        },
+        "scanner": "0.118.0",
+        "database_built": "2026-10-28T06:23:30Z",
+        "database_valid": true
+      },
+      "npm-organization": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "npm-preview": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "npm-production": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "npm-web": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "python-build": {
+        "advisories": 0,
+        "dependencies": 2,
+        "exit_code": 0,
+        "skipped": []
+      },
+      "python-development": {
+        "advisories": 0,
+        "dependencies": 43,
+        "exit_code": 0,
+        "skipped": []
+      },
+      "python-runtime": {
+        "advisories": 0,
+        "dependencies": 35,
+        "exit_code": 0,
+        "skipped": []
+      }
+    },
+    "raw_reports": [
+      {
+        "file": "summary.json",
+        "sha256": "c71d6bb8cd83824f838e97b64fae6e33c9a3a67f15b05f4c8c9b8fe54140e5c2"
+      },
+      {
+        "file": "image-api.json",
+        "sha256": "96dfe0e0fb001801175e4cf923fcd99397160c2bd5f0593a09cb21a7e788b602"
+      },
+      {
+        "file": "image-web.json",
+        "sha256": "d4510d89493b84ea2ac0e71a8cb61a84f9b5fa32f41ae7ddd8eb04e329b09d14"
+      },
+      {
+        "file": "go.json",
+        "sha256": "bef0c40d4ad364d81c49f4e407d5c2c47f758474042a8b5b151fa56f6c76e149"
+      }
+    ]
+  },
+  "remaining_native": {
+    "disposition": "open; raw scanner matches are not counts of exploitable application vulnerabilities",
+    "api_distinct_advisory_ids": 74,
+    "api_fix_states": {
+      "fixed_on_other_python_lines": 7,
+      "not_fixed": 47,
+      "wont_fix": 112
+    },
+    "web_distinct_advisory_ids": 1,
+    "web_advisory": "CVE-2025-60876",
+    "web_packages": [
+      "busybox",
+      "busybox-binsh",
+      "ssl_client"
+    ],
+    "new_python_cleanup_advisory_requiring_review": "CVE-2026-12345",
+    "critical_matches": 0
+  },
+  "retained_limitations": [
+    "Make Plate remains required, unfinished and inactive.",
+    "WebKit folder-menu interception failure from the initial audit remains unresolved.",
+    "Three-engine folder-picker qualification was not rerun: its committed-source requirement remains intact.",
+    "No physical passkey, native Windows/macOS execution, or real slicer round trip in this slice.",
+    "Four mount-dependent bridge tests skipped, not passed.",
+    "September image-specific exceptions expired; no transfer or renewal.",
+    "Remote release-environment protection/secrets and final matched candidate remain unqualified.",
+    "Friend's folder-search Escape/clear-focus task is reserved and unimplemented."
+  ],
+  "attempts": {
+    "npm10_lock_generation_failures": 2,
+    "error": "Cannot read properties of null (reading 'edgesOut')",
+    "successful_generation_npm": "11.21.1",
+    "force_or_legacy_peer_deps": false,
+    "normal_docker_npm_ci_passed": true,
+    "first_refreshed_web_raw_matches": 6,
+    "after_exact_musl_and_zlib_updates": 3
+  },
+  "private_evidence_directory_basename": "release-fixes-20261028.78FDqL1u",
+  "captures": [
+    {
+      "name": "lock",
+      "purpose": "lock generation",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-lock",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:40:12.657Z",
+      "finished_at": "2026-10-28T13:40:21.279Z",
+      "duration_seconds": 8.622,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 18,
+          "sha256": "4c2a0edc189edd72682ff8adda87e72f27972256071a3d6d6047b99e6aa11b40"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 208,
+          "sha256": "377de7d896506376a8a039487f5f1a2d071010819947c8dbbc2a1f825e574c6d"
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "purpose": "initial API verification",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-api",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:40:13.846Z",
+      "finished_at": "2026-10-28T13:43:26.506Z",
+      "duration_seconds": 192.66,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 627,
+          "sha256": "116eea51be51cf86d834a1f84a86118b2e272f2b5eb31ad2a539ae7379ef89e7"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 25747,
+          "sha256": "50bbe34f3c2f2d36ee51dd3784322e2a232b2fb4403b11b4da5a1c25158c98fc"
+        }
+      ]
+    },
+    {
+      "name": "lock-transitive",
+      "purpose": "targeted transitive lock generation",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-lock-transitive",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:41:40.964Z",
+      "finished_at": "2026-10-28T13:41:46.512Z",
+      "duration_seconds": 5.548,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 21,
+          "sha256": "531a1d3f3056d04fe60eec069c20d375cf28f4480bda49f311353ed89a84e8ae"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 208,
+          "sha256": "377de7d896506376a8a039487f5f1a2d071010819947c8dbbc2a1f825e574c6d"
+        }
+      ]
+    },
+    {
+      "name": "bridge",
+      "purpose": "Go race, tagged vet and cross-builds",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-bridge",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:41:25.747Z",
+      "finished_at": "2026-10-28T13:44:20.989Z",
+      "duration_seconds": 175.242,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 412663,
+          "sha256": "6cbd780dab90b5f81c600e6e365502c1d2abaa88a531a7aec34ae3f59f79fd11"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 1136,
+          "sha256": "85660f7c57bf7229e9dc4ae5d0f0defd729b6864250a9e7738aa2b7d71dd702d"
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "purpose": "first full verification",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-full",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:43:13.371Z",
+      "finished_at": "2026-10-28T13:48:37.446Z",
+      "duration_seconds": 324.075,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 34765,
+          "sha256": "c38a7eeb1cd38a42bb1c9564a2a9892c4c87b4684d6c7108250995d053d2e3bd"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 23406,
+          "sha256": "b4d88001f586099015b83f533cb3d5373fb62c94c08f2192532c5c8e5baff52f"
+        }
+      ]
+    },
+    {
+      "name": "languages",
+      "purpose": "first language audits",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-languages",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:43:14.537Z",
+      "finished_at": "2026-10-28T13:43:40.014Z",
+      "duration_seconds": 25.477,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 2213,
+          "sha256": "241c56fd0cbcc5b30582c4268c54b2fe6464b2ec07f06d40245ecda8c12fddff"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "web",
+      "purpose": "uncached standalone web verification",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-web",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:47:12.246Z",
+      "finished_at": "2026-10-28T13:47:20.190Z",
+      "duration_seconds": 7.944,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 3235,
+          "sha256": "c171fb0cf506742fa34cf64190905507150968d5b03f05a46b9d5c2521191909"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 2561,
+          "sha256": "51140b785fec4438328e76887961942a0c4bedd49b0f52fee3ff11ccbde8ff30"
+        }
+      ]
+    },
+    {
+      "name": "images",
+      "purpose": "first refreshed exact-image audits",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-images",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:48:45.398Z",
+      "finished_at": "2026-10-28T13:51:13.290Z",
+      "duration_seconds": 147.892,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 7427,
+          "sha256": "05164d1e2c344a29806e3732386ed2e13a48f0bab5c7c06fb06ca6262eedfa85"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "full-final",
+      "purpose": "final full verification after Alpine updates",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-full-final",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:53:41.962Z",
+      "finished_at": "2026-10-28T13:58:31.469Z",
+      "duration_seconds": 289.507,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 32796,
+          "sha256": "b3c35ed3a5360ff55418f42dfda0c58a8244d7e35dfad59c82c69188d5114149"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 22332,
+          "sha256": "bec4ee6ee5d81a456a997380662f55d7d0b6054268c1527695ec299f54ae19c2"
+        }
+      ]
+    },
+    {
+      "name": "final-audit",
+      "purpose": "final language and exact-image audits",
+      "private_capture_basename": "containment-release-fixes-20261028-78fdql1u-final-audit",
+      "source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "end_source_revision": "f7a5360a8fb46a38d1032adc6ce1a957055e136a",
+      "started_at": "2026-10-28T13:59:25.731Z",
+      "finished_at": "2026-10-28T14:02:19.157Z",
+      "duration_seconds": 173.426,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 8843,
+          "sha256": "85be03b31728ad64bac9c79b77f763c4c55b169d7642c4eb1a2df7f18d6b064b"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

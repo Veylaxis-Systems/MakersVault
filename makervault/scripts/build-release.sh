@@ -75,7 +75,7 @@ docker build --provenance=false $build_args -t "$web_image" "$app_dir/web"
 docker image inspect "$api_image" > "$output_dir/api-image-inspect.json"
 docker image inspect "$web_image" > "$output_dir/web-image-inspect.json"
 
-golang_image="golang@sha256:0d1d3a794be25f809dd2cb3160d8c73276c4056a9f8242a138e908ddeee7b6b6"
+golang_image="golang:1.26.10@sha256:c141012f2b79382f9cb7438104ae0cd324cc548c1a605f393ef7402b87a1bd8b"
 bridge_dir="$app_dir/slicer-bridge"
 uid=$(id -u)
 gid=$(id -g)

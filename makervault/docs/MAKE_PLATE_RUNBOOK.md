@@ -1,5 +1,13 @@
 # Upload progress and Make Plate — release-scope amendment
 
+**2026-10-28 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
+and requests automated checks instead of mandatory owner hands-on testing. See
+the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
+progress; MP-2–MP-4 are not started. The older hands-on-next-step wording below is
+historical. Native/platform properties still need evidence or an explicit support
+decision; mocks and cross-builds are not real-device passes. No activation or
+security exception is granted by this testing-workflow change.
+
 **Decision date:** 2026-09-12. **Entry:** `4858147` (schema 17).
 **Status:** MP-0 and [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md) accepted
 2026-09-12. MP-1 is in progress: Bambu projection, Linux file access and the
@@ -309,11 +317,12 @@ no longer qualify a changed worktree. Do not weaken them or rewrite old pass rec
 
 Keep API/schema unchanged during UP-1. Before later additive migrations, document
 the complete portable/raw-recovery behavior and review the contract. No live-vault
-experiments or desktop-handler changes without scoped device permission. Physical
-YubiKey and Windows/Bambu checks remain unperformed; macOS/Linux runtime evidence
-or explicit owner support decisions remain necessary. Gate 12's desktop deferral
+experiments or desktop-handler changes without scoped device permission. Under the
+October 28 direction, replace owner test chores with automated evidence and report
+unobserved physical/native behavior explicitly; do not invent device passes.
+Platform evidence or explicit owner support decisions remain necessary. Gate 12's desktop deferral
 and G13-01's performance deferral are unchanged. The frozen Gate 5 candidate stays
-at `f6ff55b`; all commits remain local and publication requires separate approval.
+at `f6ff55b`; this work does not authorize the agent to push or publish.
 
 ## References and known format constraints
 
