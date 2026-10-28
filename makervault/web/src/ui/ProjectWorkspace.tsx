@@ -20,6 +20,7 @@ import {
 } from "../lib/settings";
 import AssetGrid from "./AssetGrid";
 import ProjectRelationships from "./ProjectRelationships";
+import ProjectPlates from "./ProjectPlates";
 import TagBadge from "./TagBadge";
 import TagInput from "./TagInput";
 import { useVaultCapabilities } from "../lib/CapabilityContext";
@@ -275,6 +276,8 @@ export default function ProjectWorkspace({
         membershipVersion={membershipVersion}
         onUnauthorized={onUnauthorized}
       />
+
+      <ProjectPlates key={projectId} projectId={projectId} onUnauthorized={onUnauthorized} />
 
       <AssetGrid
         key={`${projectId}-${membershipVersion}`}
