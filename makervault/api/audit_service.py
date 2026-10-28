@@ -89,6 +89,8 @@ _EXPLICIT_ACTIONS: Mapping[tuple[str, str], str] = {
     ("POST", "/plate-recipes/{recipe_id}/restore"): "plate.restore",
     ("POST", "/plate-recipes/{recipe_id}/permanent"): "plate.delete",
     ("POST", "/plate-recipes/{recipe_id}/export"): "plate.export",
+    ("POST", "/plate-recipes/{recipe_id}/handoff"): "plate.handoff.create",
+    ("GET", "/plates/handoff/redeem"): "plate.handoff.redeem",
 }
 _MUTATION_ACTIONS: Mapping[Permission, str] = {
     Permission.PRESET_IMPORT: "preset.import",

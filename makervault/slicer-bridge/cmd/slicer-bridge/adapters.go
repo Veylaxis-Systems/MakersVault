@@ -47,6 +47,7 @@ type ResolvedAdapter struct {
 
 var allowedContentRoles = map[string]bool{
 	"primary": true, "revision_primary": true, "supporting": true, "prepared": true,
+	generatedPlateRole: true,
 }
 
 var allowedAdapterExtensions = map[string]bool{
@@ -93,10 +94,14 @@ func platformCatalog(windows, linux, darwin []string) map[string]AdapterPlatform
 }
 
 func slicerManifest(id, label string, windows, linux, darwin []string) AdapterManifest {
+	roles := []string{"primary", "revision_primary", "prepared"}
+	if plateAdapter(id) {
+		roles = append(roles, generatedPlateRole)
+	}
 	return AdapterManifest{
 		Version: adapterCatalogVersion, ID: id, Label: label,
 		LegacyTools:  []string{"slicer"},
-		ContentRoles: []string{"primary", "revision_primary", "prepared"},
+		ContentRoles: roles,
 		Extensions:   []string{".stl", ".3mf", ".step", ".stp", ".obj", ".gcode", ".gco", ".bgcode"},
 		Platforms:    platformCatalog(windows, linux, darwin),
 	}
@@ -260,6 +265,9 @@ func customAdapterManifest(id string, custom CustomAdapterConfig, platform strin
 }
 
 func customAdapterDefinition(id string, custom CustomAdapterConfig, platform string) (AdapterManifest, error) {
+	if stringSliceContains(custom.ContentRoles, generatedPlateRole) {
+		return AdapterManifest{}, errors.New("generated plates require a built-in Bambu, Orca or Prusa adapter")
+	}
 	if platform != "windows" && platform != "linux" && platform != "darwin" {
 		return AdapterManifest{}, errors.New("custom adapter platform is unsupported")
 	}

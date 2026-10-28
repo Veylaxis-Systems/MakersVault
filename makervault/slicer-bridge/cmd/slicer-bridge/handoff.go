@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -33,14 +35,17 @@ var engraverExtensions = map[string]bool{
 }
 
 type ProtocolRequest struct {
-	Tool        string
-	AppID       string
-	ContentRole string
-	Adapter     AdapterManifest
-	RedeemURL   string
-	Origin      string
-	Grant       string
-	Filename    string
+	Tool         string
+	AppID        string
+	ContentRole  string
+	Adapter      AdapterManifest
+	RedeemURL    string
+	Origin       string
+	Grant        string
+	Filename     string
+	ExpectedSHA  string
+	ExpectedSize int64
+	ArtifactID   string
 }
 
 func parseProtocolRequest(raw string) (ProtocolRequest, error) {
@@ -97,10 +102,18 @@ func parseProtocolRequest(raw string) (ProtocolRequest, error) {
 		return ProtocolRequest{}, errors.New("general adapter fields are not allowed for legacy handoffs")
 	}
 	filename := sanitizeFilename(query.Get("filename"))
-	return ProtocolRequest{
+	request := ProtocolRequest{
 		Tool: tool, AppID: appID, ContentRole: contentRole,
 		RedeemURL: redeemURL, Origin: origin, Grant: grant, Filename: filename,
-	}, nil
+	}
+	if contentRole == generatedPlateRole {
+		if err := parseGeneratedPlate(parsed, &request); err != nil {
+			return ProtocolRequest{}, err
+		}
+	} else if query.Has("sha256") || query.Has("size") || query.Has("artifact") {
+		return ProtocolRequest{}, errors.New("plate identity fields require the generated plate role")
+	}
+	return request, nil
 }
 
 func validateRedemptionURL(raw string) (string, string, error) {
@@ -182,6 +195,9 @@ func extensionAllowed(tool, filename string) bool {
 }
 
 func adapterAllows(adapter AdapterManifest, contentRole, filename string) bool {
+	if contentRole == generatedPlateRole && (!plateAdapter(adapter.ID) || filepath.Ext(filename) != ".3mf") {
+		return false
+	}
 	if !stringSliceContains(adapter.ContentRoles, contentRole) {
 		return false
 	}
@@ -189,6 +205,11 @@ func adapterAllows(adapter AdapterManifest, contentRole, filename string) bool {
 }
 
 func downloadGrantedFile(request ProtocolRequest, cfg Config, downloadDir string) (targetPath string, resultErr error) {
+	if request.ContentRole == generatedPlateRole {
+		if err := validateGeneratedPlate(request); err != nil {
+			return "", err
+		}
+	}
 	maxMB := cfg.MaxDownloadMB
 	if maxMB <= 0 {
 		maxMB = defaultMaxDownloadMB
@@ -197,9 +218,16 @@ func downloadGrantedFile(request ProtocolRequest, cfg Config, downloadDir string
 		return "", errors.New("configured download limit is too large")
 	}
 	maxBytes := int64(maxMB) * 1024 * 1024
+	if request.ContentRole == generatedPlateRole {
+		if request.ExpectedSize > maxBytes {
+			return "", errors.New("generated plate exceeds the configured download limit")
+		}
+		maxBytes = request.ExpectedSize
+	}
 
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.Proxy = nil
+	defer transport.CloseIdleConnections()
 	client := &http.Client{
 		Timeout:   5 * time.Minute,
 		Transport: transport,
@@ -234,6 +262,12 @@ func downloadGrantedFile(request ProtocolRequest, cfg Config, downloadDir string
 	}
 
 	filename := filenameFromResponse(response, request.Filename)
+	if request.ContentRole == generatedPlateRole {
+		if err := validatePlateResponse(request, response); err != nil {
+			return "", err
+		}
+		filename = request.Filename
+	}
 	allowed := extensionAllowed(request.Tool, filename)
 	if request.Tool == "open" {
 		allowed = adapterAllows(request.Adapter, request.ContentRole, filename)
@@ -254,12 +288,23 @@ func downloadGrantedFile(request ProtocolRequest, cfg Config, downloadDir string
 		}
 	}()
 
-	written, err := io.Copy(output, io.LimitReader(response.Body, maxBytes+1))
+	digest := sha256.New()
+	var destination io.Writer = output
+	if request.ContentRole == generatedPlateRole {
+		destination = io.MultiWriter(output, digest)
+	}
+	written, err := io.Copy(destination, io.LimitReader(response.Body, maxBytes+1))
 	if err != nil {
 		return "", fmt.Errorf("save handoff file: %w", err)
 	}
 	if written > maxBytes {
 		return "", fmt.Errorf("handoff file exceeds %d MiB limit", maxMB)
+	}
+	if request.ContentRole == generatedPlateRole && (written != request.ExpectedSize || hex.EncodeToString(digest.Sum(nil)) != request.ExpectedSHA) {
+		return "", errors.New("generated plate bytes differ from the exact grant; nothing was opened")
+	}
+	if err := output.Sync(); err != nil {
+		return "", fmt.Errorf("flush handoff file: %w", err)
 	}
 	if err := output.Close(); err != nil {
 		return "", fmt.Errorf("close handoff file: %w", err)

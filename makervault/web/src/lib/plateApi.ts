@@ -2,9 +2,10 @@ import { getApiBase, UnauthorizedError, type Asset, type ArtifactRevision } from
 import { authHeaders, sessionFetch } from "./auth";
 import type { PrinterPreset } from "./printerPresets";
 import type { PlateDetail, PlateInput, PlatePlan, PlateRecipe, PlateSaved, PlateSource, PlateVersion } from "./plates";
+import { plateHandoffUrl, type PlateAdapter, type PlateGrant } from "./plateHandoff";
 
-async function request<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
-  const response = await sessionFetch(`${getApiBase()}${path}`, { method: body === undefined ? "GET" : "POST",
+async function request<T>(path: string, body?: unknown, signal?: AbortSignal, base = getApiBase()): Promise<T> {
+  const response = await sessionFetch(`${base}${path}`, { method: body === undefined ? "GET" : "POST",
     headers: authHeaders(body === undefined ? {} : { "Content-Type": "application/json" }),
     body: body === undefined ? undefined : JSON.stringify(body), signal, cache: "no-store" });
   if (response.status === 401) throw new UnauthorizedError();
@@ -27,6 +28,19 @@ export const deletePlate = (recipeId: string, confirmation: string, signal?: Abo
 export const platePresets = (offset = 0, signal?: AbortSignal) => request<{ items: PrinterPreset[]; has_more: boolean }>(`/printer-presets?offset=${offset}&limit=100`, undefined, signal);
 export const plateCandidates = (projectId: string, query: string, offset = 0, signal?: AbortSignal) => request<Asset[]>(`/assets?${new URLSearchParams({ project_id: projectId, q: query, offset: String(offset), limit: "40" })}`, undefined, signal);
 export const plateRevisions = (assetId: string, signal?: AbortSignal) => request<ArtifactRevision[]>(`/asset/${id(assetId)}/revisions`, undefined, signal);
+
+export async function preparePlateHandoff(recipe: PlateDetail, adapter: PlateAdapter, signal?: AbortSignal): Promise<{ url: string; expiresAt: number }> {
+  // Start the local lifetime before generation/network transit, not on receipt.
+  const started = Date.now();
+  const base = getApiBase();
+  const result = await request<PlateGrant>(`/plate-recipes/${id(recipe.id)}/handoff`, {
+    version_id: recipe.version.id, sha256: recipe.version.sha256, adapter_id: adapter,
+  }, signal, base);
+  const url = plateHandoffUrl(result, adapter, new URL(base, window.location.href).href);
+  const expiresAt = started + result.expires_in * 1000;
+  if (Date.now() >= expiresAt) throw new Error("Plate handoff expired. Request a fresh link.");
+  return { url, expiresAt };
+}
 
 export async function downloadPlate(recipe: PlateDetail, signal?: AbortSignal): Promise<{ blob: Blob; filename: string }> {
   const response = await sessionFetch(`${getApiBase()}/plate-recipes/${id(recipe.id)}/export`, {

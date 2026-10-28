@@ -149,6 +149,8 @@ ROUTE_AUTHORIZATION: Mapping[tuple[str, str], RouteRule] = MappingProxyType(
     ("POST", "/plate-recipes/{recipe_id}/restore"): _session(Permission.CONTENT_MANAGE),
     ("POST", "/plate-recipes/{recipe_id}/permanent"): _recent(Permission.CONTENT_DELETE_PERMANENTLY),
     ("POST", "/plate-recipes/{recipe_id}/export"): _session(Permission.CONTENT_EXPORT),
+    ("POST", "/plate-recipes/{recipe_id}/handoff"): _session(Permission.HANDOFF_CREATE),
+    ("GET", "/plates/handoff/redeem"): SCOPED_HANDOFF,
 
         ("GET", "/session"): _session(Permission.SESSION_MANAGE_SELF),
         ("GET", "/sessions"): _session(Permission.SESSION_MANAGE_SELF),

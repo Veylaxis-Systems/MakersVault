@@ -6,6 +6,7 @@ import { dimensions, instanceBounds, newInstanceId, newInstances, placeInstance,
   type PlateDetail, type PlateInstance, type PlateRecipe, type PlateSource, type PlateVerdict, type PlateVersion, type SourceStatus, type Units } from "../lib/plates";
 import { presetDimensions, type PrinterPreset } from "../lib/printerPresets";
 import PlateCanvas from "./PlateCanvas";
+import { plateAdapters, type PlateAdapter } from "../lib/plateHandoff";
 
 const button = "min-h-11 rounded-md border border-panel-strong px-3 py-2 text-sm disabled:opacity-50";
 const input = "min-h-11 min-w-0 rounded-md border border-panel-strong bg-panel px-3 py-2 text-sm";
@@ -38,10 +39,18 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
   const [picker, setPicker] = React.useState(false), [query, setQuery] = React.useState(""), [candidates, setCandidates] = React.useState<Asset[]>([]), [moreCandidates, setMoreCandidates] = React.useState(false);
   const [sourceAsset, setSourceAsset] = React.useState<Asset | null>(null), [revisions, setRevisions] = React.useState<ArtifactRevision[]>([]), [review, setReview] = React.useState<Review | null>(null);
   const [busy, setBusy] = React.useState(""), [message, setMessage] = React.useState(""), [confirmation, setConfirmation] = React.useState("");
+  const [slicer, setSlicer] = React.useState<PlateAdapter | "">("");
+  const [handoff, setHandoff] = React.useState<{ url: string; expiresAt: number } | null>(null);
   const active = React.useRef<AbortController | null>(null), alive = React.useRef(true);
   const previousManage = React.useRef(capabilities.manageContent);
   const heading = React.useRef<HTMLHeadingElement>(null), entry = React.useRef<HTMLButtonElement>(null);
   React.useEffect(() => { alive.current = true; return () => { alive.current = false; active.current?.abort(); }; }, []);
+  React.useEffect(() => {
+    if (!handoff) return;
+    const timer = window.setTimeout(() => setHandoff(null), Math.max(0, handoff.expiresAt - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [handoff]);
+  React.useEffect(() => { setHandoff(null); }, [dirty, slicer, detail, editing, capabilities.createHandoff]);
   const run = async (label: string, work: (signal: AbortSignal) => Promise<void>) => {
     if (active.current) return;
     const controller = new AbortController(); active.current = controller; setBusy(label); setMessage("");
@@ -107,6 +116,8 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
   const geometry = chosen?.snapshot.content.effective || (!target ? detail?.version.content.preset.content.effective : undefined);
   const selectedInstance = instances.find(value => value.id === selected), selectedBounds = selectedInstance && instanceBounds(selectedInstance);
   const readOnly = !capabilities.manageContent || !!detail?.archived_at, disabled = !!busy || readOnly;
+  const exportUnavailable = !!busy || dirty || !detail || !!detail.archived_at || !detail.version.content.validation.valid
+    || statuses.some(s => !["verified", "requires_byte_check"].includes(s.state)) || warnings.some(w => w.endsWith("_deleted"));
   const inputBody = () => plateInput(detail?.version.id || null, chosen ? { id: chosen.id, version: chosen.current_version } : null, spacing, clearance, instances);
   const layout = (operation: "arrange" | "validate") => void run(operation === "arrange" ? "Arranging" : "Validating", async signal => {
     const result = await api.planPlate(projectId, detail?.id || null, inputBody(), operation, signal);
@@ -134,6 +145,16 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
       try { anchor.click(); }
       finally { anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 60_000); }
       setMessage(`Downloaded unsliced version ${detail.version.version}. Select the printer and review placement, units and settings in your slicer before slicing. Source files are unchanged.`);
+    });
+  };
+  const prepareHandoff = () => {
+    if (exportUnavailable || !detail || !slicer || !capabilities.createHandoff) return;
+    setHandoff(null);
+    void run("Preparing exact plate handoff", async signal => {
+      const result = await api.preparePlateHandoff(detail, slicer, signal);
+      if (signal.aborted || !alive.current) return;
+      setHandoff(result);
+      setMessage("Ready to open the saved plate. The link expires shortly; select the printer and review placement, units and settings in your slicer.");
     });
   };
   const search = (append = false) => void run("Loading sources", async signal => {
@@ -214,9 +235,18 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
         <button type="button" className={button} disabled={disabled || !geometry || !instances.length} onClick={() => layout("validate")}>Validate layout</button>
         <button type="button" className={`${button} bg-accent font-medium`} disabled={disabled || !geometry || !instances.length || !name.trim()} onClick={save}>Save recipe version</button></div>}
       {detail && capabilities.exportContent && <div className="space-y-2">
-        <button type="button" className={button} disabled={!!busy || dirty || !!detail.archived_at || !detail.version.content.validation.valid
-          || statuses.some(s => !["verified", "requires_byte_check"].includes(s.state)) || warnings.some(w => w.endsWith("_deleted"))} onClick={download}>Download unsliced 3MF</button>
+        <button type="button" className={button} disabled={exportUnavailable} onClick={download}>Download unsliced 3MF</button>
         <p className="text-xs text-muted">Exports the selected saved version with separate editable objects. {dirty ? "Save your changes first. " : ""}Sources are rechecked on every export. No printer is automatically selected; choose and verify it in your slicer. Closed, outward-facing STL shells are required; export is limited to 256 MiB and four million triangles including copies.</p>
+      </div>}
+      {detail && capabilities.createHandoff && <div className="space-y-2 rounded-lg border border-panel-strong p-3" aria-label="Open generated plate">
+        <div className="flex flex-wrap items-end gap-2"><label className="flex min-w-0 flex-col gap-1 text-sm">Open plate with<select aria-label="Open plate with" className={input} value={slicer} disabled={!!busy} onChange={e => setSlicer(e.target.value as PlateAdapter | "")}>
+          <option value="">Choose a slicer</option>{Object.entries(plateAdapters).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select></label><button className={button} disabled={exportUnavailable || !slicer} onClick={prepareHandoff}>Prepare slicer link</button>
+        {handoff && slicer && !exportUnavailable && <a className={`${button} inline-flex items-center bg-accent`} href={handoff.url} referrerPolicy="no-referrer" onClick={event => {
+          if (Date.now() >= handoff.expiresAt) { event.preventDefault(); setMessage("Plate handoff expired. Prepare a fresh link."); }
+          setHandoff(null);
+        }}>Open in {plateAdapters[slicer]}</a>}</div>
+        <p className="text-xs text-muted">Requires the matching v5.1 workstation bridge. Opens only this saved unsliced plate; the bridge verifies its exact bytes. No printer or print settings are selected automatically. Choose and verify them in your slicer. Links expire within 90 seconds.</p>
       </div>}
       {picker && !readOnly && <section className="space-y-3 rounded-lg border border-panel-strong bg-panel p-3" aria-label="Select STL revision">
         <div className="flex flex-wrap gap-2"><label className="min-w-0 flex-1"><span className="text-sm">Search Project items</span><input className={`${input} w-full`} value={query} disabled={!!busy} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") search(); }} /></label>
