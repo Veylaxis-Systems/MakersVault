@@ -23,8 +23,8 @@ required for v5.1. The agent does not publish; the owner will submit the release
 
 The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
 and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). MP-1 is in progress;
-MP-2 has geometry/worker and recipe-persistence/recovery foundations, but no recipe
-API/editor yet; MP-3–MP-4 have not started.
+MP-2 has verified geometry/worker, recipe-persistence/recovery and planning/lifecycle
+API slices; the editor is in progress and not qualified yet. MP-3–MP-4 have not started.
 A successful bridge/parser test is not a completed
 user-facing feature. New Mac preset import, desktop Gate 12 and CNC remain
 deferred. The owner's G13-01 performance-tuning deferral is unchanged.

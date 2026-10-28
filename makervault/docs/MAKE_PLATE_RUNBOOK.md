@@ -3,7 +3,7 @@
 **2026-10-28 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
 and requests automated checks instead of mandatory owner hands-on testing. See
 the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
-progress; MP-2 now has geometry/worker and recipe-persistence/recovery foundations, while MP-3–MP-4 have
+progress; MP-2 now has geometry/worker, recipe persistence/recovery and a verified planning API, while MP-3–MP-4 have
 not started. The older hands-on-next-step wording below is
 historical. Native/platform properties still need evidence or an explicit support
 decision; mocks and cross-builds are not real-device passes. No activation or
@@ -461,13 +461,57 @@ Recipe metadata is capped at 1 MiB, 100 instances, 32 unique STL revisions,
 instances count once toward source-analysis budgets. These are planning limits,
 not library upload/storage caps; the source-selection UI must explain them.
 
-**Next:** bounded authorized source analysis and unit/dimension review, cancelable
-arrangement/validation, optimistic-concurrency recipe API/lifecycle and tablet
-editor. MP-3 still owns editable unsliced 3MF and real consumer qualification.
+The subsequent planning-API checkpoint below implements authorized source analysis,
+cancelable arrangement/validation and optimistic recipe lifecycle. **Next:** browser
+unit/dimension review and tablet editor qualification. MP-3 still owns editable
+unsliced 3MF and real consumer qualification.
 MP-1 native UI/profile/version/matched dispatch remains open and inactive. This
 checkpoint is not MP-2 acceptance, final release qualification or the requested
 end-of-work UI-review container. Owner documents and the contributor task remain
 untouched; no push or publication.
+
+### MP-2 planning API checkpoint
+
+The Project-scoped analysis/layout and recipe creation/version/history/archive/
+restore/deletion routes are now implemented. All routes appear in the exhaustive
+authorization inventory: ordinary writes require `content.manage`, reads use
+`vault.read`, and permanent deletion requires recent-auth Administrator permission,
+an archived recipe and typed confirmation. Audit records action/object identifiers,
+not source paths or request bodies. Browser-supplied source bounds, local paths,
+hidden scale and unconfirmed units are rejected. HTTP JSON is capped before parsing
+and rejects duplicate fields, nonfinite numbers and malformed/deep input.
+
+Each planning operation rechecks the current account/session, Project, exact
+revision and target before computation and again before returning/saving. New
+sources must be active Project members. Sources are opened through managed/mounted
+root policy and held read-only regular-file handles, fully hashed/analyzed, and never
+rewritten. Saves use an immediate database transaction with an expected current
+version; concurrent changes fail rather than overwrite. Existing detached sources
+remain detached. Historical deleted/unavailable links retain descriptive geometry
+and warnings, never reconnect to a reused ID. Ready metadata whose original bytes
+cannot actually be read fails explicitly rather than claiming verified availability.
+
+Two in-flight planning operations per API process share a 20-second deadline across
+all source analyses and layout workers; there is no waiting job queue. Disconnect,
+caller cancellation and timeout signal owned work. A filesystem-blocked parent
+thread retains its slot until it really finishes, even after an HTTP timeout. This
+does not promise hard-real-time kernel I/O or a filesystem sandbox. Availability and
+`can_generate` describe this operation only; export must still recheck source bytes.
+Cancellation near commit can leave a completed save; reload history before retrying.
+
+The [source-bound planning evidence](evidence/gate-13/make-plate-planning-20261028.json)
+records **684 passing API tests, 87 new planning/source/job/service/HTTP cases, no
+skips**. Coverage includes real managed and mounted resolution, real geometry child
+processes, an actual ASGI disconnect, capacity retention, role/session/source races,
+optimistic-version conflicts, full-byte preservation and recent-auth deletion.
+The initial full-suite wrapper expired at 120 seconds and has no completion result;
+it is retained as incomplete, not counted. The subsequent complete capture passed
+in 176.475 seconds with unchanged API source bytes.
+
+This is an API checkpoint, not editor qualification, MP-2 acceptance, export/handoff
+or a final release candidate. Native MP-1 prerequisites and production bridge
+activation remain open. No live vault, native workstation UI or public repository
+was changed. The end-of-work local UI-review container is still pending completion.
 
 ## Verification and release posture
 

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "mp2_planning_api_verified_editor_and_export_not_qualified",
+  "source": {
+    "base_revision": "f872ed612ace1f11d1611194ec82f74cacf9b872",
+    "uncommitted_during_checks": true,
+    "scope": "API non-Markdown files only; unchanged during API7. Web work is separate and excluded, as are owner documents. No clean-worktree claim.",
+    "files": 137,
+    "sha256": "7b43d7d720b9805ed2cc35ace72fb8c72394b2778aa9ba0b67826b9c4a7c72c7",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted deduplicated {file,sha256} array from git ls-files -co --exclude-standard)."
+  },
+  "runtime": {
+    "image": "sha256:d8c9e37c5110983b93649ca13a339b3d5368b7e31244a72fc87f01894f9a0951",
+    "source": "Current API read-only bind",
+    "uid": 1000,
+    "network": "none",
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "cpus": 2,
+    "memory": "2 GiB",
+    "release_candidate": false
+  },
+  "checks": {
+    "full_api_tests": 684,
+    "new_planning_jobs_source_service_http_tests": 87,
+    "skips": 0,
+    "focused_service_http_and_regressions": 117,
+    "actual_managed_and_mounted_path_resolution": true,
+    "full_stl_hash_and_geometry": true,
+    "shared_operation_deadline": true,
+    "held_handle_replacement_and_symlink_special_refusals": true,
+    "actual_asgi_disconnect_cancellation": true,
+    "blocked_thread_retains_capacity": true,
+    "authorization_inventory_and_csrf": true,
+    "role_and_session_recheck_before_commit": true,
+    "optimistic_version_race": true,
+    "immutable_history_and_tombstones": true,
+    "explicit_units_no_hidden_scaling": true,
+    "archive_restore_recent_auth_admin_delete": true,
+    "source_and_shared_preset_preservation": true
+  },
+  "captures": [
+    {
+      "name": "containment-release-completion-20261028-plate-sources1",
+      "started_at": "2026-10-28T19:21:51.135Z",
+      "finished_at": "2026-10-28T19:21:54.469Z",
+      "duration_seconds": 3.334,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 99,
+          "sha256": "aa63850625dd266a6f434465d0a5548e25e786d5180af0597062a41d614c4517"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-service1",
+      "started_at": "2026-10-28T19:29:49.442Z",
+      "finished_at": "2026-10-28T19:30:42.271Z",
+      "duration_seconds": 52.829,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 181,
+          "sha256": "6e4b0e4b4401f16a203e321591ac5987250dbc86d324598f017f779cc6234dfe"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-api7",
+      "started_at": "2026-10-28T19:35:19.236Z",
+      "finished_at": "2026-10-28T19:38:15.711Z",
+      "duration_seconds": 176.475,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 832,
+          "sha256": "aa1a6127ce143e27560e6b13203b6b765e76d27e50d88aca3f2602a92361f71c"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "incomplete_attempt": {
+    "name": "containment-release-completion-20261028-plate-api6",
+    "cause": "lean-ctx wrapper terminated its capture after 120 seconds before the full suite finished. No result.json; not counted as a pass. API7 repeated the complete command without that wrapper timeout; full logs remain captured by the repository helper.",
+    "artifacts": [
+      {
+        "file": "started.json",
+        "bytes": 742,
+        "sha256": "29206960f97cac08b1d7770bbd44e28d106e1954627ab1118938244be1ed9da8"
+      },
+      {
+        "file": "stdout.log",
+        "bytes": 463,
+        "sha256": "5653f78d53192426bc4b530aa2a894a619d7f847d86eaee3829ccbc4f426b0c6"
+      },
+      {
+        "file": "stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "limitations": [
+    "Planning/lifecycle API checkpoint only; editor implementation is separate and not qualified by these API tests. No MP-2 acceptance or completed feature claim.",
+    "Geometry/availability responses describe that operation, not future export authority; generation must recheck bytes/lifecycle. No 3MF output or handoff implemented yet.",
+    "Two jobs per API process; no queue. Shared 20-second wall budget signals cancellation and kills owned geometry workers. Kernel-blocked parent filesystem reads may outlive the response and retain a slot until they actually finish. Not a hard-real-time or filesystem sandbox guarantee.",
+    "Existing ready database metadata with unreadable original bytes is rejected; unavailable/tombstoned historical sources may retain their embedded geometry in draft saves, never regain deleted links by reused IDs.",
+    "No workstation UI/profile or production bridge activation, live vault, owner test chores, push, publication or final UI-review container action."
+  ]
+}

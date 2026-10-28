@@ -98,11 +98,14 @@ def _late_reap(process):
         _SLOTS.release()
 
 
-def _run(request, descriptor=-1, cancelled=None):
+def _run(request, descriptor=-1, cancelled=None, deadline=None):
     if not sys.platform.startswith("linux"):
         raise PlateError("plate_worker_platform_unsupported")
     if cancelled is not None and cancelled.is_set():
         raise PlateError("plate_cancelled")
+    deadline = min(deadline, time.monotonic()+WALL_SECONDS) if deadline is not None else time.monotonic()+WALL_SECONDS
+    if time.monotonic() >= deadline:
+        raise PlateError("plate_deadline")
     try:
         data = json.dumps({"schema_version": 1, **request}, allow_nan=False, separators=(",", ":")).encode("utf-8")
     except (ValueError, TypeError, RecursionError) as exc:
@@ -113,7 +116,6 @@ def _run(request, descriptor=-1, cancelled=None):
         raise PlateError("plate_workers_busy")
     process, retained = None, False
     try:
-        deadline = time.monotonic()+WALL_SECONDS
         process = subprocess.Popen([sys.executable, "-I", "-B", str(_WORKER), str(descriptor)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             close_fds=True, pass_fds=(descriptor,) if descriptor > 2 else (),
@@ -138,7 +140,7 @@ def _run(request, descriptor=-1, cancelled=None):
             _SLOTS.release()
 
 
-def analyze_descriptor(descriptor, size, sha256, *, cancelled=None):
+def analyze_descriptor(descriptor, size, sha256, *, cancelled=None, deadline=None):
     if not sys.platform.startswith("linux"):
         raise PlateError("plate_worker_platform_unsupported")
     import fcntl
@@ -150,7 +152,7 @@ def analyze_descriptor(descriptor, size, sha256, *, cancelled=None):
             raise PlateError("stl_descriptor_invalid")
     except OSError as exc:
         raise PlateError("stl_descriptor_invalid") from exc
-    result = _run({"operation": "analyze", "size": size, "sha256": sha256}, descriptor, cancelled)
+    result = _run({"operation": "analyze", "size": size, "sha256": sha256}, descriptor, cancelled, deadline)
     try:
         if not isinstance(result, dict) or set(result) != {"schema_version", "format", "sha256", "bytes", "triangles", "bounds", "units", "attributes_ignored"} or type(result["schema_version"]) is not int or result["schema_version"] != 1 or result["format"] not in ("ascii", "binary") or result["sha256"] != sha256 or type(result["bytes"]) is not int or result["bytes"] != size or type(result["triangles"]) is not int or not 1 <= result["triangles"] <= MAX_TRIANGLES or result["units"] != "undeclared" or type(result["attributes_ignored"]) is not bool:
             raise ValueError("geometry result")
@@ -160,8 +162,8 @@ def analyze_descriptor(descriptor, size, sha256, *, cancelled=None):
     return result
 
 
-def compute_layout(preset, items, *, spacing=2, clearance=1, validate=False, cancelled=None):
-    result = _run({"operation": "validate" if validate else "arrange", "preset": preset, "instances": items, "spacing": spacing, "clearance": clearance}, cancelled=cancelled)
+def compute_layout(preset, items, *, spacing=2, clearance=1, validate=False, cancelled=None, deadline=None):
+    result = _run({"operation": "validate" if validate else "arrange", "preset": preset, "instances": items, "spacing": spacing, "clearance": clearance}, cancelled=cancelled, deadline=deadline)
     try:
         state_key = "valid" if validate else "complete"
         if not isinstance(result, dict) or set(result) != {"algorithm", "tolerance_mm", state_key, "instances"} or result["algorithm"] != ALGORITHM or result["tolerance_mm"] != TOLERANCE_MM or type(result[state_key]) is not bool or not isinstance(result["instances"], list) or len(result["instances"]) != len(items):
