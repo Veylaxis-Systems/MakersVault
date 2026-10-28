@@ -19,7 +19,8 @@ def main():
     if os.environ.get("MAKERSVAULT_ENV") != "test" or os.environ.get("DB_URL") != "sqlite:////tmp/mv-plate-editor/app.db" or os.environ.get("FILE_STORAGE") != str(root / "storage"):
         raise RuntimeError("Explicit isolated fixture environment required")
     root.mkdir()  # Refuse reuse, never clear an existing vault.
-    from test_plate_persistence import plate_vault
+    from test_plate_persistence import seed_plate
+    from test_plate_export import export_fixture
     from db import engine, LOCAL_CONTENT_STORE
     from migrations import run_migrations
     from identity_service import bootstrap_initial_administrator
@@ -38,8 +39,8 @@ def main():
         session.add(machine); session.commit()
         machine_id = machine.id
     state = SimpleNamespace(engine=engine, database=root / "app.db", storage=LOCAL_CONTENT_STORE.root, machine_id=machine_id)
-    seeded = plate_vault.__wrapped__(state)
-    next(seeded)
+    content, source_data = export_fixture()
+    seed_plate(state, content, source_data)
     with Session(state.engine) as session:
         session.add(ProjectMembership(project_id="fixture-project", asset_id="fixture-asset", created_at=timestamp()))
         session.commit()
@@ -65,7 +66,7 @@ def main():
         Path("/out/actual-api-state.json").write_text(json.dumps({"source_bytes_unchanged": True, "source_sha256": before,
             "counts": counts, "plate_content_sha256": report["plate_content_sha256"], "portable_format": exported["format_version"],
             "portable_staged_schema": restored_schema, "portable_recipe_history_equal": True}, indent=2)+"\n")
-        seeded.close(); engine.dispose()
+        engine.dispose()
 
 
 if __name__ == "__main__":

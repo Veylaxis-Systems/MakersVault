@@ -27,3 +27,50 @@ export const deletePlate = (recipeId: string, confirmation: string, signal?: Abo
 export const platePresets = (offset = 0, signal?: AbortSignal) => request<{ items: PrinterPreset[]; has_more: boolean }>(`/printer-presets?offset=${offset}&limit=100`, undefined, signal);
 export const plateCandidates = (projectId: string, query: string, offset = 0, signal?: AbortSignal) => request<Asset[]>(`/assets?${new URLSearchParams({ project_id: projectId, q: query, offset: String(offset), limit: "40" })}`, undefined, signal);
 export const plateRevisions = (assetId: string, signal?: AbortSignal) => request<ArtifactRevision[]>(`/asset/${id(assetId)}/revisions`, undefined, signal);
+
+export async function downloadPlate(recipe: PlateDetail, signal?: AbortSignal): Promise<{ blob: Blob; filename: string }> {
+  const response = await sessionFetch(`${getApiBase()}/plate-recipes/${id(recipe.id)}/export`, {
+    method: "POST", headers: authHeaders({ "Content-Type": "application/json" }), cache: "no-store", signal,
+    body: JSON.stringify({ version_id: recipe.version.id, sha256: recipe.version.sha256 }),
+  });
+  if (response.status === 401) throw new UnauthorizedError();
+  if (!response.ok) {
+    let message = "Unable to export this saved plate. Review its layout and source availability.";
+    try { const value = await response.json(); if (typeof value?.detail === "string") message = value.detail; } catch { /* No raw server page. */ }
+    throw new Error(message);
+  }
+  return readPlateDownload(response, signal);
+}
+
+export async function readPlateDownload(response: Response, signal?: AbortSignal): Promise<{ blob: Blob; filename: string }> {
+  const identity = response.headers.get("X-MakersVault-Plate-Identity") || "";
+  const length = response.headers.get("Content-Length") || "";
+  if (!/^[a-f0-9]{64}$/.test(identity) || !/^[0-9]{1,10}$/.test(length) || Number(length) < 1 || Number(length) > 256*1024*1024
+    || response.headers.get("Content-Type")?.split(";")[0] !== "model/3mf" || !response.body) {
+    await response.body?.cancel();
+    throw new Error("Invalid or oversized plate download.");
+  }
+  const reader = response.body.getReader(), chunks: ArrayBuffer[] = [];
+  let size = 0, complete = false;
+  const abort = () => { void reader.cancel().catch(() => undefined); };
+  signal?.addEventListener("abort", abort, { once: true });
+  try {
+    while (true) {
+      signal?.throwIfAborted();
+      const { done, value } = await reader.read();
+      signal?.throwIfAborted();
+      if (done) break;
+      size += value.byteLength;
+      if (size > Number(length)) throw new Error("Plate download exceeded its declared size.");
+      // Owned ArrayBuffers avoid keeping an oversized underlying chunk alive.
+      chunks.push(new Uint8Array(value).buffer);
+    }
+    if (size !== Number(length)) throw new Error("Plate download was interrupted; retry.");
+    complete = true;
+    return { blob: new Blob(chunks, { type: "model/3mf" }), filename: `plate-${identity}.3mf` };
+  } finally {
+    signal?.removeEventListener("abort", abort);
+    if (!complete) await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
+  }
+}

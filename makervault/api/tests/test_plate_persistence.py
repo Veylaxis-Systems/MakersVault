@@ -36,14 +36,19 @@ from test_recovery import rewrite_backup_manifest
 
 @pytest.fixture
 def plate_vault(vault):
-    content = recipe_fixture()
+    seed_plate(vault, recipe_fixture(), binary())
+    yield vault
+
+
+def seed_plate(vault, content, data):
+    """Shared explicit fixture seed; callers choose exact source/content together."""
     content["preset"]["machine"]["id"] = vault.machine_id
     source = content["instances"][0]["source"]
     captured = content["captured_at"]
     key = "revisions/fixture-asset/fixture-revision/fixture.stl"
     path = vault.storage / key
     path.parent.mkdir(parents=True)
-    path.write_bytes(binary())
+    path.write_bytes(data)
     preset = content["preset"]
     models = [
         Project(id=content["project_id"], name="Fixture project", created_at=captured, updated_at=captured),
@@ -55,13 +60,13 @@ def plate_vault(vault):
         PlateRecipe(id="fixture-recipe", project_id=content["project_id"], name="Fixture plate", created_at=captured, updated_at=captured),
         PlateRecipeVersion(id="fixture-version", recipe_id="fixture-recipe", version=1, preset_id=preset["id"], preset_snapshot_id=preset["snapshot_id"], machine_id=vault.machine_id,
                            content_json=canonical(content), sha256=digest(content), created_at=captured),
-        PlateRecipeInstance(version_id="fixture-version", instance_id="instance-a", asset_id=source["asset_id"], revision_id=source["revision_id"]),
     ]
+    models.extend(PlateRecipeInstance(version_id="fixture-version", instance_id=value["id"],
+        asset_id=value["source"]["asset_id"], revision_id=value["source"]["revision_id"]) for value in content["instances"])
     with Session(vault.engine) as session:
         for model in models:
             session.add(model); session.commit()
     vault.recipe_content, vault.source_path = content, path
-    yield vault
 
 
 def assert_clean(connection):

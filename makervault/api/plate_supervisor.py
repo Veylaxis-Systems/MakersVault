@@ -99,6 +99,12 @@ def _late_reap(process):
 
 
 def _run(request, descriptor=-1, cancelled=None, deadline=None):
+    return _invoke(request, _WORKER, (descriptor,) if descriptor > 2 else (),
+                   (str(descriptor),), cancelled, deadline)
+
+
+def _invoke(request, worker, descriptors, arguments, cancelled=None, deadline=None):
+    """Shared process budget for fixed internal geometry/export worker entrypoints."""
     if not sys.platform.startswith("linux"):
         raise PlateError("plate_worker_platform_unsupported")
     if cancelled is not None and cancelled.is_set():
@@ -116,10 +122,10 @@ def _run(request, descriptor=-1, cancelled=None, deadline=None):
         raise PlateError("plate_workers_busy")
     process, retained = None, False
     try:
-        process = subprocess.Popen([sys.executable, "-I", "-B", str(_WORKER), str(descriptor)],
+        process = subprocess.Popen([sys.executable, "-I", "-B", str(worker), *arguments],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            close_fds=True, pass_fds=(descriptor,) if descriptor > 2 else (),
-            start_new_session=True, cwd=str(_WORKER.parent), env={"LC_ALL": "C", "PYTHONHASHSEED": "0"})
+            close_fds=True, pass_fds=descriptors,
+            start_new_session=True, cwd=str(worker.parent), env={"LC_ALL": "C", "PYTHONHASHSEED": "0"})
         return _collect(process, data, cancelled, deadline)
     except (OSError, subprocess.SubprocessError) as exc:
         raise PlateError("plate_worker_failed") from exc

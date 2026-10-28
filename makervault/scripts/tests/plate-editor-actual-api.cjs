@@ -1,7 +1,7 @@
 // Actual React -> same-origin proxy -> complete main ASGI app -> child geometry
 // workers -> SQLite. Test-only HTTP inside an isolated Docker network, not TLS or
 // physical workstation qualification. Never starts a slicer.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const {createRequire}=require('node:module');
 const {chromium,firefox,webkit}=createRequire('/deps/package.json')('playwright-core');
 const origin='http://127.0.0.1:8080',backend='http://plate-api:8000';
@@ -55,6 +55,20 @@ const server=http.createServer((req,res)=>{
             const firstResponse=await context.request.get(origin+'/api/plate-recipes/'+recipe.id);assert.equal(firstResponse.status(),200);
             const first=await firstResponse.json();assert(first.version.content.validation.valid);assert.equal(first.version.content.instances.length,2);
             assert(first.version.content.instances.every(i=>i.unit_scale===1&&i.units_confirmed&&i.source.sha256===first.version.content.instances[0].source.sha256));
+            const exportURL=origin+'/api/plate-recipes/'+recipe.id+'/export';
+            const downloadEvent=page.waitForEvent('download');
+            const exportResponse=page.waitForResponse(response=>response.url()===exportURL);
+            await page.getByRole('button',{name:'Download unsliced 3MF',exact:true}).click();
+            const download=await downloadEvent, generated=await exportResponse;
+            assert.equal(generated.status(),200);assert.equal(generated.headers()['cache-control'],'private, no-store');
+            assert(generated.headers()['access-control-expose-headers'].includes('X-MakersVault-Plate-Identity'));
+            const outputPath=`/evidence/actual-${engine}-${viewport.width}.3mf`;
+            await download.saveAs(outputPath);assert.equal(await download.failure(),null);
+            const exportBytes=fs.readFileSync(outputPath),exportSHA=crypto.createHash('sha256').update(exportBytes).digest('hex');
+            assert.equal(exportSHA,generated.headers()['x-makersvault-content-sha256']);
+            assert.equal(exportBytes.length,Number(generated.headers()['content-length']));
+            assert.equal(download.suggestedFilename(),`plate-${generated.headers()['x-makersvault-plate-identity']}.3mf`);
+            await page.getByText(/^Downloaded unsliced version 1\./).waitFor();
             // Persist a truthful invalid draft: both copies deliberately overlap.
             // Packing order is stable instance identity, not the list's index.
             const anchor=first.version.content.instances[0],angle=anchor.transform.rotation_z_degrees*Math.PI/180;
@@ -63,11 +77,14 @@ const server=http.createServer((req,res)=>{
             const front=Math.min(...corners.map(p=>p[1]))*anchor.unit_scale+anchor.transform.translation_mm[1];
             await page.getByRole('button',{name:/^2\. fixture.stl/}).click();
             await page.getByLabel('Left X (mm)',{exact:true}).fill(String(left));await page.getByLabel('Left X (mm)',{exact:true}).press('Tab');
+            assert(await page.getByRole('button',{name:'Download unsliced 3MF',exact:true}).isDisabled());
             await page.getByLabel('Front Y (mm)',{exact:true}).fill(String(front));await page.getByLabel('Front Y (mm)',{exact:true}).press('Tab');
             await page.getByRole('button',{name:'Validate layout',exact:true}).click();
             await page.getByText('Insufficient object spacing',{exact:true}).first().waitFor();
             await page.getByRole('button',{name:'Save recipe version',exact:true}).click();await page.getByText('Saved version 2. Source files are unchanged.',{exact:true}).waitFor();
             const current=await (await context.request.get(origin+'/api/plate-recipes/'+recipe.id)).json();assert(!current.version.content.validation.valid);assert.equal(current.current_version,2);
+            assert(await page.getByRole('button',{name:'Download unsliced 3MF',exact:true}).isDisabled());
+            const invalidExport=await context.request.post(exportURL,{data:{version_id:current.version.id,sha256:current.version.sha256},headers});assert.equal(invalidExport.status(),422);
             const historical=await (await context.request.get(origin+'/api/plate-recipes/'+recipe.id+'/versions/1')).json();assert.deepEqual(historical.version,first.version);
             await page.getByLabel('Recipe version',{exact:true}).selectOption('1');await page.getByRole('heading',{name:recipeName+' · version 1',exact:true}).waitFor();
             // Check original source identity and the actual session/CSRF policy.
@@ -75,11 +92,15 @@ const server=http.createServer((req,res)=>{
             assert.equal(sourceID,'fixture-asset');
             const denied=await context.request.post(origin+'/api/plate-recipes/'+recipe.id+'/versions',{data:{},headers:{Origin:origin}});
             assert.equal(denied.status(),403);
+            const deniedExport=await context.request.post(exportURL,{data:{version_id:first.version.id,sha256:first.version.sha256},headers:{Origin:origin}});assert.equal(deniedExport.status(),403);
+            const historicalExport=await context.request.post(exportURL,{data:{version_id:first.version.id,sha256:first.version.sha256},headers});assert.equal(historicalExport.status(),200);
+            assert.equal(crypto.createHash('sha256').update(await historicalExport.body()).digest('hex'),exportSHA);
             const archived=await context.request.post(origin+'/api/plate-recipes/'+recipe.id+'/archive',{data:{},headers});assert.equal(archived.status(),200);
+            const archivedExport=await context.request.post(exportURL,{data:{version_id:first.version.id,sha256:first.version.sha256},headers});assert.equal(archivedExport.status(),404);
             const restored=await context.request.post(origin+'/api/plate-recipes/'+recipe.id+'/restore',{data:{},headers});assert.equal(restored.status(),200);
             assert.deepEqual(errors,[]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
             await page.screenshot({path:`/evidence/actual-${engine}-${viewport.width}.png`,fullPage:true});
-            results.push({engine,viewport,recipe_id:recipe.id,versions:2,source_sha256:first.version.content.instances[0].source.sha256,first_recipe_sha256:first.version.sha256,invalid_second_version:true,original_version_equal:true,status:'passed'});
+            results.push({engine,viewport,recipe_id:recipe.id,versions:2,source_sha256:first.version.content.instances[0].source.sha256,first_recipe_sha256:first.version.sha256,invalid_second_version:true,original_version_equal:true,export_sha256:exportSHA,export_bytes:exportBytes.length,export_history_equal:true,invalid_dirty_archived_export_refused:true,status:'passed'});
           }catch(error){await page.screenshot({path:`/evidence/actual-failed-${engine}-${viewport.width}.png`,fullPage:true});fs.writeFileSync(`/evidence/actual-failed-${engine}-${viewport.width}.html`,await page.content());throw error;}
           finally{await context.close();}
         }
