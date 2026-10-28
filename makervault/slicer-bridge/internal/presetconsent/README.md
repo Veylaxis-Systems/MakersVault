@@ -1,5 +1,22 @@
 # Local preset preview/consent foundation — MP-1b-8
 
+**October 28 continuation:** the local session now binds an explicit Bambu, Orca
+or Prusa adapter. Orca/Prusa add a separate opaque-ID vendor-bundle choice before
+account/saved-user selection and profile discovery. The original Bambu sequence
+is unchanged. Restart clears bundle/account choices but keeps the requested adapter;
+wrong-adapter discovery/candidates fail closed. Native picker titles are slicer-neutral.
+The API's scoped import and immutable persistence now exist separately; this local
+page still neither claims nor sends metadata, and production dispatch remains off.
+The historical slice descriptions below do not imply that current API persistence
+is absent or that native Windows synthetic execution remains wholly unperformed.
+
+Known-root hints use the existing bounded native base-directory lookup, then a
+pure validated plan for `OrcaSlicer` or `PrusaSlicer`. This performs no existence
+probe and does not choose a root. Portable/Flatpak/custom locations require explicit
+local selection, not a search or automatic fallback. Root references:
+[Orca configuration initialization](https://github.com/OrcaSlicer/OrcaSlicer/blob/8500fcdccaa10b5099ac20d252af3a7c560046f1/src/slic3r/GUI/GUI_App.cpp)
+and [Prusa configuration-folder FAQ](https://help.prusa3d.com/article/faq-prusaslicer_1789).
+
 **Inactive in production.** MP-1b-8 added the local session and HTTP handler;
 MP-1b-9a adds its bounded numeric-loopback host and actual HTTP/browser harness.
 MP-1b-9b-1 adds an inactive Windows UI helper and one-attempt owned-URL launcher.

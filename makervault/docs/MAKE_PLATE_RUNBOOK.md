@@ -36,6 +36,18 @@ profiles or native UI were accessed. Local consent integration, authenticated
 end-to-end import and the rest of Make Plate remain open and inactive. See the
 [adapter evidence](evidence/gate-13/make-plate-adapters-20261028.json).
 
+**Three-adapter local consent continuation:** the session now binds the requested
+adapter and adds explicit vendor selection for Orca/Prusa, without HTTP paths,
+automatic user-profile inclusion or changes to Bambu's sequence. The ordinary
+Linux suite passes 240 top-level entries under the race detector with no skips,
+including unprivileged permission and bind-mount negatives; Windows passes 184
+synthetic entries. The browser run passes 67 scenarios across three engines and
+two widths, including 12 adapter flows/84 new stage checks. No real profile/native
+UI or authenticated remote transfer is implied. Production dispatch stays inactive;
+next connect the separate scoped claim, matching-code approval and staged import.
+The [consent evidence](evidence/gate-13/make-plate-consent-adapters-20261028.json)
+retains the initial cross-build capture cut off by the wrapper; it is not a pass.
+
 **Decision date:** 2026-09-12. **Entry:** `4858147` (schema 17).
 **Status:** MP-0 and [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md) accepted
 2026-09-12. MP-1 is in progress: Bambu projection, Linux file access and the

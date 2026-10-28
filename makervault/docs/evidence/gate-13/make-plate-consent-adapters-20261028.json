@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "three_adapter_local_consent_verified_remote_import_inactive",
+  "source": {
+    "base_revision": "3eebced818d248e0b10713a17f623bb8f704bc42",
+    "uncommitted_during_checks": true,
+    "scope": [
+      "makervault/slicer-bridge",
+      "makervault/scripts/tests/preset-adapters-browser.cjs"
+    ],
+    "excluded": "Markdown/owner documents; not a clean-worktree assertion.",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted array of {file,sha256}), deduplicated git ls-files -co --exclude-standard, excluding Markdown.",
+    "files": 130,
+    "sha256": "395a05533e4de2740778190f38b11d36887c834f6e0a682b7d58d1364ab69bf8",
+    "captured_at": "2026-10-28T17:00:45.607Z",
+    "timing": "After completed crossbuild and native/browser checks; runtime/tests unchanged during final captures. README-only edits occurred during builds."
+  },
+  "linux": {
+    "top_level_passes": 240,
+    "failures": 0,
+    "skips": 0,
+    "race_detector": true,
+    "vet": true,
+    "unprivileged": true,
+    "fixture_bind_mount_negatives_executed": true
+  },
+  "windows": {
+    "top_level_passes": 184,
+    "failures": 0,
+    "skips": 0,
+    "os_version": "10.0.26200.0",
+    "architecture": "amd64",
+    "administrator_enabled_token": true,
+    "non_admin_qualified": false,
+    "native_ui_qualified": false,
+    "real_profiles_read": false,
+    "slicer_launched": false,
+    "installation_or_policy_changes": false,
+    "binaries": [
+      {
+        "package": "printerpreset",
+        "sha256": "55ad20eb7cc0b94bbab9bb90542c9716a862b4556df0d6de93ae246d16154e00",
+        "bytes": 6298624,
+        "remote_matched": true
+      },
+      {
+        "package": "presetfiles",
+        "sha256": "cfd9a9500cda75ac617f77dcf92a5e53a6a92346e468b8bf7ad50da46e7d6217",
+        "bytes": 6483456,
+        "remote_matched": true
+      },
+      {
+        "package": "presetworker",
+        "sha256": "2fc17e29a5d9d98e02fd8846defe84f57b2b50e262d015b92c00df985cf25736",
+        "bytes": 6551040,
+        "remote_matched": true
+      },
+      {
+        "package": "presetconsent",
+        "sha256": "8537fc41072a52e525100821d92b7a6262be83b4cdb6bcae8ea0c0bc7cb4b8f7",
+        "bytes": 15640576,
+        "remote_matched": true
+      },
+      {
+        "package": "presetui",
+        "sha256": "7e227a5993d2e73325aac0df55554c8777092c7ab15b03870e3244f0744ace1e",
+        "bytes": 6328832,
+        "remote_matched": true
+      }
+    ],
+    "matched_completed_rebuild": true,
+    "inspection": "Existing older --inspect runner only, not UI evidence."
+  },
+  "browsers": {
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "widths": [
+      1024,
+      390
+    ],
+    "scenarios": 67,
+    "new_adapter_stages": 84,
+    "fixture_sha256": "6c2621f1c7daa7b1893b3dd48c7ccf7d2a7889dff8bb67b2bb49355136aa9b3e",
+    "reports": [
+      {
+        "file": "local-http-browser-results.json",
+        "sha256": "4077ec1ab35007a3defe13e0fdf27bf6bec75827d80d852e58ed9208db6d6e09",
+        "scope": "real-loopback-http-synthetic-backend-navigation-bound-referrer-no-native-helper-or-vault",
+        "scenarios": 25
+      },
+      {
+        "file": "async-picker-browser-results.json",
+        "sha256": "0f3dd7afea2b44ffa082943accf1a5165029801b6bbf08b09e7bf1c783ad864b",
+        "scope": "real-loopback-http-synthetic-asynchronous-picker-no-native-ui-or-vault",
+        "scenarios": 30
+      },
+      {
+        "file": "adapter-browser-results.json",
+        "sha256": "ba643f2c6376142371035720d12c94e374ea8d94405a93e7d9c35c342dc3999e",
+        "scope": "three-engine actual HTTP synthetic adapter consent; no native UI, real profiles or remote transfer",
+        "scenarios": 12
+      }
+    ]
+  },
+  "builds": "Six Linux/Windows/macOS amd64/arm64 bridge and consent/UI/worker test builds plus five Windows package executables; completed crossbuild3 byte-identical to native/browser executed artifacts.",
+  "limitations": [
+    "No authenticated bridge claim/submit or production import activation.",
+    "Synthetic local HTTP/browser forms are not native desktop dialogs, installed profile conformance or slicer round trips.",
+    "MP-1 remains open; Make Plate MP-2–MP-4 and final release/security qualification remain open.",
+    "Mac-local preset import remains deferred; no changes to existing file-open scope.",
+    "No pushes/publication/live vaults/contributor-task changes."
+  ],
+  "captures": [
+    {
+      "name": "containment-release-completion-20261028-consent-adapters1",
+      "started_at": "2026-10-28T16:50:32.186Z",
+      "finished_at": "2026-10-28T16:51:45.379Z",
+      "duration_seconds": 73.193,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 64125,
+          "sha256": "2d853e5a6d6392a246c7751d40aee77afe6ecdfe9a888609cc67366b33fe29ae"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-consent-crossbuild2",
+      "status": "incomplete_wrapper_120_second_cutoff_not_passed",
+      "artifacts": [
+        {
+          "file": "started.json",
+          "bytes": 1095,
+          "sha256": "5fffd26543adc750458712d11bd98f9f9ea870f4f5c515e28590d9a4d28bf6e5"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-consent-final2",
+      "started_at": "2026-10-28T16:53:43.016Z",
+      "finished_at": "2026-10-28T16:54:52.747Z",
+      "duration_seconds": 69.731,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 63582,
+          "sha256": "a63069d5c2fb90425ceddd8720830b214ef9d8bfe5cbcb4a639326555afc36f0"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-consent-browser2",
+      "started_at": "2026-10-28T16:54:48.303Z",
+      "finished_at": "2026-10-28T16:55:51.638Z",
+      "duration_seconds": 63.335,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 1053,
+          "sha256": "b9c1aef17b7531d23902f0209820597195798240db1135c22ab734c34e5d1929"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-consent-windows2",
+      "started_at": "2026-10-28T16:56:13.223Z",
+      "finished_at": "2026-10-28T16:56:22.745Z",
+      "duration_seconds": 9.522,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 50629,
+          "sha256": "58af3a9cdda3a69fcbec730b5efec08c6be8a4f5a874e893adecdf4ec1abac02"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-consent-crossbuild3",
+      "started_at": "2026-10-28T16:56:42.611Z",
+      "finished_at": "2026-10-28T17:00:09.124Z",
+      "duration_seconds": 206.513,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

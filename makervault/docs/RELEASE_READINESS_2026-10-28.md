@@ -324,3 +324,12 @@ or slicer launch occurred; the administrator-enabled token limitation remains.
 SHA-bound public vendor profile projections pass independently for Bambu, Orca and
 Prusa. This does not qualify installed applications or activate user-facing import.
 See [adapter evidence](evidence/gate-13/make-plate-adapters-20261028.json).
+
+The next local-consent slice binds the chosen adapter throughout selection, adds
+explicit Orca/Prusa vendor choices and keeps saved-user inclusion optional. It
+passes 240 Linux race-tested top-level entries (including the previously skipped
+bind/permission checks), 184 native Windows synthetic entries and 67 actual-HTTP
+browser scenarios across Chromium/Firefox/WebKit at desktop and tablet widths.
+See [consent evidence](evidence/gate-13/make-plate-consent-adapters-20261028.json).
+These remain inactive foundations; authenticated metadata transfer and the finished
+Make Plate feature are not delivered by this checkpoint.

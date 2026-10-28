@@ -21,7 +21,7 @@ func linuxCommand(req request) (linuxTool, error) {
 	if req.Operation == "browser" {
 		return linuxTool{"gio", []string{"gio", "open", "--", req.URL}}, nil
 	}
-	return linuxTool{"zenity", []string{"zenity", "--file-selection", "--directory", "--title=MakersVault: choose a Bambu Studio data folder", "--ok-label=Use this folder"}}, nil
+	return linuxTool{"zenity", []string{"zenity", "--file-selection", "--directory", "--title=MakersVault: choose a slicer data folder", "--ok-label=Use this folder"}}, nil
 }
 
 func localDisplay(s string) bool {

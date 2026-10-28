@@ -153,7 +153,7 @@ func chooseFolder(ole syscall.Handle) (string, error) {
 	if failed(dialog.scalar(9, folderFlags)) {
 		return "", Code("ui_unavailable")
 	}
-	title, _ := syscall.UTF16PtrFromString("MakersVault: choose a Bambu Studio data folder")
+	title, _ := syscall.UTF16PtrFromString("MakersVault: choose a slicer data folder")
 	status, _, _ = syscall.SyscallN(dialog.table[17], uintptr(unsafe.Pointer(dialog)), uintptr(unsafe.Pointer(title)))
 	runtime.KeepAlive(title)
 	if failed(status) {
