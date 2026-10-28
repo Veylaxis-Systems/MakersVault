@@ -66,6 +66,11 @@ export async function checkSidebarMenus({ page, session, check, acceptNextFolder
 
   // Keep one menu open while another real UI action refreshes the folder objects.
   await trigger('Menu parent A').click(); await actions('Menu parent A').waitFor();
+  const openBounds = await actions('Menu parent A').boundingBox();
+  const siblingBounds = await trigger('Menu parent B').boundingBox();
+  assert.ok(openBounds && siblingBounds);
+  assert.ok(openBounds.x + openBounds.width <= siblingBounds.x,
+    'An open menu must leave the sibling action-trigger column unobstructed');
   await request(`/folder/${parent.id}`, 'PATCH', { name: 'Menu parent A refreshed', tags: [] });
   await trigger('Menu parent B').click();
   await actions('Menu parent B').getByRole('button', { name: 'Subfolder', exact: true }).click();
