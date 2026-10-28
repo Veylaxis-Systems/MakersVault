@@ -282,7 +282,9 @@ html, body, #root { height: 100%; }
   details[open] > .sidebar-action-trigger { color: var(--mv-text); background: color-mix(in srgb, var(--mv-text-muted) 12%, transparent); }
 
   .sidebar-folder-menu {
-    @apply absolute right-0 z-30 mt-1 w-[180px] overflow-hidden rounded-xl border p-1 shadow-2xl;
+    /* Keep the action-trigger column unobstructed, including in WebKit: users
+       must be able to open a sibling's actions while this disclosure is open. */
+    @apply absolute top-0 right-[calc(100%+4px)] z-30 w-[180px] overflow-hidden rounded-xl border p-1 shadow-2xl;
     color: var(--mv-text);
     border-color: var(--mv-border-strong);
     background: var(--mv-panel-strong);
