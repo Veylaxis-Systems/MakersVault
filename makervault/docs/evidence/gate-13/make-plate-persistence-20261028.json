@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "persistence_and_synthetic_native_checks_passed_not_release_clearance",
+  "source": {
+    "base_revision": "6445ac6095105a8f9f55066982335f601c4ff2e4",
+    "uncommitted_during_checks": true,
+    "scope": [
+      ".github",
+      "Makefile",
+      "makervault/api",
+      "makervault/web",
+      "makervault/scripts",
+      "makervault/benchmarks",
+      "makervault/slicer-bridge",
+      "makervault/docker-compose.yml",
+      "makervault/docker-compose.deploy.yml",
+      "makervault/docker-deploy.yml"
+    ],
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted array of {file,sha256}); deduplicated git ls-files -co --exclude-standard; each hash covers file bytes.",
+    "files": 412,
+    "sha256": "2103206cbe2d3df4dee710ac2a54174f1a64a9b34b9a2f8acfb172753af2e61f",
+    "fingerprint_captured": "after full verification, before further core edits",
+    "exclusions": "Owner ROADMAP and Desktop Architecture, other documentation; not a clean-worktree assertion."
+  },
+  "verification": {
+    "command": "make -k verify",
+    "api_tests": 470,
+    "web_test_layer": "unchanged cached Docker test/build layer; prior 84-test run is separate",
+    "python_harness_tests": 35,
+    "node_harness_tests": 28,
+    "bridge": "ordinary tests/build plus separate race/vet capture",
+    "lifecycle": {
+      "benchmark_session_helper": "passed",
+      "dirty": true,
+      "exact_schema4_rollback": true,
+      "external_availability_normalized": true,
+      "fresh_identity_only": true,
+      "fresh_smoke": {
+        "generated_preview_restart_sha256": "81fe920eb6e9803d394e68e306d37ed3a13d9ed5d89d1649c6719ba852a97920",
+        "https_secure_cookie_csrf": true,
+        "logout_revocation": true,
+        "non_root_api_web": true,
+        "process_privileges": {
+          "api": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapBnd": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "no_new_privileges": true,
+            "uid": 1000
+          },
+          "web": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapBnd": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "no_new_privileges": true,
+            "uid": 101,
+            "workers": [
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              },
+              {
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapBnd": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "no_new_privileges": true,
+                "uid": 101
+              }
+            ]
+          }
+        },
+        "restart_bytes": "1455ce259069704cf240787e3ba134426f9d6b04cdc49b7716a824ee905a65f6",
+        "schema": 18
+      },
+      "images": {
+        "api": "sha256:599ff7899ddef67fc9bc753c6e5227decb025da7e6a0b9246b4bb415e734bffe",
+        "web": "sha256:3088e39f0293fb8e4223ef349a12d87e38f712697cc025da64cedfd383b2269b"
+      },
+      "offline_portable_graph_equal": true,
+      "portable_format": 2,
+      "portable_import_schema": 18,
+      "portable_members_compared": 20,
+      "portable_staged_pair_verified": true,
+      "portable_startup_schema": 18,
+      "pre_start_revocation": true,
+      "preset_import_authority_destroyed": true,
+      "preset_snapshot_history_preserved": true,
+      "raw_restore_contract": 7,
+      "refusals": [
+        "nonempty_raw_target",
+        "corrupt_raw_archive",
+        "nonempty_portable_target"
+      ],
+      "revision": "6445ac6095105a8f9f55066982335f601c4ff2e4",
+      "startup_audit": true,
+      "startup_preview_reconciliation": "legacy_3mf_pending",
+      "status": "passed",
+      "upgrade": "4-to-18",
+      "version": "development-gate13b-dirty"
+    }
+  },
+  "windows": {
+    "os_version": "10.0.26200.0",
+    "architecture": "amd64",
+    "administrator_enabled_token": true,
+    "non_admin_qualified": false,
+    "native_ui_qualified": false,
+    "installed_profiles_read": false,
+    "slicer_launched": false,
+    "policy_changed": false,
+    "top_level_passes": 164,
+    "failed": 0,
+    "skipped": 0,
+    "package_test_executables": [
+      {
+        "package": "presetconsent",
+        "sha256": "0e3de60d608f25b9062b380e019fdb9d46619d04312ab8bda0e6c1e9b9742103"
+      },
+      {
+        "package": "presetfiles",
+        "sha256": "cf9f3121965f480b9c85b82b7b78227d132818ad1ed660b909887c40c04f91af"
+      },
+      {
+        "package": "presetui",
+        "sha256": "c24cd3078df4dbb3c8792b21b41995fa0917f415f5c3ff372c58f011a41a2cee"
+      },
+      {
+        "package": "presetworker",
+        "sha256": "a9f3e7d29858cc0ffbd07a3cfe4e574eee17d03d41e55e06cab274a1f1a29263"
+      },
+      {
+        "package": "printerpreset",
+        "sha256": "2c28cb7e480cb354ea6cff794bd7c8cfc3050efa93f794652945a3a415bce5c8"
+      }
+    ],
+    "local_remote_test_executable_hashes_matched": true,
+    "inspection": "--inspect only; older inspection executable in native6 was subsequently replaced with final build and inspected separately; neither establishes UI qualification"
+  },
+  "failed_attempts": [
+    "Initial SCP and quoted-path orchestration failures did not execute package tests.",
+    "PowerShell script policy refused the script; no policy change; subsequent executable runs used the normal SSH shell.",
+    "Native4 exposed unsupported ReOpenFile flags; native5 and native6 pass with identity-bound NtCreateFile.",
+    "Windows build6 contained a compiler error despite exit 0 because its inner shell lacked fail-fast; NOT a passed build. Build7 corrected both and rebuilt all five packages.",
+    "Earlier API attempts exposed old schema assertions, portable feature ordering and interrupted migration DDL rollback; final full run passes after fixes.",
+    "Initial shell-pipeline fingerprint printed a missing-file error and is excluded; this capture uses direct git byte output and hashes every listed source file."
+  ],
+  "limits": [
+    "No MP-1 acceptance or production import activation.",
+    "Orca and Prusa adapters remain required and unimplemented in this checkpoint.",
+    "No MP-2, MP-3, MP-4 or release-security closeout.",
+    "No mutation fuzzing, non-admin Windows qualification, native dialogs, installed profile conformance or slicer round trips.",
+    "No push, tag, publication or live-vault upgrade."
+  ],
+  "captures": [
+    {
+      "name": "api-mp1",
+      "started_at": "2026-10-28T15:25:06.709Z",
+      "finished_at": "2026-10-28T15:28:03.692Z",
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 553209,
+          "sha256": "9b7a47398902550d8c96e6899e53c28b662504a522c91b81027ae9fe2b293c25"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "api-mp1b",
+      "started_at": "2026-10-28T15:30:16.479Z",
+      "finished_at": "2026-10-28T15:30:55.034Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 100,
+          "sha256": "b7636f8c0a6d28f457f1aec00dae3d56ca557adbd7287b77d711cf760f064fe7"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "api-mp1c",
+      "started_at": "2026-10-28T15:33:16.187Z",
+      "finished_at": "2026-10-28T15:36:46.973Z",
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 2829,
+          "sha256": "162392cfa2eecb889cbe018fd9df016ee1ef07898086f87172f0923dcb59b733"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "api-mp1d",
+      "started_at": "2026-10-28T15:39:54.803Z",
+      "finished_at": "2026-10-28T15:39:55.641Z",
+      "exit_code": 4,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 23,
+          "sha256": "a6fc53a5cef0fe8278c459c532a5e372bbe2dd65e4c365a7d7757a210299799f"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 74,
+          "sha256": "70c6664058a258c2f9c88844e8571a9ba5f46e0fea5d1d534cf5b7c101c63b1c"
+        }
+      ]
+    },
+    {
+      "name": "api-mp1e",
+      "started_at": "2026-10-28T15:40:07.224Z",
+      "finished_at": "2026-10-28T15:40:09.197Z",
+      "exit_code": 2,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 955,
+          "sha256": "78b67da035944712257d60da16072fe5f262f33d6a2ddf66efe243ca2378cea3"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "api-mp1f",
+      "started_at": "2026-10-28T15:42:53.486Z",
+      "finished_at": "2026-10-28T15:43:49.106Z",
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 3757,
+          "sha256": "b8ae459c23c1d0a376c621d0f83a32b87161494a3d72d1c43e54d2e204e80382"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "api-mp1g",
+      "started_at": "2026-10-28T15:46:27.668Z",
+      "finished_at": "2026-10-28T15:47:45.472Z",
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 1891,
+          "sha256": "07cc54ca84a33e4aa0e709fddb3ce843e38ed6a34c3a035857307ba2bf79d60e"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "api-mp1h",
+      "started_at": "2026-10-28T15:49:32.894Z",
+      "finished_at": "2026-10-28T15:51:18.696Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 592,
+          "sha256": "574b91d279df5cd250579d3266e9c373a60466322c8414b1cc7e538ab2064a4d"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "browser",
+      "started_at": "2026-10-28T14:57:27.545Z",
+      "finished_at": "2026-10-28T14:58:47.340Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 1752,
+          "sha256": "5969e9ef7320e1929f97897a12449f7fb78f9442ca36b60e25004bba304c4a22"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "full-mp1c",
+      "started_at": "2026-10-28T15:58:03.761Z",
+      "finished_at": "2026-10-28T16:01:55.126Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 31738,
+          "sha256": "6e139f71c5968f3e60f869d8c458b4a319b91a3ef9326c780b4e67e6db4ae14c"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 15461,
+          "sha256": "178bef9932521b50f19dda7569bf5039a9b572cdb8e5a60ab52dc190f8b6e7f9"
+        }
+      ]
+    },
+    {
+      "name": "go-mp1",
+      "started_at": "2026-10-28T15:40:08.414Z",
+      "finished_at": "2026-10-28T15:40:36.627Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 353,
+          "sha256": "64c79c3ec76b2536334dc96aa1374e18300380e38ba94bd1dbc890bb524e0b31"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-build",
+      "started_at": "2026-10-28T15:16:04.738Z",
+      "finished_at": "2026-10-28T15:16:38.373Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-build2",
+      "started_at": "2026-10-28T15:23:51.898Z",
+      "finished_at": "2026-10-28T15:24:23.065Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-build3",
+      "started_at": "2026-10-28T15:30:15.304Z",
+      "finished_at": "2026-10-28T15:30:43.973Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-build4",
+      "started_at": "2026-10-28T15:33:15.007Z",
+      "finished_at": "2026-10-28T15:33:45.551Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-build5",
+      "started_at": "2026-10-28T15:35:30.228Z",
+      "finished_at": "2026-10-28T15:36:01.825Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-build6",
+      "started_at": "2026-10-28T15:46:28.840Z",
+      "finished_at": "2026-10-28T15:46:56.046Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 197,
+          "sha256": "80692cbb82ec9ce098f408ee5e9700c48f195699c81fbca37f2a19e7548bedb1"
+        }
+      ]
+    },
+    {
+      "name": "windows-build7",
+      "started_at": "2026-10-28T15:49:31.696Z",
+      "finished_at": "2026-10-28T15:50:03.327Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-native",
+      "started_at": "2026-10-28T15:26:05.980Z",
+      "finished_at": "2026-10-28T15:26:06.491Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 81,
+          "sha256": "a759e0dfa252be28b89838671cb3973170e9b28f5e7063d474661b81edc3316f"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 234,
+          "sha256": "09b213871452d8ebbf1546c97795bb09c1b6bcbe398cea1b2679cddc203a763c"
+        }
+      ]
+    },
+    {
+      "name": "windows-native2",
+      "started_at": "2026-10-28T15:26:44.665Z",
+      "finished_at": "2026-10-28T15:26:45.517Z",
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 415,
+          "sha256": "bb06f13a4a5978baf1894045abbfaf768e82f837ecfb1521eeb0ae1b5b77b27e"
+        }
+      ]
+    },
+    {
+      "name": "windows-native3",
+      "started_at": "2026-10-28T15:27:28.640Z",
+      "finished_at": "2026-10-28T15:27:32.005Z",
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 390,
+          "sha256": "8949601d3d4bae9f8ed1aae0ae3805bab9dbd4ce6d1d5a41cb3441cce037031c"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 220,
+          "sha256": "3979359fcfebfff6e5cbacb52a94f9c3cdef0857e2d4e6204871a07bdb4c14d4"
+        }
+      ]
+    },
+    {
+      "name": "windows-native4",
+      "started_at": "2026-10-28T15:28:27.398Z",
+      "finished_at": "2026-10-28T15:28:35.870Z",
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 45131,
+          "sha256": "91a5dc836988fc49ff2acd4db0349b74e657e75b8dad69d0ef2a1a08d2027113"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-native5",
+      "started_at": "2026-10-28T15:36:44.328Z",
+      "finished_at": "2026-10-28T15:36:53.571Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 42955,
+          "sha256": "1d8fe2a603a69711533d34d04ddf378f8f81ffcf8690826e640b42e9f30764bc"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "windows-native6",
+      "started_at": "2026-10-28T15:57:20.624Z",
+      "finished_at": "2026-10-28T15:57:29.732Z",
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 43145,
+          "sha256": "127c4df40708cc8787f5ce26fdd4e6800bde7a0cf4ddc5111af25e98bca3cb69"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

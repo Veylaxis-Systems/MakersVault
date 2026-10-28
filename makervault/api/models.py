@@ -108,6 +108,45 @@ class MachineProfile(SQLModel, table=True):
   archived_at: Optional[str] = Field(default=None, index=True)
 
 
+class PrinterPreset(SQLModel, table=True):
+  id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+  machine_id: Optional[str] = Field(default=None, foreign_key="machineprofile.id", index=True)
+  label: str
+  current_version: int = Field(default=1)
+  created_at: str
+  updated_at: str
+  archived_at: Optional[str] = None
+
+
+class PrinterPresetSnapshot(SQLModel, table=True):
+  __table_args__ = (UniqueConstraint("preset_id", "version"),)
+  id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+  preset_id: str = Field(foreign_key="printerpreset.id", index=True)
+  version: int
+  content_json: str
+  sha256: str
+  created_at: str
+
+
+class PresetImportRequest(SQLModel, table=True):
+  id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+  # Operational binding, not a live FK: deleting an expired session must never
+  # preserve its authority or prevent ordinary session cleanup.
+  user_id: str = Field(index=True)
+  session_id: str = Field(index=True)
+  origin: str
+  adapter_id: str
+  capability_digest: str
+  challenge_digest: Optional[str] = None
+  state: str = Field(default="pending")
+  created_at: int
+  expires_at: int = Field(index=True)
+  preview_json: Optional[str] = None
+  preview_digest: Optional[str] = None
+  commit_digest: Optional[str] = None
+  receipt_json: Optional[str] = None
+
+
 class ArtifactMachine(SQLModel, table=True):
   asset_id: str = Field(foreign_key="asset.id", primary_key=True)
   machine_id: str = Field(foreign_key="machineprofile.id", primary_key=True)

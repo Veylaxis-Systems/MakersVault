@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 import sys
 import tarfile
 import tempfile
@@ -47,6 +48,22 @@ def enrich(client, password):
     machine = client.request("/machines", method="POST", body={"name": "Recovery P1S", "category": "fdm_printer"}, expected=201)
     client.request(f"/asset/asset-prepared/machines/{machine['id']}", method="POST", expected=201)
     client.request("/asset/asset-prepared/prepared-machine", method="PUT", body={"machine_id": machine["id"]})
+    request = client.request("/preset-imports", method="POST", body={"adapter_id": "bambu"}, expected=201)
+    path = "/preset-imports/" + request["id"]
+    capability = parse_qs(urlsplit(request["launch_url"]).query)["capability"][0]
+    verifier = "a" * 64  # Synthetic fixture only, never production entropy.
+    scoped = {"Authorization": "Bearer " + capability, "X-MakersVault-Origin": client.origin,
+              "X-MakersVault-Verifier": verifier}
+    claimed = client.request(path + "/claim", method="POST", headers=scoped, body={
+        "schema_version": 1, "adapter_id": "bambu", "challenge": hashlib.sha256(verifier.encode()).hexdigest()})
+    client.request(path + "/approve", method="POST", body={"matching_code": claimed["matching_code"]})
+    candidate = json.loads((APP / "api/tests/fixtures/preset-bambu-v1.json").read_text())
+    staged = client.request(path + "/submit", method="POST", headers=scoped,
+                            body={"schema_version": 1, "presets": [candidate]})
+    client.request(path + "/commit", method="POST", body={"preview_digest": staged["preview_digest"],
+        "selections": [{"index": 0, "machine_id": machine["id"], "label": "Recovery 0.4 mm",
+                        "preset_id": None, "expected_version": None, "overrides": {}}]})
+    client.request("/preset-imports", method="POST", body={"adapter_id": "bambu"}, expected=201)
     client.request("/asset/asset-interrupted", method="DELETE")
     client.request("/session/reauthenticate", method="POST", body={"password": password})
     member = client.request("/users", method="POST", expected=201,
@@ -60,7 +77,7 @@ def assert_raw_restore(before, after):
     assert before["files"] == after["files"], "Raw restore changed stored bytes"
     assert before["tables"].keys() == after["tables"].keys(), "Raw restore changed table inventory"
     for table, rows in before["tables"].items():
-        if table not in {"browsersession", "webauthnchallenge", "recoverymarker"}:
+        if table not in {"browsersession", "webauthnchallenge", "recoverymarker", "presetimportrequest"}:
             assert rows == after["tables"][table], f"Raw restore changed {table}"
     for table, changed_field in (("browsersession", "revoked_at"), ("webauthnchallenge", "consumed_at")):
         original = {row["id"]: row for row in before["tables"][table]}
@@ -72,6 +89,12 @@ def assert_raw_restore(before, after):
                 k: v for k, v in restored[key].items() if k != changed_field}, f"Unexpected {table} mutation"
     assert after["tables"]["webauthncredential"], "Credential fixture missing"
     assert len(after["tables"]["recoverymarker"]) == len(before["tables"]["recoverymarker"]) + 1
+    assert before["tables"]["presetimportrequest"], "Import authority fixture missing"
+    assert not after["tables"]["presetimportrequest"], "Copied preset authority or staging survived restore"
+    markers = {row["id"] for row in before["tables"]["recoverymarker"]}
+    added = [row for row in after["tables"]["recoverymarker"] if row["id"] not in markers]
+    expected = sum(row["state"] in {"pending", "claimed", "approved", "staged"} for row in before["tables"]["presetimportrequest"])
+    assert len(added) == 1 and json.loads(added[0]["details_json"])["revoked_preset_imports"] == expected
 
 
 def portable_members(archive):
@@ -165,7 +188,7 @@ def main():
         assert before["schema"] == 4
         pre_backup = root / "pre-upgrade.tar.gz"
         source.backup(pre_backup, revision)
-        print("Upgrading representative schema 4 to production schema 17 over HTTPS", flush=True)
+        print("Upgrading representative schema 4 to production schema 18 over HTTPS", flush=True)
         source.start()
         client = source.client()
         client.login(source.config["AUTH_USERNAME"], source.config["AUTH_PASSWORD"])
@@ -190,11 +213,11 @@ def main():
         source.stop()
         source.offline("/app/tests/gate13_fixture.py", "seed-public-credential", "--confirm-disposable", "--user-id", member_id)
         snapshot = source.snapshot()
-        for table in ("project", "projectrelationship", "machineprofile", "artifactmachine", "webauthncredential", "webauthnchallenge", "auditevent"):
+        for table in ("project", "projectrelationship", "machineprofile", "artifactmachine", "webauthncredential", "webauthnchallenge", "auditevent", "printerpreset", "printerpresetsnapshot", "presetimportrequest"):
             assert snapshot["tables"][table], f"Missing representative {table}"
         assert any(row["revoked_at"] is None for row in snapshot["tables"]["browsersession"])
         assert any(row["consumed_at"] is None for row in snapshot["tables"]["webauthnchallenge"])
-        archive = root / "schema17.tar.gz"
+        archive = root / "schema18.tar.gz"
         source.backup(archive, revision)
 
         print("Testing refusal, matched raw restore and pre-start credential/session state", flush=True)
@@ -221,7 +244,7 @@ def main():
         assert all(row["processed_at"] is not None for row in started["tables"]["recoverymarker"])
         assert len(started["tables"]["auditevent"]) > len(snapshot["tables"]["auditevent"])
 
-        print("Exporting schema 17, importing empty schema 12, then bootstrapping a new schema-17 identity", flush=True)
+        print("Exporting portable v2/schema 18, importing empty schema 18, then bootstrapping a new identity", flush=True)
         portable(source, root, "mvault_export", "--database", "/app/data/app.db", "--storage", "/app/storage",
                  "--output", "/evidence/source.mvault", "--confirm-stopped")
         run(["python3", APP / "api/mvault_verify.py", root / "source.mvault"])
@@ -235,7 +258,10 @@ def main():
                        "--storage", "/evidence/portable-target/storage", "--confirm-stopped-empty")
         portable(imported, root, "mvault_import", *import_args)
         clean = filesystem_snapshot(target / "database/app.db", target / "storage")
-        assert clean["schema"] == 12 and "useraccount" not in clean["tables"]
+        assert clean["schema"] == 18 and not clean["tables"]["useraccount"]
+        assert not clean["tables"]["presetimportrequest"]
+        assert clean["tables"]["printerpreset"] == snapshot["tables"]["printerpreset"]
+        assert clean["tables"]["printerpresetsnapshot"] == snapshot["tables"]["printerpresetsnapshot"]
         assert portable(imported, root, "mvault_import", *import_args, check=False).returncode != 0
         assert filesystem_snapshot(target / "database/app.db", target / "storage") == clean, "Portable nonempty refusal changed imported target"
         seed_empty_volumes(imported, target / "database", target / "storage")
@@ -271,8 +297,9 @@ def main():
         fresh_stack.start()
         smoke_result = smoke(fresh_stack, version, revision)
         report = {"status": "passed", "revision": revision, "dirty": dirty, "version": version, "images": images,
-                  "upgrade": "4-to-17", "raw_restore_contract": 6, "pre_start_revocation": True,
-                  "startup_audit": True, "portable_import_schema": 12, "portable_startup_schema": SCHEMA,
+                  "upgrade": "4-to-18", "raw_restore_contract": 7, "pre_start_revocation": True,
+                  "preset_import_authority_destroyed": True, "preset_snapshot_history_preserved": True,
+                  "startup_audit": True, "portable_format": 2, "portable_import_schema": 18, "portable_startup_schema": SCHEMA,
                   "fresh_identity_only": True, "portable_members_compared": len(left),
                   "portable_staged_pair_verified": True,
                   "offline_portable_graph_equal": True, "startup_preview_reconciliation": "legacy_3mf_pending",

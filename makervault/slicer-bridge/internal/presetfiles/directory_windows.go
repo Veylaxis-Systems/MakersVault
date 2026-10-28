@@ -18,7 +18,6 @@ var (
 	getDriveType  = winKernel.NewProc("GetDriveTypeW")
 	getFinalPath  = winKernel.NewProc("GetFinalPathNameByHandleW")
 	getVolumeInfo = winKernel.NewProc("GetVolumeInformationByHandleW")
-	reOpenFile    = winKernel.NewProc("ReOpenFile")
 )
 
 const (
@@ -29,6 +28,8 @@ const (
 	fileNonDirectory   = 0x40
 	fileSynchronous    = 0x20
 	fileOpenReparse    = 0x200000
+	fileOpenNoRecall   = 0x400000
+	fileOpenByID       = 0x2000
 	readAttributes     = 0x80
 	readDataOrList     = 0x1
 	traverse           = 0x20
@@ -53,7 +54,7 @@ type directory struct {
 }
 
 func nativeAvailable() bool {
-	for _, proc := range []*syscall.LazyProc{ntCreateFile, getDriveType, getFinalPath, getVolumeInfo, reOpenFile} {
+	for _, proc := range []*syscall.LazyProc{ntCreateFile, getDriveType, getFinalPath, getVolumeInfo} {
 		if proc.Find() != nil {
 			return false
 		}
@@ -255,15 +256,13 @@ func (d *directory) open(ctx context.Context, name string) (*os.File, error) {
 	if err != nil {
 		return nil, Code("source_unavailable")
 	}
-	// Only an already-validated ordinary inode gets data access. ReOpenFile uses
-	// that handle, not the original pathname; the metadata handle remains held.
-	handle, _, _ := reOpenFile.Call(metadata.Fd(), readAttributes|readDataOrList|synchronize, syscall.FILE_SHARE_READ,
-		syscall.FILE_FLAG_OPEN_REPARSE_POINT|0x100000) // OPEN_NO_RECALL
-	runtime.KeepAlive(metadata)
-	if handle == 0 || syscall.Handle(handle) == syscall.InvalidHandle {
-		return nil, Code("source_unavailable")
+	// Only the already-validated ordinary NTFS object gets data access. Reopen
+	// by its held file ID with native no-reparse/no-recall options: ReOpenFile's
+	// Win32 flag set does not support this combination on the qualified target.
+	file, err := reopenValidated(d.file, metadata)
+	if err != nil {
+		return nil, err
 	}
-	file := os.NewFile(handle, "profile-handle")
 	if _, err := validateHandle(file, false, d.volume); err != nil {
 		file.Close()
 		return nil, err
@@ -277,6 +276,35 @@ func (d *directory) open(ctx context.Context, name string) (*os.File, error) {
 		return nil, err
 	}
 	return file, nil
+}
+
+func reopenValidated(parent, metadata *os.File) (*os.File, error) {
+	var info syscall.ByHandleFileInformation
+	if syscall.GetFileInformationByHandle(syscall.Handle(metadata.Fd()), &info) != nil {
+		return nil, Code("source_unavailable")
+	}
+	// Native FILE_OPEN_BY_FILE_ID uses an 8-byte binary reference, not a path or
+	// a NUL-terminated UTF-16 string. Both supported Windows architectures are LE.
+	id := uint64(info.FileIndexHigh)<<32 | uint64(info.FileIndexLow)
+	name := ntUnicodeString{8, 8, (*uint16)(unsafe.Pointer(&id))}
+	attrs := ntObjectAttributes{root: syscall.Handle(parent.Fd()), name: &name,
+		attributes: objCaseInsensitive | objDontReparse}
+	attrs.length = uint32(unsafe.Sizeof(attrs))
+	var handle syscall.Handle
+	var status ntIOStatus
+	result, _, _ := ntCreateFile.Call(uintptr(unsafe.Pointer(&handle)), readAttributes|readDataOrList|synchronize,
+		uintptr(unsafe.Pointer(&attrs)), uintptr(unsafe.Pointer(&status)), 0, 0,
+		syscall.FILE_SHARE_READ, fileOpen, fileSynchronous|fileNonDirectory|fileOpenByID|fileOpenReparse|fileOpenNoRecall, 0, 0)
+	runtime.KeepAlive(parent)
+	runtime.KeepAlive(metadata)
+	runtime.KeepAlive(id)
+	if result != 0 || status.information != 1 {
+		if handle != 0 && handle != syscall.InvalidHandle {
+			syscall.CloseHandle(handle)
+		}
+		return nil, Code("source_unavailable")
+	}
+	return os.NewFile(uintptr(handle), "profile-handle"), nil
 }
 
 func (d *directory) inspect(ctx context.Context, name string) error {

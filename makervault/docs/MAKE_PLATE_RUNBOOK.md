@@ -8,6 +8,24 @@ historical. Native/platform properties still need evidence or an explicit suppor
 decision; mocks and cross-builds are not real-device passes. No activation or
 security exception is granted by this testing-workflow change.
 
+**Implementation continuation, October 28:** the owner reaffirmed that Bambu,
+Orca and Prusa preset-import adapters all remain required. MP-1c now has the
+schema-18 storage/claim/approval/commit implementation, portable v2 content and
+raw recovery contract 7. The API suite passes 470 tests; `make -k verify` and the
+fresh schema-18 container lifecycle run pass. The additive migration runner now explicitly
+begins a SQLite transaction before DDL, with an interrupted-upgrade rollback test.
+Normalized import/override batches also have a cumulative one-million polygon
+pair-check budget before quadratic validation; this limits metadata validation
+work, not model uploads, file sizes or library size. Users can narrow a preset
+selection and retry. Existing 100-preset/2-MiB submission caps remain unchanged.
+
+Isolated Windows x64 execution passes all five synthetic preset package suites
+(164 top-level pass entries, including seeded fuzz targets), including native
+identity reopening and offline-file refusal. The SSH token is administrator-enabled;
+this is **not non-admin qualification**. No UI, real profiles, slicer launch,
+installation or policy changes occurred. Native UI/application/version properties
+remain unobserved. MP-1 stays open and production import dispatch stays inactive.
+
 **Decision date:** 2026-09-12. **Entry:** `4858147` (schema 17).
 **Status:** MP-0 and [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md) accepted
 2026-09-12. MP-1 is in progress: Bambu projection, Linux file access and the
@@ -299,6 +317,14 @@ re-cock protocol. New gate numbers do not reset or falsely close Gates 0–13.
 - **MP-1c:** Scoped claim/review/commit authority plus immutable preset storage and
   its additive migration, portable v1/v2 and raw-recovery counterparts as one coherent
   persistence slice. Shared strict wire fixtures must prove API/bridge parity.
+  Implemented and automated checks pass on October 28 (470 API tests, 35 Python
+  harness tests, 28 Node harness tests, ordinary bridge tests/build, existing web
+  test/build layer, Compose/smoke/containment/virtual-passkey checks). The HTTPS
+  lifecycle drill proves schema 4→18, raw contract-7 restore with destroyed import
+  authority and retained preset history, portable v2/schema-18 recovery without
+  imported authority, and exact stopped schema-4 rollback. This is a persistence
+  checkpoint, not MP-1 acceptance or end-user import activation. See the
+  [source-bound capture](evidence/gate-13/make-plate-persistence-20261028.json).
 - **MP-1d:** End-to-end browser/bridge/Bambu import/refresh, offline saved presets,
   privacy/role/revocation controls and actual version-specific application evidence.
   Orca and Prusa coverage remains independently required or explicitly re-scoped

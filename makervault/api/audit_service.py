@@ -29,6 +29,7 @@ _DETAIL_KEYS = frozenset({
     "changed_fields",
     "revoked_sessions",
     "revoked_challenges",
+    "revoked_preset_imports",
     "removed_credentials",
     "reset_mfa_policy",
 })
@@ -45,6 +46,8 @@ _OBJECT_PARAMETERS = {
     "file_id": "file",
     "relationship_id": "relationship",
     "machine_id": "machine",
+    "request_id": "preset_import",
+    "preset_id": "printer_preset",
 }
 _EXPLICIT_ACTIONS: Mapping[tuple[str, str], str] = {
     ("POST", "/login"): "identity.login",
@@ -75,8 +78,11 @@ _EXPLICIT_ACTIONS: Mapping[tuple[str, str], str] = {
     ("GET", "/project/{project_id}/export"): "content.export",
     ("POST", "/asset/{asset_id}/handoff"): "handoff.create",
     ("GET", "/handoff/redeem"): "handoff.redeem",
+    ("POST", "/preset-imports/{request_id}/claim"): "preset.import.claim",
+    ("POST", "/preset-imports/{request_id}/submit"): "preset.import.submit",
 }
 _MUTATION_ACTIONS: Mapping[Permission, str] = {
+    Permission.PRESET_IMPORT: "preset.import",
     Permission.CONTENT_MANAGE: "content.mutate",
     Permission.TRASH_RESTORE: "trash.restore",
     Permission.CONTENT_DELETE_PERMANENTLY: "content.delete_permanently",
@@ -167,7 +173,7 @@ def _details_json(details: Optional[Mapping[str, object]]) -> str:
         if any(field not in _CHANGED_FIELDS for field in cleaned):
             raise ValueError("changed_fields contains a value that is not allowed")
         normalized["changed_fields"] = cleaned
-    for key in ("revoked_sessions", "revoked_challenges", "removed_credentials"):
+    for key in ("revoked_sessions", "revoked_challenges", "removed_credentials", "revoked_preset_imports"):
         if key in details:
             count = details[key]
             if not isinstance(count, int) or isinstance(count, bool) or count < 0:

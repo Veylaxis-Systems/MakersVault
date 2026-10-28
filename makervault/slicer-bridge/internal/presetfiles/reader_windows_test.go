@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"syscall"
 	"testing"
 	"unsafe"
 
@@ -117,5 +118,57 @@ func TestWindowsNativeSymlinkRejection(t *testing.T) {
 	}
 	if names, err := ListJSON(context.Background(), filepath.Join(root, "linked")); names != nil || err == nil {
 		t.Fatal("reparse root accepted")
+	}
+}
+
+func TestWindowsNativeIdentityReopenAndOfflineRefusal(t *testing.T) {
+	root := t.TempDir()
+	name := "profil-é-日本語.json"
+	path := filepath.Join(root, name)
+	if err := os.WriteFile(path, []byte("SYNTHETIC_SELECTED_BYTES"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	dir, err := openDirectory(context.Background(), root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer dir.close()
+	metadata, err := dir.metadata(context.Background(), name)
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, err := metadata.Stat()
+	if err != nil {
+		t.Fatal(err)
+	}
+	file, err := reopenValidated(dir.file, metadata)
+	if err != nil {
+		metadata.Close()
+		t.Fatal(err)
+	}
+	if _, err := validateHandle(file, false, dir.volume); err != nil || !unchanged(file, before) {
+		file.Close()
+		metadata.Close()
+		t.Fatal("identity reopening changed the selected object")
+	}
+	data, err := io.ReadAll(file)
+	file.Close()
+	metadata.Close()
+	if err != nil || string(data) != "SYNTHETIC_SELECTED_BYTES" {
+		t.Fatal("identity reopening read different bytes")
+	}
+	wide, err := syscall.UTF16PtrFromString(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := syscall.SetFileAttributes(wide, 0x1000 /* FILE_ATTRIBUTE_OFFLINE */); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = syscall.SetFileAttributes(wide, syscall.FILE_ATTRIBUTE_NORMAL) })
+	if file, err := dir.open(context.Background(), name); file != nil || err != Code("source_unsafe") {
+		if file != nil {
+			file.Close()
+		}
+		t.Fatal("offline metadata obtained data access")
 	}
 }

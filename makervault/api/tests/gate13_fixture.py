@@ -42,7 +42,7 @@ def seed_public_credential(user_id, database=Path("/app/data/app.db")):
     public_key = encode(bytes.fromhex("a5010203262001215820" + x + "225820" + y))
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     with sqlite3.connect(database) as connection:
-        assert connection.execute("SELECT MAX(version) FROM schema_migration").fetchone()[0] == 17
+        assert connection.execute("SELECT MAX(version) FROM schema_migration").fetchone()[0] == 18
         assert connection.execute("SELECT role FROM useraccount WHERE id=?", (user_id,)).fetchone() == ("member",)
         connection.execute("UPDATE useraccount SET mfa_enabled=1 WHERE id=?", (user_id,))
         connection.execute("""INSERT INTO webauthncredential(

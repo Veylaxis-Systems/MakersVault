@@ -2,7 +2,7 @@
 
 **Status: not ready to publish.** The repository-identity fix and dependency
 refresh are implemented locally. Make Plate is still unfinished, native-image
-findings need disposition, the WebKit interaction failure remains open, and final
+findings need disposition, and final
 release artifacts are not qualified. These are remaining work, not additional scope.
 
 This checkpoint supersedes older “next: owner hands-on testing” instructions.
@@ -18,7 +18,7 @@ required for v5.1. The agent does not publish; the owner will submit the release
 | Deliver export and handoff (MP-3) | Editable, unsliced multi-object 3MF and exact-file slicer handoff pass automated geometry/placement/scale checks, including version-specific consumer evidence. No slicing, G-code generation or printer control. |
 | Complete feature recovery and integration (MP-4) | Fresh install, upgrade, failed/repeated migration, portable export/import, raw restore, rollback, authorization and source deletion/trash behavior pass against the finished feature. |
 | Refresh security qualification | Remediate supported dependency/base-image findings, rescan exact images and document remaining applicability and risks. Any residual acceptance is a new explicit decision, not reuse of expired exceptions. |
-| Resolve the WebKit interaction failure | Diagnose the intercepted folder-menu click below, fix the application or demonstrate and repair a harness defect, and pass the three-engine picker matrix without force-clicking through the problem. |
+| WebKit interaction repair | Fixed locally at `6445ac6`: flyouts no longer cover sibling action triggers. Strict Chromium/Firefox/WebKit picker matrix passed; rerun against the final feature candidate. |
 | Assemble the release | Repository identity and regression checks are fixed locally. Qualify one matched API/web/bridge candidate with checksums, SBOMs, recovery evidence and accurate release notes. The owner publishes it. |
 
 The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
@@ -250,3 +250,52 @@ stacks were cleaned up; unrelated services and owner files were untouched.
 Next: reconcile the remaining native-image risks and complete the required
 Make Plate MP-1 integration, then MP-2–MP-4, the WebKit fix and final matched
 artifact qualification. The friend's reserved keyboard task is still untouched.
+
+## Continued implementation — October 28
+
+This section supersedes the earlier follow-up's uncommitted/next-step wording.
+Security/dependency/repository fixes were checkpointed locally as `c453b2d`;
+sidebar flyout repair and an explicit no-overlap regression assertion as
+`6445ac6095105a8f9f55066982335f601c4ff2e4`. Nothing was pushed or published.
+The strict browser collector passed Chromium, Firefox and WebKit at that revision
+with clean verification inputs, October 28 14:57:27–14:58:47 UTC. Owner documents
+remained dirty and untouched; this is not a wholly clean-worktree claim.
+
+MP-1c implementation now contains schema-18 immutable printer presets, separate
+five-minute claim/verifier authority, browser matching-code approval, bounded
+staging and session/CSRF-protected atomic commit. Refresh creates a new immutable
+snapshot; portable v2 includes preset content but no authority, while raw recovery
+contract 7 explicitly destroys copied import state. Verification is in progress;
+this is not MP-1 acceptance or an activated user-facing import feature.
+
+The owner authorized isolated native Windows automation only: no UI, slicer launch,
+installation or real-profile access. Key-authenticated SSH ran authored synthetic
+fixtures in a dedicated temporary directory. The first native run exposed an
+unsupported `ReOpenFile` flag combination. Reopening the validated NTFS file by
+identity using native no-reparse/no-recall options passed all five package suites
+in the next run, including symlink/hard-link/replacement refusal. Further regression
+checks and source-bound final captures follow; neither `--inspect` nor these tests
+qualify native dialogs, installed profile versions or actual slicer behavior.
+PowerShell script execution was blocked by device policy; no policy was changed.
+The permitted native test executables ran directly through the ordinary SSH shell.
+The final five-package rerun passed 164 top-level entries (including seeded fuzz
+targets) on Windows build `10.0.26200.0`, x64. Its SSH token was administrator-enabled;
+it does not qualify ordinary non-admin behavior. Local/remote SHA-256 checks matched
+all five test executables. The separate `--inspect` runner is only an environment
+inspection and must not be counted as a native UI test.
+
+The schema-18 API suite passes 470 tests. An injected interrupted migration exposed
+SQLite legacy transaction behavior: DDL could survive without its migration record.
+Each migration now explicitly starts its transaction before schema changes, and
+the rollback regression passes. Fresh `make -k verify` passes, including schema
+4→18, raw recovery contract 7 and portable v2/schema-18 restoration, copied import
+authority destruction, preserved snapshots and exact pre-upgrade rollback. The
+[new evidence manifest](evidence/gate-13/make-plate-persistence-20261028.json)
+records the matched development image IDs; earlier schema-17 images do not
+qualify this persistence slice. The web test layer was unchanged/cached in this run.
+
+The owner explicitly reaffirmed **all three** preset-import adapters (Bambu Studio,
+OrcaSlicer and PrusaSlicer) as required for v5.1. No Bambu-only scope reduction was
+accepted. MP-2–MP-4 and final security/artifact qualification remain open. The
+reserved contributor task remains untouched; start the separate local UI-review
+container only after the requested implementation is complete.

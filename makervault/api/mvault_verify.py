@@ -1,7 +1,7 @@
-"""Independent, standard-library verifier for MakersVault portable vault v1.
+"""Independent, standard-library verifier for MakersVault portable vault v1/v2.
 
-This module deliberately has no imports from the MakersVault application.  It may
-be copied next to an archive and run with the Python standard library alone.
+No server/database-framework imports. For v2, copy preset_contract.py alongside
+this file; both run with the Python standard library alone. V1 remains standalone.
 """
 
 from __future__ import annotations
@@ -43,6 +43,19 @@ CATALOGS = (
   "settings",
 )
 CATALOG_PATHS = tuple(f"mvault/catalogs/{name}.jsonl" for name in CATALOGS)
+PRESET_CATALOGS = ("printer-presets", "printer-preset-snapshots")
+
+
+def catalogs_for_version(version):
+  if version == 1:
+    return CATALOGS
+  if version == 2:
+    return CATALOGS + PRESET_CATALOGS
+  _fail("unsupported format name or major version")
+
+
+def features_for_version(version):
+  return tuple(sorted(REQUIRED_FEATURES + (("printer-presets-v1",) if version == 2 else ())))
 
 MAX_HEADER_BYTES = 1 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1 * 1024 * 1024
@@ -313,12 +326,12 @@ def _validate_header(value: object) -> dict[str, object]:
     "header",
   )
   version = _integer(header["format_version"], "header.format_version", minimum=1)
-  if header["format"] != FORMAT or version != FORMAT_VERSION:
+  if header["format"] != FORMAT or version not in (1, 2):
     _fail("unsupported format name or major version")
   _timestamp(header["created_at"], "header.created_at")
   required = _string_array(header["required_features"], "header.required_features")
-  if tuple(required) != REQUIRED_FEATURES:
-    unknown = sorted(set(required) - set(REQUIRED_FEATURES))
+  if tuple(required) != features_for_version(version):
+    unknown = sorted(set(required) - set(features_for_version(version)))
     if unknown:
       _fail(f"unknown required feature(s): {', '.join(unknown)}")
     _fail("header.required_features does not declare the v1 required feature set")
@@ -326,7 +339,7 @@ def _validate_header(value: object) -> dict[str, object]:
   unknown_optional = sorted(set(optional) - set(KNOWN_OPTIONAL_FEATURES))
   if unknown_optional:
     _fail(f"unknown optional feature(s): {', '.join(unknown_optional)}")
-  if header["catalogs"] != list(CATALOGS):
+  if header["catalogs"] != list(catalogs_for_version(version)):
     _fail("header.catalogs must contain the complete v1 catalog order")
   source = _object(header["source"], "header.source")
   _exact_keys(source, {"makersvault_version", "schema_version"}, set(), "header.source")
@@ -353,7 +366,31 @@ def _record_keys(record: dict[str, object], required: set[str], optional: set[st
 
 def _validate_record(catalog: str, value: object, context: str) -> dict[str, object]:
   record = _object(value, context)
-  if catalog == "folders":
+  if catalog in PRESET_CATALOGS:
+    from preset_contract import label, snapshot, digest
+    if catalog == "printer-presets":
+      _record_keys(record, {"id", "machine_id", "label", "current_version", "created_at", "updated_at", "archived_at"}, set(), context)
+      _identifier(record["id"], context)
+      _nullable_identifier(record["machine_id"], context)
+      _integer(record["current_version"], context, minimum=1)
+      _timestamp(record["created_at"], context); _timestamp(record["updated_at"], context)
+      _nullable_timestamp(record["archived_at"], context)
+      try:
+        label(record["label"])
+      except ValueError:
+        _fail("Invalid printer preset label")
+    else:
+      _record_keys(record, {"id", "preset_id", "version", "content", "sha256", "created_at"}, set(), context)
+      _identifier(record["id"], context); _identifier(record["preset_id"], context)
+      _integer(record["version"], context, minimum=1)
+      _timestamp(record["created_at"], context); _sha256(record["sha256"], context)
+      try:
+        snapshot(record["content"])
+        if digest(record["content"]) != record["sha256"] or record["content"]["captured_at"] != record["created_at"]:
+          raise ValueError("Snapshot digest/time mismatch")
+      except (ValueError, TypeError, KeyError):
+        _fail("Invalid printer preset snapshot or digest")
+  elif catalog == "folders":
     _record_keys(record, {"id", "name", "parent_id", "tags"}, set(), context)
     _identifier(record["id"], f"{context}.id")
     _string(record["name"], f"{context}.name", empty=False)
@@ -473,7 +510,7 @@ def _validate_record(catalog: str, value: object, context: str) -> dict[str, obj
 
 
 def _primary_key(catalog: str, record: dict[str, object]) -> str:
-  if catalog in {"folders", "machines", "artifacts", "revisions", "files", "projects", "project-relationships"}:
+  if catalog in {"folders", "machines", "artifacts", "revisions", "files", "projects", "project-relationships", *PRESET_CATALOGS}:
     return str(record["id"])
   if catalog == "project-memberships":
     return f"{record['project_id']}\x1f{record['asset_id']}"
@@ -509,6 +546,31 @@ def _get_record(db: sqlite3.Connection, catalog: str, key: object) -> dict[str, 
 
 
 def _validate_references(db: sqlite3.Connection) -> None:
+  # Use the disk-backed catalog index; don't retain the entire vault in memory.
+  db.execute("CREATE TABLE IF NOT EXISTS preset_versions(preset_id TEXT, version INTEGER, PRIMARY KEY(preset_id,version))")
+  for (raw,) in db.execute("SELECT data FROM records WHERE catalog='printer-preset-snapshots'"):
+    record = json.loads(raw)
+    if not _exists(db, "printer-presets", record["preset_id"]):
+      _fail("Preset snapshot references a missing preset")
+    try:
+      db.execute("INSERT INTO preset_versions VALUES (?,?)", (record["preset_id"], record["version"]))
+    except sqlite3.IntegrityError:
+      _fail("Duplicate preset snapshot version")
+  db.execute("CREATE TABLE IF NOT EXISTS preset_names(machine_id TEXT, label TEXT, PRIMARY KEY(machine_id,label))")
+  for (raw,) in db.execute("SELECT data FROM records WHERE catalog='printer-presets'"):
+    record = json.loads(raw)
+    machine = _get_record(db, "machines", record["machine_id"]) if record["machine_id"] else None
+    if record["machine_id"] and machine is None:
+      _fail("Preset references a missing Machine")
+    count, highest = db.execute("SELECT COUNT(*),MAX(version) FROM preset_versions WHERE preset_id=?", (record["id"],)).fetchone()
+    if count != record["current_version"] or highest != record["current_version"]:
+      _fail("Preset snapshot history is incomplete or current version differs")
+    if record["archived_at"] is None and record["machine_id"]:
+      try:
+        # SQLite lower(), matching the actual uniqueness constraint.
+        db.execute("INSERT INTO preset_names VALUES (?,lower(?))", (record["machine_id"], record["label"]))
+      except sqlite3.IntegrityError:
+        _fail("Duplicate active preset label within a Machine")
   for catalog, key, raw in db.execute("SELECT catalog, record_key, data FROM records ORDER BY catalog, record_key"):
     record = json.loads(raw)
     refs: list[tuple[str, object, str]] = []
@@ -603,16 +665,16 @@ def _validate_references(db: sqlite3.Connection) -> None:
     _fail(f"archive contains unclaimed payload member {unclaimed[0]!r}")
 
 
-def _validate_manifest(value: object, db: sqlite3.Connection, record_counts: dict[str, int]) -> dict[str, object]:
+def _validate_manifest(value: object, db: sqlite3.Connection, record_counts: dict[str, int], format_version=1) -> dict[str, object]:
   manifest = _object(value, "manifest")
   _exact_keys(manifest, {"catalog_records", "content", "external", "format", "format_version"}, set(), "manifest")
   version = _integer(manifest["format_version"], "manifest.format_version", minimum=1)
-  if manifest["format"] != FORMAT or version != FORMAT_VERSION:
+  if manifest["format"] != FORMAT or version != format_version:
     _fail("manifest format/version does not match v1")
   catalog_records = _object(manifest["catalog_records"], "manifest.catalog_records")
-  if set(catalog_records) != set(CATALOGS):
+  if set(catalog_records) != set(record_counts):
     _fail("manifest.catalog_records must cover every v1 catalog")
-  for name in CATALOGS:
+  for name in record_counts:
     if _integer(catalog_records[name], f"manifest.catalog_records.{name}") != record_counts[name]:
       _fail(f"manifest count for {name} does not match the catalog")
   content = _object(manifest["content"], "manifest.content")
@@ -677,6 +739,7 @@ def verify_archive(
     expanded_bytes = 0
     record_count = 0
     record_counts = {name: 0 for name in CATALOGS}
+    catalogs, catalog_paths = CATALOGS, CATALOG_PATHS
     last_payload = ""
     stage = "header"
     header: dict[str, object] | None = None
@@ -713,6 +776,9 @@ def verify_archive(
               _fail(f"first member must be {HEADER_PATH}")
             raw = _read_bounded(fileobj, member.size, MAX_HEADER_BYTES, "header")
             header = _validate_header(_json_loads(raw, "header"))
+            catalogs = catalogs_for_version(header["format_version"])
+            catalog_paths = tuple(f"mvault/catalogs/{name}.jsonl" for name in catalogs)
+            record_counts = {name: 0 for name in catalogs}
             _expect_canonical(raw, header, "header")
             _notify(
               progress,
@@ -747,23 +813,23 @@ def verify_archive(
             continue
           elif member.name == MANIFEST_PATH:
             completed = db.execute("SELECT COUNT(*) FROM members WHERE class='catalog'").fetchone()[0]
-            if stage != "catalog" or completed != len(CATALOGS):
+            if stage != "catalog" or completed != len(catalogs):
               _fail("manifest.json appears before the complete catalog set")
             raw = _read_bounded(fileobj, member.size, MAX_MANIFEST_BYTES, "manifest")
             manifest_value = _json_loads(raw, "manifest")
             _expect_canonical(raw, manifest_value, "manifest")
             _validate_references(db)
-            manifest = _validate_manifest(manifest_value, db, record_counts)
+            manifest = _validate_manifest(manifest_value, db, record_counts, header["format_version"])
             digest = hashlib.sha256(raw).hexdigest()
             member_class = "metadata"
             stage = "checksums"
-          elif member.name in CATALOG_PATHS:
+          elif member.name in catalog_paths:
             # Catalog order derives from the number already stored, not record counts.
             completed = db.execute("SELECT COUNT(*) FROM members WHERE class='catalog'").fetchone()[0]
-            expected = CATALOG_PATHS[completed] if completed < len(CATALOG_PATHS) else None
+            expected = catalog_paths[completed] if completed < len(catalog_paths) else None
             if stage not in {"payload", "catalog"} or member.name != expected:
               _fail(f"catalog member is out of order: {member.name!r}")
-            catalog = CATALOGS[completed]
+            catalog = catalogs[completed]
             digest_state = hashlib.sha256()
             previous_key: str | None = None
             for line_number, raw_line in enumerate(_iter_lines(fileobj, member.size, MAX_JSONL_LINE_BYTES, member.name), 1):
@@ -817,7 +883,7 @@ def verify_archive(
         "expanded_bytes": expanded_bytes,
         "external": manifest["external"],
         "format": FORMAT,
-        "format_version": FORMAT_VERSION,
+        "format_version": header["format_version"],
         "members": member_count,
         "valid": True,
       }

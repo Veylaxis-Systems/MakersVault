@@ -32,7 +32,7 @@ def schema17_fixture(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
     storage_dir.mkdir()
     database = database_dir / "app.db"
     engine = create_engine(f"sqlite:///{database}")
-    assert run_migrations(engine) == MIGRATIONS[-1].version == 17
+    assert run_migrations(engine, MIGRATIONS[:17]) == 17
     engine.dispose()
 
     connection = sqlite3.connect(database)
@@ -107,7 +107,7 @@ def test_contract6_represents_schema17_authenticator_state(tmp_path: Path) -> No
         database_tar, storage_tar, archive, "v5.1.0", "gate11e-1a"
     )
 
-    assert manifest["recovery_contract_version"] == 6
+    assert manifest["recovery_contract_version"] == 7
     assert manifest["database"]["schema_version"] == 17
     assert manifest["database"]["row_counts"]["webauthncredential"] == 1
     assert manifest["database"]["row_counts"]["webauthnchallenge"] == 1

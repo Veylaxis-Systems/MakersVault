@@ -106,6 +106,10 @@ def _require_security_schema(connection: sqlite3.Connection) -> int:
         "webauthncredential", "webauthnchallenge", "authenticatorpolicy"
     }.issubset(tables):
         raise RecoveryMutationError("database is missing schema-17 authenticator state")
+    if version >= 18 and not {
+        "printerpreset", "printerpresetsnapshot", "presetimportrequest"
+    }.issubset(tables):
+        raise RecoveryMutationError("database is missing schema-18 printer preset state")
     return version
 
 
@@ -149,6 +153,13 @@ def _revoke_all_challenges(connection: sqlite3.Connection, now_epoch: int) -> in
     return active
 
 
+def _revoke_preset_imports(connection: sqlite3.Connection) -> int:
+    active = connection.execute("SELECT COUNT(*) FROM presetimportrequest WHERE state IN ('pending','claimed','approved','staged')").fetchone()[0]
+    # Destroy all copied ephemeral credentials and receipts, not merely their TTL.
+    connection.execute("DELETE FROM presetimportrequest")
+    return active
+
+
 def _insert_marker(
     connection: sqlite3.Connection,
     kind: str,
@@ -186,6 +197,8 @@ def mark_restored_database(database_path: Path) -> dict[str, object]:
             details: dict[str, object] = {"revoked_sessions": revoked}
             if version >= 17:
                 details["revoked_challenges"] = revoked_challenges
+            if version >= 18:
+                details["revoked_preset_imports"] = _revoke_preset_imports(connection)
             marker_id = _insert_marker(
                 connection,
                 "raw_restore",
@@ -195,6 +208,7 @@ def mark_restored_database(database_path: Path) -> dict[str, object]:
         "marker_id": marker_id,
         "revoked_sessions": revoked,
         "revoked_challenges": revoked_challenges if version >= 17 else 0,
+        "revoked_preset_imports": details["revoked_preset_imports"] if version >= 18 else 0,
         "schema_version": version,
     }
 
@@ -299,6 +313,8 @@ def recover_existing_administrator(
                 removed_credentials=removed_credentials,
                 reset_mfa_policy=reset_mfa_policy,
             )
+        if version >= 18:
+            details["revoked_preset_imports"] = _revoke_preset_imports(connection)
         marker_id = _insert_marker(
             connection,
             "administrator_recovery",

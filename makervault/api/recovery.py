@@ -30,8 +30,8 @@ from urllib.parse import urlsplit
 
 BACKUP_FORMAT = "makersvault-backup"
 BACKUP_FORMAT_VERSION = 1
-RECOVERY_CONTRACT_VERSION = 6
-SUPPORTED_RECOVERY_CONTRACT_VERSIONS = {2, 3, 4, 5, RECOVERY_CONTRACT_VERSION}
+RECOVERY_CONTRACT_VERSION = 7
+SUPPORTED_RECOVERY_CONTRACT_VERSIONS = {2, 3, 4, 5, 6, RECOVERY_CONTRACT_VERSION}
 COMPONENT_NAMES = ("database.tar", "storage.tar")
 OPTIONAL_NAMES = ("config.env",)
 METADATA_NAMES = ("manifest.json", "checksums.sha256")
@@ -430,7 +430,7 @@ def _parsed_json_object(value: object, maximum_bytes: int = 2048) -> Optional[di
 def _valid_audit_details(value: object) -> bool:
     details = _parsed_json_object(value)
     if details is None or set(details) - {
-        "changed_fields", "revoked_sessions", "revoked_challenges",
+        "changed_fields", "revoked_sessions", "revoked_challenges", "revoked_preset_imports",
         "removed_credentials", "reset_mfa_policy",
     }:
         return False
@@ -445,7 +445,7 @@ def _valid_audit_details(value: object) -> bool:
         ):
             return False
     revoked = details.get("revoked_sessions", 0)
-    count_fields = ("revoked_challenges", "removed_credentials")
+    count_fields = ("revoked_challenges", "removed_credentials", "revoked_preset_imports")
     return (
         isinstance(revoked, int)
         and not isinstance(revoked, bool)
@@ -480,12 +480,14 @@ def _valid_recovery_details(
                 {"revoked_challenges", "removed_credentials", "reset_mfa_policy"}
                 | {"user_id", "revoked_sessions"}
             )
+    if schema_version >= 18:
+        expected_sets += [fields | {"revoked_preset_imports"} for fields in expected_sets]
     if set(details) not in expected_sets:
         return False
     revoked = details.get("revoked_sessions")
     if not isinstance(revoked, int) or isinstance(revoked, bool) or revoked < 0:
         return False
-    for field in ("revoked_challenges", "removed_credentials"):
+    for field in ("revoked_challenges", "removed_credentials", "revoked_preset_imports"):
         value = details.get(field, 0)
         if not isinstance(value, int) or isinstance(value, bool) or value < 0:
             return False
@@ -618,6 +620,10 @@ def consistency_audit(
                 "SELECT MAX(version) FROM schema_migration"
             ).fetchone()
             schema_version = int(row[0] or 0)
+        preset_report = None
+        if schema_version >= 18 or {"printerpreset", "printerpresetsnapshot", "presetimportrequest"} & tables:
+            from preset_recovery import audit_presets
+            preset_report = audit_presets(connection)
     finally:
         connection.close()
 
@@ -1447,6 +1453,9 @@ def consistency_audit(
         *security_critical_lists,
     )
     critical_count = sum(len(items) for items in critical_lists)
+    if preset_report is not None:
+        critical_count += sum(len(preset_report[key]) for key in (
+            "missing_preset_tables", "invalid_preset_ids", "invalid_preset_snapshot_ids", "invalid_preset_import_ids"))
     critical_count += int(missing_enabled_administrator)
     result = {
         "status": "ok" if critical_count == 0 else "inconsistent",
@@ -1625,6 +1634,8 @@ def consistency_audit(
             "orphan_audit_actor_event_ids": sorted(orphan_audit_actor_event_ids),
             "invalid_recovery_marker_ids": sorted(invalid_recovery_marker_ids),
         })
+    if preset_report is not None:
+        result.update(preset_report)
     return result
 
 
@@ -1854,7 +1865,7 @@ def verify_extracted_backup(
             return recorded == actual
         return recorded == actual
 
-    compatible_older_contract = recovery_contract in {None, 2, 3, 4, 5}
+    compatible_older_contract = recovery_contract in {None, 2, 3, 4, 5, 6}
     if not report_matches(
         manifest.get("database"),
         summary,

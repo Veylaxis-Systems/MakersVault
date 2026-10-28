@@ -25,7 +25,8 @@ NOW = "2026-08-31T12:00:00Z"
 def fixture_database(tmp_path: Path) -> tuple[Path, Path]:
     database = tmp_path / "app.db"
     engine = create_engine(f"sqlite:///{database}")
-    assert run_migrations(engine) == MIGRATIONS[-1].version
+    # Retain the legacy writer/reader fixture independently of current schema.
+    assert run_migrations(engine, MIGRATIONS[:17]) == 17
     engine.dispose()
     storage = tmp_path / "storage"
     (storage / "revisions/a1/r1").mkdir(parents=True)
@@ -361,13 +362,14 @@ def test_unknown_schema_fails_before_archive_creation(tmp_path):
     database, storage = fixture_database(tmp_path)
     connection = sqlite3.connect(database)
     connection.execute(
-        "INSERT INTO schema_migration(version, name) VALUES (18, 'future_schema')"
+        "INSERT INTO schema_migration(version, name) VALUES (?, 'future_schema')",
+        (MIGRATIONS[-1].version + 1,),
     )
     connection.commit()
     connection.close()
     output = tmp_path / "portable.mvault"
 
-    with pytest.raises(MvaultExportError, match="schema 18"):
+    with pytest.raises(MvaultExportError, match=f"schema {MIGRATIONS[-1].version + 1}"):
         export_archive(database, storage, output)
 
     assert not output.exists()

@@ -10,6 +10,8 @@
 **Usual extension:** `.mvault`
 
 This document defines the portable, secret-free whole-vault interchange format.
+The v1 contract remains unchanged; the schema-18 writer's v2 extension is specified
+in the [addendum](#v2-addendum--printer-presets).
 It does not replace the stopped-server backup described in `BACKUP_AND_RECOVERY.md`.
 An archive is trusted only after the independent verifier accepts it; successful
 inspection by a general tar program is not sufficient.
@@ -258,3 +260,38 @@ Writers emit the current approved major version. Readers reject unknown majors.
 When a future major is introduced, MakersVault retains v1 reading and a
 source-owned verification/migration path for at least two stable releases. The raw
 server backup remains the exact rollback mechanism and has independent versioning.
+
+## V2 addendum — printer presets
+
+Schema-18 writers emit major `2`. All v1 rules still apply except the explicitly
+extended catalog/header/manifest inventory. Required features are sorted and
+include `printer-presets-v1`; the catalogs append `printer-presets` and
+`printer-preset-snapshots` in that order. Older readers reject this version rather
+than dropping records. Current readers retain v1/schema-12 staging support.
+
+`printer-presets` records contain exactly `id`, nullable `machine_id`, `label`,
+`current_version`, `created_at`, `updated_at`, and nullable `archived_at`.
+`printer-preset-snapshots` records contain exactly `id`, `preset_id`, `version`,
+`content`, `sha256` and `created_at`. Both catalogs sort by ID. Snapshot versions
+must form a complete sequence from 1 to the preset's current version; referenced
+presets/Machines must exist, and active labels must be unique within the Machine.
+
+Snapshot content is the strict typed contract in ADR 0020: `schema_version=1`,
+`imported`, `overrides`, `effective`, nullable bounded `override_actor`, and
+`captured_at`. The SHA-256 covers sorted compact UTF-8 JSON **without** a trailing
+newline, with nonfinite numbers forbidden. Effective geometry must equal imported
+values plus explicit typed overrides. Geometry, bounds, provenance and timestamps
+are validated independently before an archive can be published or restored.
+The optional bridge-reported fingerprint is descriptive; it is not substituted
+for the server's snapshot/preview digest.
+
+V2 clean import stages schema 18, retains immutable snapshot history, and leaves
+accounts, sessions, audit/recovery state, WebAuthn credentials/challenges and preset
+import requests empty. It does not reproduce workstation paths, claim secrets,
+verifiers, temporary previews, receipts, trust or derived plate caches. Raw backups
+remain the independent matched rollback mechanism.
+
+The offline verifier remains standard-library-only. When copying it away from
+the repository, ship `preset_contract.py` beside `mvault_verify.py` for v2 support;
+copying just the old single script does not establish v2 verification. V1 checking
+does not depend on that module. Unknown later required features must be rejected.
