@@ -12,10 +12,10 @@ from uuid import uuid4
 
 from verification_runtime import APP, REPO, run, install_signal_handlers
 
-NODE = "node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293"
-PYTHON = "python:3.11-slim@sha256:9534e5a8e315485d4061ed659af0fd78a284c015f9b73661b41d6bab25604534"
+NODE = "node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914"
+PYTHON = "python:3.11-slim@sha256:673719e071ecf27434fd2635bbd8d00f49f4fdd81f243143438a42ced8bedf60"
 GRYPE = "anchore/grype@sha256:8a93fc48da96bd6ec5981279d099b69de11541dc68fdf222fb9161f8ff284af7"
-GO = "golang:1.26.6@sha256:0d1d3a794be25f809dd2cb3160d8c73276c4056a9f8242a138e908ddeee7b6b6"
+GO = "golang:1.26.10@sha256:c141012f2b79382f9cb7438104ae0cd324cc548c1a605f393ef7402b87a1bd8b"
 
 
 def json_stream(value):
@@ -83,12 +83,14 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(mode=0o700, parents=True, exist_ok=False)
     os.umask(0o077)
-    locks = ["api/requirements.lock", "api/requirements-dev.lock", "api/requirements-build.lock", "web/package-lock.json",
+    locks = ["api/requirements.lock", "api/requirements-dev.lock", "api/requirements-build.lock",
+             "api/native-packages.lock", "web/native-packages.lock", "web/package-lock.json",
              "benchmarks/organization/package-lock.json", "benchmarks/preview/package-lock.json", "slicer-bridge/go.mod"]
     summary = {"captured_at": datetime.now(timezone.utc).isoformat(),
                "source_revision": run(["git", "-C", REPO, "rev-parse", "HEAD"]).stdout.decode().strip(),
                "verification_sources_dirty": bool(run(["git", "-C", REPO, "status", "--porcelain", "--",
-                   "makervault/api", "makervault/web", "makervault/scripts", "makervault/benchmarks"]).stdout),
+                   "Makefile", ".github", "makervault/api", "makervault/web", "makervault/scripts",
+                   "makervault/benchmarks", "makervault/slicer-bridge"]).stdout),
                "lock_sha256": {name: hashlib.sha256((APP / name).read_bytes()).hexdigest() for name in locks},
                "phase": args.phase, "scans": {}, "images": {}}
     jobs = {}

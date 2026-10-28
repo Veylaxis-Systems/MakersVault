@@ -18,7 +18,7 @@ that includes private deployment data.
 
 Use GitHub's **Report a vulnerability** form in this repository's Security tab:
 
-https://github.com/VincentCinque/MakersVault/security/advisories/new
+https://github.com/GhostLabs-ent/MakersVault/security/advisories/new
 
 Include the affected version or source revision, deployment topology, reproduction
 steps, impact, and any safe proof-of-concept details. Remove passwords, tokens,

@@ -22,7 +22,7 @@ jobs:
         run: make verify
 
   publish:
-    if: github.repository == 'VincentCinque/MakersVault'
+    if: github.repository == 'GhostLabs-ent/MakersVault'
     needs: verify
     runs-on: ubuntu-latest
     environment: release

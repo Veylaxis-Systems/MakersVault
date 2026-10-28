@@ -13,6 +13,13 @@ and [roadmap](makervault/docs/ROADMAP.md) record accepted sequencing and deferra
 
 Security reports must follow [SECURITY.md](SECURITY.md), not a public issue.
 
+## First pull request
+
+The [folder-search keyboard task](makervault/docs/CONTRIBUTOR_STARTER_TASK.md) is
+reserved for the maintainer's invited contributor. It is a small, non-blocking UI
+improvement with source pointers, acceptance criteria and test guidance. Check
+with the maintainer before taking a reserved task.
+
 ## Development setup
 
 The canonical local source-build manifest is `makervault/docker-compose.yml`:

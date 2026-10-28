@@ -12,7 +12,7 @@ verify-web:
 verify-bridge:
 	docker run --rm \
 		-v "$(CURDIR)/makervault/slicer-bridge:/src" \
-		-w /src golang:1.26.6 \
+		-w /src golang:1.26.10@sha256:c141012f2b79382f9cb7438104ae0cd324cc548c1a605f393ef7402b87a1bd8b \
 		sh -c 'go test ./... && go build -o /tmp/makersvault-bridge ./cmd/slicer-bridge'
 
 verify-compose:
@@ -42,7 +42,7 @@ verify-passkeys:
 verify-harness:
 	python3 -m unittest discover -s makervault/scripts/tests -v
 	docker run --rm -v "$(CURDIR)/makervault/benchmarks:/bench:ro" \
-		node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 \
+		node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 \
 		sh -c 'node --check /bench/preview/preview-baseline.mjs && node --check /bench/organization/organization-baseline.mjs && node --check /bench/organization/mount-scan-verification.mjs && node --check /bench/organization/tls-probe.mjs && node --check /bench/organization/request-order-regression.mjs && node --check /bench/organization/folder-picker-regression.mjs && node --check /bench/organization/sidebar-menu-regression.mjs && node --test /bench/session-client.test.mjs /bench/first-visible-card.test.mjs /bench/organization/chromium-profile.test.mjs /bench/organization/organization-timing.test.mjs /bench/preview/detail-profile.test.mjs'
 
 verify-lifecycle:

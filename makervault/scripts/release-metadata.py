@@ -97,7 +97,7 @@ def image_record(path: Path, version: str, revision: str, created: str) -> dict:
         "org.opencontainers.image.version": version,
         "org.opencontainers.image.revision": revision,
         "org.opencontainers.image.created": created,
-        "org.opencontainers.image.source": "https://github.com/VincentCinque/MakersVault",
+        "org.opencontainers.image.source": "https://github.com/GhostLabs-ent/MakersVault",
     }
     for key, expected_value in expected.items():
         if labels.get(key) != expected_value:

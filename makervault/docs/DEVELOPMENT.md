@@ -1,5 +1,16 @@
 # MakersVault Development Verification
 
+## Current release acceptance
+
+The [October 28 release checklist](RELEASE_READINESS_2026-10-28.md) records fresh
+results and remaining work. The owner requested automated acceptance instead of
+mandatory hands-on testing and kept Make Plate required. Use automated browser,
+virtual-authenticator, native-platform and recovery checks, while distinguishing
+what each proves. No physical device result or real-slicer round trip is implied
+by a mock, Linux run or cross-build. Unautomatable required properties need a
+specific support-scope decision, not a fabricated pass. Existing device-access
+consent and safety boundaries remain in force.
+
 ## Prerequisites
 
 - Docker with Docker Compose.
@@ -30,8 +41,8 @@ This performs:
 
 1. API migration tests under Python 3.11.
 2. Web TypeScript checking, Vitest tests, and the production Vite build under
-   Node 20.
-3. Bridge tests and compilation under Go 1.26.6.
+   Node 22 LTS.
+3. Bridge tests and compilation under Go 1.26.10.
 4. Validation of the local, canonical production, historical alias, and smoke
    Compose configurations.
 5. A clean container smoke test with temporary named volumes, HTTP health checks,
@@ -45,8 +56,9 @@ This performs:
 `make verify` is not the complete release qualification. Gate 13B replaces obsolete
 JWT/schema-5 assumptions in current harnesses with cookie/CSRF/schema-17 checks;
 historical results still belong to their original baselines. The complete current
-browser/corpus/mounted-import matrix, physical devices, platform integration and
-owner-selected matched release artifacts remain separate 13C work. See the
+browser/corpus/mounted-import matrix, platform integration and owner-selected
+matched release artifacts remain separate 13C work. Physical observations not
+covered by automation remain explicitly unqualified, not owner test chores. See the
 [Gate 13 baseline](evidence/gate-13/BASELINE.md). Never re-enable obsolete auth to
 make a harness pass.
 
@@ -101,8 +113,8 @@ identity confirmation, required-Administrator policy, logout, and password-plus-
 passkey login. It runs against an isolated local Compose project on ports `18005`
 and `15178`, removes its own volumes afterward, and writes a secret-free result to
 `benchmarks/organization/.artifacts/passkey-browser.json`. This validates the browser
-and server integration; physical device and operating-system credential prompts
-still need release qualification on the supported platforms.
+and server integration; it does not qualify physical device or operating-system
+credential prompts. Record those limits under the automated-acceptance policy above.
 
 ## Schema migration rules
 

@@ -181,7 +181,7 @@ def main():
                     "MAKERSVAULT_HARNESS_ORIGIN": source.origin,
                     "MAKERSVAULT_HARNESS_USERNAME": source.config["AUTH_USERNAME"],
                     "MAKERSVAULT_HARNESS_PASSWORD": source.config["AUTH_PASSWORD"]}
-        node_image = "node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293"
+        node_image = "node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914"
         run(["docker", "run", "--rm", "--network", "host", "--add-host", f"{HOST}:127.0.0.1",
              "-e", "NODE_EXTRA_CA_CERTS", "-e", "MAKERSVAULT_HARNESS_ORIGIN",
              "-e", "MAKERSVAULT_HARNESS_USERNAME", "-e", "MAKERSVAULT_HARNESS_PASSWORD",
