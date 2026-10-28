@@ -3,6 +3,7 @@ import { loadSettings } from "./settings";
 import { GeneralHandoffGrant, HandoffContentRole, HandoffGrant, HandoffTool } from "./handoff";
 import type { VaultRole } from "./capabilities";
 import { uploadRequest, type UploadRequestOptions } from "./uploadRequest";
+import type { PresetAdapter, PresetImport, PresetCommitSelection, PresetReceipt, PrinterPreset } from "./printerPresets";
 
 export class UnauthorizedError extends Error {
   constructor(message = "Unauthorized") {
@@ -1324,6 +1325,24 @@ export async function deleteProjectRelationship(
 }
 
 // Folders -------------------------------------------------------
+
+async function presetRequest<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const response = await sessionFetch(`${apiBase()}${path}`, {
+    method: body === undefined ? "GET" : "POST", signal, cache: "no-store",
+    headers: body === undefined ? authHeaders() : authHeaders({ "Content-Type": "application/json" }),
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (response.status === 401) throw new UnauthorizedError();
+  if (!response.ok) throw new Error(await readErrorMessage(response, "Printer preset operation failed"));
+  return response.json();
+}
+export const createPresetImport = (adapter_id: PresetAdapter) => presetRequest<PresetImport>("/preset-imports", { adapter_id });
+export const getPresetImport = (id: string, signal?: AbortSignal) => presetRequest<PresetImport>(`/preset-imports/${encodeURIComponent(id)}`, undefined, signal);
+export const approvePresetImport = (id: string, matching_code: string) => presetRequest<PresetImport>(`/preset-imports/${encodeURIComponent(id)}/approve`, { matching_code });
+export const cancelPresetImport = (id: string) => presetRequest<{ cancelled: boolean }>(`/preset-imports/${encodeURIComponent(id)}/cancel`, {});
+export const commitPresetImport = (id: string, preview_digest: string, selections: PresetCommitSelection[]) => presetRequest<PresetReceipt>(`/preset-imports/${encodeURIComponent(id)}/commit`, { preview_digest, selections });
+export const listPrinterPresets = (machine_id: string, include_archived = false, offset = 0, signal?: AbortSignal) => presetRequest<{ items: PrinterPreset[]; has_more: boolean }>(`/printer-presets?${new URLSearchParams({ machine_id, include_archived: String(include_archived), offset: String(offset), limit: "100" })}`, undefined, signal);
+export const archivePrinterPreset = (id: string, archived: boolean) => presetRequest<PrinterPreset>(`/printer-presets/${encodeURIComponent(id)}/${archived ? "archive" : "restore"}`, {});
 
 export type Folder = { id: string; name: string; tags: string[]; parent_id?: string | null };
 

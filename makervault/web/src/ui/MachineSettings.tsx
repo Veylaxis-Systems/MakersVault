@@ -19,6 +19,7 @@ import {
   machineCategoryLabel,
 } from "../lib/machineContext";
 import { useVaultCapabilities } from "../lib/CapabilityContext";
+import PrinterPresetSettings from "./PrinterPresetSettings";
 
 
 type Props = {
@@ -74,6 +75,7 @@ export default function MachineSettings({
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [form, setForm] = React.useState<MachineInput>({ ...EMPTY_FORM });
   const [message, setMessage] = React.useState<string | null>(null);
+  const [presetMachine, setPresetMachine] = React.useState<Machine | null>(null);
 
   const handleError = React.useCallback((error: unknown, fallback: string) => {
     if (error instanceof UnauthorizedError) {
@@ -185,6 +187,8 @@ export default function MachineSettings({
     }
   };
 
+  if (presetMachine) return <PrinterPresetSettings key={presetMachine.id} machine={presetMachine} onBack={() => setPresetMachine(null)} onUnauthorized={onUnauthorized} />;
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
@@ -233,6 +237,7 @@ export default function MachineSettings({
                   <div className="flex flex-wrap items-center gap-2"><h4 className="font-semibold">{machine.name}</h4><span className="rounded bg-panel-soft px-2 py-0.5 text-xs">{machineCategoryLabel(machine.category)}</span>{machine.archived_at && <span className="rounded bg-amber-500/15 px-2 py-0.5 text-xs">Archived</span>}</div>
                   <p className="mt-1 text-xs text-muted">{[machine.manufacturer, machine.model, machine.location].filter(Boolean).join(" · ") || "No additional details"}</p>
                   {machine.notes && <p className="mt-2 whitespace-pre-wrap text-sm">{machine.notes}</p>}
+                  {machine.category === "fdm_printer" && <button className="mt-2 min-h-11 rounded-md border border-panel-strong px-3 py-2 text-sm" onClick={() => setPresetMachine(machine)}>Printer presets</button>}
                 </div>
                 {capabilities.manageContent && <div className="flex flex-wrap gap-2">
                   {!machine.archived_at ? <><button className="rounded-md border border-panel-strong px-2 py-1 text-xs" disabled={busyId === machine.id} onClick={() => { setEditingId(machine.id); setForm(formFor(machine)); }}>Edit</button><button className="rounded-md border border-panel-strong px-2 py-1 text-xs" disabled={busyId === machine.id} onClick={() => void archive(machine)}>Archive</button></> : <><button className="rounded-md border border-panel-strong px-2 py-1 text-xs" disabled={busyId === machine.id} onClick={() => void restore(machine)}>Restore</button>{capabilities.deletePermanently && <button className="rounded-md border border-red-500/50 px-2 py-1 text-xs text-red-700 dark:text-red-300" disabled={busyId === machine.id} onClick={() => void permanentlyRemove(machine)}>Permanently delete</button>}</>}

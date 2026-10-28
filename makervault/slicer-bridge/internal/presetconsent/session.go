@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"makersvault/slicer-bridge/internal/presetfiles"
+	"makersvault/slicer-bridge/internal/presetimport"
 	"makersvault/slicer-bridge/internal/presetui"
 	"makersvault/slicer-bridge/internal/presetworker"
 	"makersvault/slicer-bridge/internal/printerpreset"
@@ -38,6 +39,8 @@ type Config struct {
 
 type Choice struct{ ID, Label string }
 type View struct {
+	RemoteImport                                      bool
+	MatchingCode                                      string
 	AdapterName                                       string
 	Origin, Stage, Warning, Revision, Digest, Preview string
 	Choices                                           []Choice
@@ -63,6 +66,8 @@ type selection struct {
 }
 
 type Session struct {
+	remote                                               transfer
+	claimed, paired                                      bool
 	mu                                                   sync.Mutex
 	ctx                                                  context.Context
 	cancel                                               context.CancelFunc
@@ -170,6 +175,10 @@ func (s *Session) View() View {
 		Digest: s.digest, Preview: string(s.preview), Busy: live && s.busy,
 		CanPick: live && s.backend.pick != nil && !s.busy && (s.stage == "consent" || s.stage == "roots"),
 		Picking: live && s.picker != nil, PickerStopping: live && s.picker != nil && s.picker.ctx.Err() != nil}
+	v.RemoteImport = s.remote != nil
+	if live && s.remote != nil && s.claimed {
+		v.MatchingCode = s.remote.MatchingCode()
+	}
 	for _, id := range s.order {
 		v.Choices = append(v.Choices, Choice{id, s.choices[id].label})
 	}
@@ -228,9 +237,9 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 		s.mu.Unlock()
 		return nil
 	}
-	if action.Decision == "restart" && len(action.Choices) == 0 && action.Digest == "" {
+	if action.Decision == "restart" && s.stage != "submitted" && len(action.Choices) == 0 && action.Digest == "" {
 		s.clear()
-		s.stage = "consent"
+		s.stage = s.restartStage()
 		s.revision = token()
 		s.mu.Unlock()
 		return nil
@@ -240,6 +249,10 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 	var chosen selection
 	var picks []printerpreset.Selection
 	switch stage {
+	case "connect":
+		valid = valid && s.remote != nil && action.Decision == "connect" && len(action.Choices) == 0
+	case "pairing":
+		valid = valid && s.remote != nil && s.claimed && action.Decision == "check-approval" && len(action.Choices) == 0
 	case "consent":
 		valid = valid && action.Decision == "allow" && len(action.Choices) == 0
 	case "roots", "bundles", "accounts":
@@ -277,7 +290,7 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 		return Code("consent_operation_cancelled")
 	}
 	s.revision = token()
-	if stage == "review" {
+	if stage == "review" && s.remote == nil {
 		s.stage = "approved"
 		s.mu.Unlock()
 		return nil
@@ -285,6 +298,10 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 	s.busy = true
 	root, account, custom := s.root, s.account, s.customRoot
 	adapter, bundle := s.adapter, s.bundle
+	var reviewed []byte
+	if stage == "review" {
+		reviewed = append([]byte(nil), s.preview...)
+	}
 	if stage == "roots" {
 		root = chosen.root
 	}
@@ -304,7 +321,40 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 	var preview []byte
 	var warning, next string
 	var err error
+	var claimedStatus *presetimport.Status
 	switch stage {
+	case "connect":
+		var status presetimport.Status
+		status, err = s.remote.Claim(work)
+		if err == nil {
+			if !s.remoteStatusValid(status) || status.State != "claimed" {
+				err = Code("consent_source_invalid")
+			} else {
+				claimedStatus = &status
+			}
+		}
+		next = "pairing"
+	case "pairing":
+		var status presetimport.Status
+		status, err = s.remote.Status(work)
+		if err == nil {
+			if !s.remoteStatusValid(status) {
+				err = Code("consent_source_invalid")
+			} else {
+				switch status.State {
+				case "approved":
+					next = "consent"
+				case "claimed":
+					next = "pairing"
+					warning = "Confirm this matching code in your signed-in MakersVault tab, then check approval again. No presets have been read or sent."
+				default:
+					err = Code("consent_remote_closed")
+				}
+			}
+		}
+	case "review":
+		_, err = s.remote.Submit(work, reviewed)
+		next = "submitted"
 	case "consent":
 		var locations []presetfiles.BambuLocation
 		if custom != "" {
@@ -419,10 +469,26 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 		s.clear()
 		s.stage = "failed"
 		s.warning = "The local operation failed or exceeded its limits. Nothing was approved. Restart to retry."
+		if s.remote != nil {
+			s.warning = "The import could not be confirmed. Check your MakersVault tab before retrying. This local page never commits saved presets."
+		}
 		return Code("consent_source_failed") // never expose raw backend diagnostics
 	}
 	s.stage, s.root, s.account, s.warning, s.preview = next, root, account, warning, preview
 	s.bundle = bundle
+	if claimedStatus != nil {
+		s.claimed = true
+		// Earlier server expiry revokes local work too, without mutating the
+		// session context/cancel function that concurrent Close uses.
+		timer := time.AfterFunc(time.Until(time.Unix(claimedStatus.ExpiresAt, 0)), s.Close)
+		context.AfterFunc(s.ctx, func() { timer.Stop() })
+	}
+	if stage == "pairing" && next == "consent" {
+		s.paired = true
+	}
+	if next == "submitted" {
+		s.clear()
+	}
 	s.offer(items)
 	if next == "review" {
 		digest := sha256.Sum256(preview)

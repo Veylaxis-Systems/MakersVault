@@ -5,10 +5,36 @@ or Prusa adapter. Orca/Prusa add a separate opaque-ID vendor-bundle choice befor
 account/saved-user selection and profile discovery. The original Bambu sequence
 is unchanged. Restart clears bundle/account choices but keeps the requested adapter;
 wrong-adapter discovery/candidates fail closed. Native picker titles are slicer-neutral.
-The API's scoped import and immutable persistence now exist separately; this local
-page still neither claims nor sends metadata, and production dispatch remains off.
+The API's scoped import and immutable persistence now exist separately. The new
+`NewImport` session connects them through the explicit sequence below; production
+dispatch remains off pending matched/native qualification.
 The historical slice descriptions below do not imply that current API persistence
 is absent or that native Windows synthetic execution remains wholly unperformed.
+
+### Scoped transfer continuation
+
+`NewImport` accepts only a strict `presetimport.Parse` request. Construction does
+not contact the vault or read profiles. An explicit **Connect to this vault**
+action claims the five-minute operation over verified HTTPS. The local page then
+shows the adapter, vault and matching code; **Check vault approval** cannot proceed
+until the signed-in browser has approved that same request. This still grants no
+local reading consent: the separate read/source/account/preset/review sequence
+follows. Download-origin trust is neither read nor changed.
+
+**Send reviewed metadata** passes the exact reviewed bytes to the scoped transfer
+client, which rechecks approval before submitting. This stages metadata only.
+The authenticated browser must review it again, choose an active FDM Machine and
+explicitly save new presets or refresh an expected immutable version. The local
+session cannot commit or call `TakeApproved` in this mode. Cancellation interrupts
+in-flight HTTP, errors never include server bodies/URLs, and uncertain submission
+results direct the user to check the vault rather than claiming nothing happened.
+Restart preserves request/adapter binding and cannot bypass pairing or restart a
+submitted operation. Expiry remains bounded by the server's original deadline.
+
+The separate `New` local-only preview API and historical descriptions below retain
+their original behavior. Browser fixtures use synthetic remote/read dependencies;
+the separate Go/Python HTTPS drill verifies the real scoped API. Neither proves
+native desktop UI or installed-slicer conformance. Production main remains unchanged.
 
 Known-root hints use the existing bounded native base-directory lookup, then a
 pure validated plan for `OrcaSlicer` or `PrusaSlicer`. This performs no existence

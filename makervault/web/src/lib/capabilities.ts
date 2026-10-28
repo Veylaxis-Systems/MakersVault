@@ -5,6 +5,7 @@ export type VaultCapabilities = {
   downloadContent: boolean;
   exportContent: boolean;
   createHandoff: boolean;
+  importPresets: boolean;
   manageContent: boolean;
   openTrash: boolean;
   restoreTrash: boolean;
@@ -23,6 +24,7 @@ const VIEWER: VaultCapabilities = Object.freeze({
   downloadContent: true,
   exportContent: true,
   createHandoff: true,
+  importPresets: false,
   manageContent: false,
   openTrash: false,
   restoreTrash: false,
@@ -38,6 +40,7 @@ const VIEWER: VaultCapabilities = Object.freeze({
 const MEMBER: VaultCapabilities = Object.freeze({
   ...VIEWER,
   manageContent: true,
+  importPresets: true,
   openTrash: true,
   restoreTrash: true,
 });
