@@ -30,6 +30,7 @@ func (c Code) Error() string { return string(c) }
 // supplied by a native local configuration/picker, never an HTTP form or server.
 // Origin is display binding only: this package does not authenticate a remote claim.
 type Config struct {
+	AdapterID  string    `json:"-"`
 	Origin     string    `json:"-"`
 	ExpiresAt  time.Time `json:"-"`
 	CustomRoot string    `json:"-"`
@@ -37,6 +38,7 @@ type Config struct {
 
 type Choice struct{ ID, Label string }
 type View struct {
+	AdapterName                                       string
 	Origin, Stage, Warning, Revision, Digest, Preview string
 	Choices                                           []Choice
 	Busy                                              bool
@@ -56,8 +58,8 @@ type backend struct {
 	pick  func(context.Context) (string, error)
 }
 type selection struct {
-	label, root, account string
-	pick                 printerpreset.Selection
+	label, root, account, bundle string
+	pick                         printerpreset.Selection
 }
 
 type Session struct {
@@ -68,6 +70,7 @@ type Session struct {
 	choices                                              map[string]selection
 	order                                                []string
 	root, account                                        string
+	adapter, bundle                                      string
 	preview                                              []byte
 	busy                                                 bool
 	serverStarted                                        bool
@@ -83,8 +86,14 @@ func token() string {
 }
 
 func New(ctx context.Context, config Config) (*Session, error) {
+	adapter := config.AdapterID
+	if adapter == "" {
+		adapter = "bambu"
+	}
 	return newSession(ctx, config, backend{
-		hints: presetworker.NativeLocations, run: presetworker.Run,
+		hints: func(ctx context.Context) ([]presetfiles.BambuLocation, error) {
+			return presetworker.NativeAdapterLocations(ctx, adapter)
+		}, run: presetworker.Run,
 		pick: func(ctx context.Context) (string, error) {
 			folder, err := presetui.PickFolder(ctx)
 			return folder.Path(), err
@@ -93,6 +102,12 @@ func New(ctx context.Context, config Config) (*Session, error) {
 }
 
 func newSession(ctx context.Context, config Config, runner backend) (*Session, error) {
+	if config.AdapterID == "" {
+		config.AdapterID = "bambu"
+	}
+	if adapterName(config.AdapterID) == "" {
+		return nil, Code("consent_configuration_invalid")
+	}
 	u, err := url.Parse(config.Origin)
 	if ctx == nil || err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.Path != "" ||
 		u.RawQuery != "" || u.ForceQuery || strings.HasSuffix(u.Host, ":") || u.Fragment != "" || u.Opaque != "" || len(config.Origin) > 2048 ||
@@ -111,13 +126,14 @@ func newSession(ctx context.Context, config Config, runner backend) (*Session, e
 	}
 	ctx, cancel := context.WithDeadline(ctx, config.ExpiresAt)
 	s := &Session{ctx: ctx, cancel: cancel, origin: config.Origin, customRoot: config.CustomRoot,
-		stage: "consent", revision: token(), backend: runner}
+		adapter: config.AdapterID, stage: "consent", revision: token(), backend: runner}
 	return s, nil
 }
 
 func (s *Session) clear() {
 	s.choices, s.order, s.preview = nil, nil, nil
 	s.root, s.account, s.digest, s.warning = "", "", "", ""
+	s.bundle = ""
 }
 
 func (s *Session) live() bool {
@@ -150,7 +166,7 @@ func (s *Session) View() View {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	live := s.live()
-	v := View{Origin: s.origin, Stage: s.stage, Warning: s.warning, Revision: s.revision,
+	v := View{AdapterName: adapterName(s.adapter), Origin: s.origin, Stage: s.stage, Warning: s.warning, Revision: s.revision,
 		Digest: s.digest, Preview: string(s.preview), Busy: live && s.busy,
 		CanPick: live && s.backend.pick != nil && !s.busy && (s.stage == "consent" || s.stage == "roots"),
 		Picking: live && s.picker != nil, PickerStopping: live && s.picker != nil && s.picker.ctx.Err() != nil}
@@ -226,7 +242,7 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 	switch stage {
 	case "consent":
 		valid = valid && action.Decision == "allow" && len(action.Choices) == 0
-	case "roots", "accounts":
+	case "roots", "bundles", "accounts":
 		valid = valid && action.Decision == "choose" && len(action.Choices) == 1
 		if valid {
 			var ok bool
@@ -268,11 +284,15 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 	}
 	s.busy = true
 	root, account, custom := s.root, s.account, s.customRoot
+	adapter, bundle := s.adapter, s.bundle
 	if stage == "roots" {
 		root = chosen.root
 	}
 	if stage == "accounts" {
 		account = chosen.account
+	}
+	if stage == "bundles" {
+		bundle = chosen.bundle
 	}
 	s.mu.Unlock()
 
@@ -306,6 +326,18 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 		}
 		next = "roots"
 	case "roots":
+		if adapter != "bambu" {
+			items, err = s.bundleChoices(work, adapter, root)
+			next = "bundles"
+			break
+		}
+		fallthrough
+	case "bundles":
+		if adapter == "prusa" {
+			items = []selection{{label: "System presets only (do not read saved user presets)"}, {label: "Include saved user printer presets", account: "user"}}
+			next = "accounts"
+			break
+		}
 		var response presetworker.Response
 		response, err = s.backend.run(work, presetworker.Request{Operation: "accounts", Root: root})
 		items = []selection{{label: "System presets only (do not read account presets)"}}
@@ -322,12 +354,26 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 		next = "accounts"
 	case "accounts":
 		var response presetworker.Response
-		response, err = s.backend.run(work, presetworker.Request{Operation: "discover", Root: root, Account: account})
+		request := presetworker.Request{Operation: "discover", Root: root, Account: account}
+		if adapter != "bambu" {
+			request.Operation, request.AdapterID, request.Bundle = "adapter-discover", adapter, bundle
+		}
+		response, err = s.backend.run(work, request)
 		if err == nil {
-			if response.Discovery == nil || !response.Discovery.Validate(account != "") {
+			var selections []printerpreset.Selection
+			if adapter != "bambu" {
+				if response.AdapterDiscovery == nil || !response.AdapterDiscovery.Validate(adapter, account != "") {
+					err = Code("consent_source_invalid")
+				} else {
+					selections = response.AdapterDiscovery.Selections
+				}
+			} else if response.Discovery == nil || !response.Discovery.Validate(account != "") {
 				err = Code("consent_source_invalid")
 			} else {
-				for _, pick := range response.Discovery.Selections {
+				selections = response.Discovery.Selections
+			}
+			if err == nil {
+				for _, pick := range selections {
 					items = append(items, selection{label: string(pick.Kind) + " — " + pick.Name, pick: pick})
 				}
 			}
@@ -335,13 +381,17 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 		next = "presets"
 	case "presets":
 		var response presetworker.Response
-		response, err = s.backend.run(work, presetworker.Request{Operation: "select", Root: root, Account: account, Picks: picks})
+		request := presetworker.Request{Operation: "select", Root: root, Account: account, Picks: picks}
+		if adapter != "bambu" {
+			request.Operation, request.AdapterID, request.Bundle = "adapter-select", adapter, bundle
+		}
+		response, err = s.backend.run(work, request)
 		if err == nil {
 			if len(response.Candidates) != len(picks) {
 				err = Code("consent_source_invalid")
 			} else {
 				for i, candidate := range response.Candidates {
-					if candidate.Source.Name != picks[i].Name || candidate.Source.Kind != picks[i].Kind {
+					if candidate.Source.Name != picks[i].Name || candidate.Source.Kind != picks[i].Kind || (adapter != "bambu" && candidate.AdapterID != adapter) {
 						err = Code("consent_source_invalid")
 						break
 					}
@@ -372,6 +422,7 @@ func (s *Session) Apply(ctx context.Context, action Action) error {
 		return Code("consent_source_failed") // never expose raw backend diagnostics
 	}
 	s.stage, s.root, s.account, s.warning, s.preview = next, root, account, warning, preview
+	s.bundle = bundle
 	s.offer(items)
 	if next == "review" {
 		digest := sha256.Sum256(preview)

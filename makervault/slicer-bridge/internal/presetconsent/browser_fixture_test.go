@@ -8,15 +8,32 @@ import (
 	"os"
 	"sync/atomic"
 	"time"
+
+	"makersvault/slicer-bridge/internal/presetworker"
 )
 
 // Test binary only. The private readiness pipe is never a public endpoint/log.
 // No production dispatch, actual profile, browser command or server API exists.
 func serveBrowserFixture() int {
+	return serveAdapterBrowserFixture("bambu")
+}
+
+func serveAdapterBrowserFixture(adapter string) int {
 	var calls atomic.Int32
 	cfg := config()
 	cfg.ExpiresAt = time.Now().Add(60 * time.Second)
-	s, err := newSession(context.Background(), cfg, fakeBackend(&calls))
+	runner := fakeBackend(&calls)
+	if adapter != "bambu" {
+		cfg.AdapterID, cfg.CustomRoot = adapter, syntheticRoot()
+		var requests []presetworker.Request
+		runner = adapterBackend(adapter, &requests)
+		original := runner.run
+		runner.run = func(ctx context.Context, req presetworker.Request) (presetworker.Response, error) {
+			calls.Add(1)
+			return original(ctx, req)
+		}
+	}
+	s, err := newSession(context.Background(), cfg, runner)
 	if err != nil {
 		return 1
 	}

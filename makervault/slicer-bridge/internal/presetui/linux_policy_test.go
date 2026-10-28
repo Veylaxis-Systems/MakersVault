@@ -16,7 +16,7 @@ func TestLinuxFixedCommandPolicy(t *testing.T) {
 		t.Fatal("browser invocation widened")
 	}
 	folder, err := linuxCommand(request{Version: 1, Operation: "folder"})
-	if err != nil || folder.name != "zenity" || !reflect.DeepEqual(folder.args, []string{"zenity", "--file-selection", "--directory", "--title=MakersVault: choose a Bambu Studio data folder", "--ok-label=Use this folder"}) {
+	if err != nil || folder.name != "zenity" || !reflect.DeepEqual(folder.args, []string{"zenity", "--file-selection", "--directory", "--title=MakersVault: choose a slicer data folder", "--ok-label=Use this folder"}) {
 		t.Fatal("folder invocation widened")
 	}
 	for _, req := range []request{{Version: 1, Operation: "shell"}, {Version: 1, Operation: "browser", URL: "file:///private"}, {Version: 1, Operation: "folder", URL: previewURL()}} {
