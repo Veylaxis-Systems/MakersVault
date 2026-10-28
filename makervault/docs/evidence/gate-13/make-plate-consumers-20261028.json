@@ -1,0 +1,1172 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "scope": "Native Linux x64 consumer CLI import/re-export geometry checks, not desktop protocol/UI/printer-selection qualification",
+  "producer_commit": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+  "source": [
+    {
+      "path": "/home/vinnyc/Documents/GitHub/MakersVault/makervault/api/tests/gate_plate_export_fixtures.py",
+      "bytes": 2771,
+      "sha256": "f8c64819f3db7937983057abb4452614c956a34daac78ec09341af6bafc824f1"
+    },
+    {
+      "path": "/home/vinnyc/Documents/GitHub/MakersVault/makervault/scripts/tests/plate-consumer-geometry.py",
+      "bytes": 6946,
+      "sha256": "e0dd437058a525a6fc84287068daee51db62f9fb4b158a994ff9e07ba789146d"
+    },
+    {
+      "path": "/home/vinnyc/Documents/GitHub/MakersVault/makervault/scripts/tests/test_plate_consumer_geometry.py",
+      "bytes": 4159,
+      "sha256": "e765552e4106f68bdd04493ca5937133ddec6f451ada09b9836f368d6c9fe87a"
+    }
+  ],
+  "binaries": [
+    {
+      "adapter": "bambu",
+      "observed_version": "2.8.2.61",
+      "archive": {
+        "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-binaries/bambu.AppImage",
+        "bytes": 230025720,
+        "sha256": "d501b103fac5424513ec0e8d6bc145fb30719de2c7d94d7320d723740c81a7fd"
+      },
+      "executable": {
+        "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-binaries/bambu-extracted/squashfs-root/bin/bambu-studio",
+        "bytes": 126225344,
+        "sha256": "d267ad0b4589c46cb18f49e2414f87a529b446dc992cb6ab8a728fe43f549eb8"
+      }
+    },
+    {
+      "adapter": "orca",
+      "observed_version": "2.4.2",
+      "archive": {
+        "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-binaries/orca.AppImage",
+        "bytes": 137759224,
+        "sha256": "d12fb8c8eac1aecd2dfb6377acd48f994f8fa439ed5292fa532dd82880f029fd"
+      },
+      "executable": {
+        "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-binaries/orca-extracted/squashfs-root/bin/orca-slicer",
+        "bytes": 129133776,
+        "sha256": "64515d01f887b4797105530751a3ad59b0fa8537fbe3a294c420e1e14bba3b60"
+      }
+    },
+    {
+      "adapter": "prusa",
+      "observed_version": "2.9.6+flathub.org",
+      "archive": null,
+      "executable": {
+        "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/prusa-flatpak/prusa-app-checkout/files/bin/prusa-slicer",
+        "bytes": 93314800,
+        "sha256": "dced8aea73a02df2bdaf40fcb0ee4f35b6bcefe9b391ecfd70bdf800284b199b"
+      }
+    }
+  ],
+  "prusa_distribution": {
+    "app_commit": "bf3534e4ffc688bbaf625206f27f9333b1b8820d3425dae19d3083b47e08ce79",
+    "runtime": "org.gnome.Platform/x86_64/50",
+    "runtime_commit": "4337a389125f814785bd83f4ace01da5b6baa80fdcf5a9c81e60dcd03896c067",
+    "signature": "Good Flathub repo signature; capture prusa-checkout1",
+    "method": "Signed OSTree commit checkout; no workstation Flatpak install, registration or profile access"
+  },
+  "runtime": {
+    "base_image": "sha256:e22cf0ed68260ea97b7e53c9966c29681d102edfe803423dfc3943611bead493",
+    "uid": 1000,
+    "cpu_limit": 2,
+    "memory_limit": "2g",
+    "pids_limit": 128,
+    "network": "none during all application execution",
+    "read_only_root": true,
+    "capabilities": "none",
+    "no_new_privileges": true,
+    "profiles": "private /tmp paths inside disposable containers",
+    "display": "Bambu/Orca CLI under isolated Xvfb; no host display or GPU/device passthrough"
+  },
+  "fixture": {
+    "recipe": {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/fixtures/units-rotation-copies.json",
+      "bytes": 6701,
+      "sha256": "8a78989acf01dd6aa0db01f30d8c1ed3d5eea4a28274fa9348403080294eda43"
+    },
+    "input": {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/fixtures/units-rotation-copies.3mf",
+      "bytes": 3631,
+      "sha256": "fd7c2b16e0b4cfdf59086a84f096e6900336b07db58853f7a1e2e35f834d6feb"
+    },
+    "sources": [
+      {
+        "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/fixtures/millimetre.stl",
+        "bytes": 284,
+        "sha256": "ebfcdfc06daa18d7de7add8eed7f240b0a0f1e5e0093bd506aaf4d5174c831d6"
+      },
+      {
+        "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/fixtures/inch.stl",
+        "bytes": 501,
+        "sha256": "c904f05d4b0a4c7d2e08eb0e4ec734b66a100a731b65883f05b035ed83c590c6"
+      }
+    ],
+    "coverage": [
+      "binary and ASCII STL",
+      "millimetre and explicitly converted inch geometry",
+      "nonzero and negative source origins",
+      "37, 90, -90 and -37 degree rotations",
+      "two copies of each source, each a separate mesh object",
+      "absolute placement and grounding",
+      "triangle count and winding",
+      "no generated G-code files"
+    ],
+    "objects": 4,
+    "triangles": 16
+  },
+  "geometry": {
+    "reference": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/fixtures/units-rotation-copies.3mf",
+    "results": [
+      {
+        "file": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-bambu-roundtrip3/roundtrip.3mf",
+        "objects": 4,
+        "triangles": 16,
+        "bounds": [
+          {
+            "min": [
+              11.999999985000002,
+              30.000000019999995,
+              0
+            ],
+            "max": [
+              33.990860415,
+              42.036300479999994,
+              7
+            ]
+          },
+          {
+            "min": [
+              70,
+              20,
+              1.7763568394002505e-15
+            ],
+            "max": [
+              82.69999999999999,
+              51.75,
+              19.049999999999997
+            ]
+          },
+          {
+            "min": [
+              120,
+              70,
+              0
+            ],
+            "max": [
+              130,
+              90,
+              7
+            ]
+          },
+          {
+            "min": [
+              144.99999985,
+              120,
+              1.7763568394002505e-15
+            ],
+            "max": [
+              170.35667735,
+              149.250298,
+              19.049999999999997
+            ]
+          }
+        ],
+        "sha256": "1ed2401fb60689b1fbe95edc52dd14334638f483d7061b6a16c4cdea1413fe15",
+        "world_geometry_tolerance_mm": 0.0001,
+        "maximum_coordinate_error_mm": 1.500000053056283e-7,
+        "independent_mesh_resources": true,
+        "contains_gcode": false
+      },
+      {
+        "file": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-orca-roundtrip3/roundtrip.3mf",
+        "objects": 4,
+        "triangles": 16,
+        "bounds": [
+          {
+            "min": [
+              11.999999985000002,
+              30.000000019999995,
+              0
+            ],
+            "max": [
+              33.990860415,
+              42.036300479999994,
+              7
+            ]
+          },
+          {
+            "min": [
+              70,
+              20,
+              1.7763568394002505e-15
+            ],
+            "max": [
+              82.69999999999999,
+              51.75,
+              19.049999999999997
+            ]
+          },
+          {
+            "min": [
+              120,
+              70,
+              0
+            ],
+            "max": [
+              130,
+              90,
+              7
+            ]
+          },
+          {
+            "min": [
+              144.99999985,
+              120,
+              1.7763568394002505e-15
+            ],
+            "max": [
+              170.35667735,
+              149.250298,
+              19.049999999999997
+            ]
+          }
+        ],
+        "sha256": "7dada1714bd562a260a399951878db7e40cd76dc86636baf43418e3004cc3924",
+        "world_geometry_tolerance_mm": 0.0001,
+        "maximum_coordinate_error_mm": 1.500000053056283e-7,
+        "independent_mesh_resources": true,
+        "contains_gcode": false
+      },
+      {
+        "file": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-prusa-roundtrip1/roundtrip.3mf",
+        "objects": 4,
+        "triangles": 16,
+        "bounds": [
+          {
+            "min": [
+              11.999999999999998,
+              29.99999997,
+              0
+            ],
+            "max": [
+              33.99086,
+              42.03630063,
+              7
+            ]
+          },
+          {
+            "min": [
+              70.00000003,
+              20,
+              0
+            ],
+            "max": [
+              82.69999697,
+              51.75,
+              19.04999924
+            ]
+          },
+          {
+            "min": [
+              120,
+              70,
+              0
+            ],
+            "max": [
+              130,
+              90,
+              7
+            ]
+          },
+          {
+            "min": [
+              144.9999923,
+              120.0000004,
+              0
+            ],
+            "max": [
+              170.3566665,
+              149.25030560000002,
+              19.04999924
+            ]
+          }
+        ],
+        "sha256": "4bfa2cd44034d5bf06a433e72e19abf0262ed0167980871670b71a44f0f75dd7",
+        "world_geometry_tolerance_mm": 0.0001,
+        "maximum_coordinate_error_mm": 0.000010944001559209937,
+        "independent_mesh_resources": true,
+        "contains_gcode": false
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "slicer-download1",
+      "result": {
+        "command": [
+          "node",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/download-slicer-fixtures.mjs"
+        ],
+        "started_at": "2026-10-28T20:20:18.036Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:20:46.947Z",
+        "duration_seconds": 28.911,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 570,
+            "sha256": "f942f1dd118e80039223bdf8feafb7e924bfc9b6926ce90a8bedc0d29c53b164"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-download1/stdout.log",
+          "bytes": 570,
+          "sha256": "f942f1dd118e80039223bdf8feafb7e924bfc9b6926ce90a8bedc0d29c53b164"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-download1/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "slicer-extract1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/extract-slicer-fixtures.sh"
+        ],
+        "started_at": "2026-10-28T20:21:10.412Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:21:12.963Z",
+        "duration_seconds": 2.551,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-extract1/stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-extract1/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "slicer-help2",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/inspect-slicer-fixtures.sh"
+        ],
+        "started_at": "2026-10-28T20:24:44.860Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:24:45.872Z",
+        "duration_seconds": 1.012,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 10668,
+            "sha256": "0a4ed5bf95555baab7139fca35e4035c90f1e4aebc96e6cd4c6ee49505800ba8"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-help2/stdout.log",
+          "bytes": 10668,
+          "sha256": "0a4ed5bf95555baab7139fca35e4035c90f1e4aebc96e6cd4c6ee49505800ba8"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-help2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "slicer-bambu-roundtrip3",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/roundtrip-slicer-fixture.sh",
+          "bambu"
+        ],
+        "started_at": "2026-10-28T20:30:20.447Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "finished_at": "2026-10-28T20:30:21.006Z",
+        "duration_seconds": 0.559,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 1378,
+            "sha256": "92ae6d61c343d5817728f510331ef67cc37a84daf3b90abcecbe6e47a9bddef3"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-bambu-roundtrip3/stdout.log",
+          "bytes": 1378,
+          "sha256": "92ae6d61c343d5817728f510331ef67cc37a84daf3b90abcecbe6e47a9bddef3"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-bambu-roundtrip3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "slicer-orca-roundtrip3",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/roundtrip-slicer-fixture.sh",
+          "orca"
+        ],
+        "started_at": "2026-10-28T20:30:21.147Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "finished_at": "2026-10-28T20:30:21.942Z",
+        "duration_seconds": 0.795,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 996,
+            "sha256": "f6be755689493925a8d128eaf859c500e69fc836248fd1680dfd2e6919213547"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-orca-roundtrip3/stdout.log",
+          "bytes": 996,
+          "sha256": "f6be755689493925a8d128eaf859c500e69fc836248fd1680dfd2e6919213547"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-orca-roundtrip3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "prusa-checkout1",
+      "result": {
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--read-only",
+          "--user",
+          "1000:1000",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--pids-limit",
+          "128",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=512m,mode=1777",
+          "--tmpfs",
+          "/var/tmp:rw,nosuid,nodev,size=512m,mode=1777",
+          "-v",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/prusa-flatpak:/out",
+          "-v",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/prusa-checkout.sh:/fixture.sh:ro",
+          "--entrypoint",
+          "sh",
+          "makersvault-slicer-ostree:20261028",
+          "/fixture.sh"
+        ],
+        "started_at": "2026-10-28T20:33:30.954Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "finished_at": "2026-10-28T20:33:31.811Z",
+        "duration_seconds": 0.857,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 781,
+            "sha256": "48c5f39fa9274d4acbf03cb59ec636cdf9ec8b844104637d4663b90462c8df57"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-checkout1/stdout.log",
+          "bytes": 781,
+          "sha256": "48c5f39fa9274d4acbf03cb59ec636cdf9ec8b844104637d4663b90462c8df57"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-checkout1/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "prusa-help1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/prusa-help.sh"
+        ],
+        "started_at": "2026-10-28T20:34:05.760Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "finished_at": "2026-10-28T20:34:06.225Z",
+        "duration_seconds": 0.465,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 5955,
+            "sha256": "a1dad5b6373cb3a63fc55396a972135b30236c35a4491a3ba89301fa8bef3386"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-help1/stdout.log",
+          "bytes": 5955,
+          "sha256": "a1dad5b6373cb3a63fc55396a972135b30236c35a4491a3ba89301fa8bef3386"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-help1/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "slicer-prusa-roundtrip1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/prusa-roundtrip.sh"
+        ],
+        "started_at": "2026-10-28T20:34:26.631Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "finished_at": "2026-10-28T20:34:27.096Z",
+        "duration_seconds": 0.465,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 1050,
+            "sha256": "547e076f376fcce9469c0ab5e328eca07be0fda7f53d2eb25c8809407e4abac1"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-prusa-roundtrip1/stdout.log",
+          "bytes": 1050,
+          "sha256": "547e076f376fcce9469c0ab5e328eca07be0fda7f53d2eb25c8809407e4abac1"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-prusa-roundtrip1/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "slicer-geometry3",
+      "result": {
+        "command": [
+          "python3",
+          "makervault/scripts/tests/plate-consumer-geometry.py",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/fixtures/units-rotation-copies.3mf",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-bambu-roundtrip3/roundtrip.3mf",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-orca-roundtrip3/roundtrip.3mf",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-prusa-roundtrip1/roundtrip.3mf"
+        ],
+        "started_at": "2026-10-28T20:35:45.959Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "finished_at": "2026-10-28T20:35:46.031Z",
+        "duration_seconds": 0.072,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 4283,
+            "sha256": "78858920baa898178945fa65dd83cf88dd5b866ed01d865068d183986d57a489"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-geometry3/stdout.log",
+          "bytes": 4283,
+          "sha256": "78858920baa898178945fa65dd83cf88dd5b866ed01d865068d183986d57a489"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-geometry3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "consumer-harness1",
+      "result": {
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "makervault/scripts/tests",
+          "-v"
+        ],
+        "started_at": "2026-10-28T20:38:28.127Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "finished_at": "2026-10-28T20:38:30.327Z",
+        "duration_seconds": 2.2,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 6339,
+            "sha256": "1324cb018b5cc2ad9d81e93ba1f791eec473f9c833c9cbf10f09c809017e6a4b"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-consumer-harness1/stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-consumer-harness1/stderr.log",
+          "bytes": 6339,
+          "sha256": "1324cb018b5cc2ad9d81e93ba1f791eec473f9c833c9cbf10f09c809017e6a4b"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "name": "slicer-help1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/inspect-slicer-fixtures.sh"
+        ],
+        "started_at": "2026-10-28T20:22:41.318Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:22:41.789Z",
+        "duration_seconds": 0.471,
+        "exit_code": 127,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 150,
+            "sha256": "4826b64d3a38b991a5312fc2dc0f6e5acddac7bb2fb39984d275e84d1cb6adac"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-help1/stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-help1/stderr.log",
+          "bytes": 150,
+          "sha256": "4826b64d3a38b991a5312fc2dc0f6e5acddac7bb2fb39984d275e84d1cb6adac"
+        }
+      ],
+      "reason": "Missing WebKitGTK in browser-only fixture image; added libraries only to disposable consumer runtime."
+    },
+    {
+      "name": "slicer-bambu-roundtrip1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/roundtrip-slicer-fixture.sh",
+          "bambu"
+        ],
+        "started_at": "2026-10-28T20:25:38.986Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:25:39.521Z",
+        "duration_seconds": 0.535,
+        "exit_code": 243,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 1059,
+            "sha256": "81a79c3c4ce799eefe357b145e1d05f937921683bd45e95cf3aaeb273bd39373"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 114,
+            "sha256": "25d0f4df190e4883f6398086e472ee99f54dd80ee3ae5a02642dac1fc42cb1cb"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-bambu-roundtrip1/stdout.log",
+          "bytes": 1059,
+          "sha256": "81a79c3c4ce799eefe357b145e1d05f937921683bd45e95cf3aaeb273bd39373"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-bambu-roundtrip1/stderr.log",
+          "bytes": 114,
+          "sha256": "25d0f4df190e4883f6398086e472ee99f54dd80ee3ae5a02642dac1fc42cb1cb"
+        }
+      ],
+      "reason": "CLI prefixes outputdir to export filename; absolute output produced /out//out. Used relative filename and private virtual display."
+    },
+    {
+      "name": "slicer-orca-roundtrip1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/roundtrip-slicer-fixture.sh",
+          "orca"
+        ],
+        "started_at": "2026-10-28T20:25:39.650Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:25:40.222Z",
+        "duration_seconds": 0.572,
+        "exit_code": 243,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 529,
+            "sha256": "226fc3f6ddd7a0dfa999e911570e9851f4f1df1cc892e582b465d889b7dbf946"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 114,
+            "sha256": "25d0f4df190e4883f6398086e472ee99f54dd80ee3ae5a02642dac1fc42cb1cb"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-orca-roundtrip1/stdout.log",
+          "bytes": 529,
+          "sha256": "226fc3f6ddd7a0dfa999e911570e9851f4f1df1cc892e582b465d889b7dbf946"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-orca-roundtrip1/stderr.log",
+          "bytes": 114,
+          "sha256": "25d0f4df190e4883f6398086e472ee99f54dd80ee3ae5a02642dac1fc42cb1cb"
+        }
+      ],
+      "reason": "Same CLI outputdir/filename fixture error."
+    },
+    {
+      "name": "prusa-flatpak1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/download-prusa-flatpak.sh"
+        ],
+        "started_at": "2026-10-28T20:26:27.499Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:26:30.711Z",
+        "duration_seconds": 3.212,
+        "exit_code": 1,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 48,
+            "sha256": "a70fc934ac5f91aadd1659ba904021738cc6071624bb4bb2489f09a72e584c99"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 156,
+            "sha256": "0582e9b55577c33fa4e67efc41f60d1a2521907e308c4a3520aa212a7be56102"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak1/stdout.log",
+          "bytes": 48,
+          "sha256": "a70fc934ac5f91aadd1659ba904021738cc6071624bb4bb2489f09a72e584c99"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak1/stderr.log",
+          "bytes": 156,
+          "sha256": "0582e9b55577c33fa4e67efc41f60d1a2521907e308c4a3520aa212a7be56102"
+        }
+      ],
+      "reason": "Read-only /var/tmp prevented package retrieval; added private tmpfs."
+    },
+    {
+      "name": "prusa-flatpak2",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/download-prusa-flatpak.sh"
+        ],
+        "started_at": "2026-10-28T20:27:45.411Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "",
+        "finished_at": "2026-10-28T20:28:14.558Z",
+        "duration_seconds": 29.147,
+        "exit_code": 1,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 101,
+            "sha256": "b1ab7436060e2885d0676e5c291d2fe5a5fdbd458468906a33c439395af38879"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 95,
+            "sha256": "fdab123cb15c6597c1bf2c306287076b632b4a5500d1f903ae2d960ae0c64d35"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak2/stdout.log",
+          "bytes": 101,
+          "sha256": "b1ab7436060e2885d0676e5c291d2fe5a5fdbd458468906a33c439395af38879"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak2/stderr.log",
+          "bytes": 95,
+          "sha256": "fdab123cb15c6597c1bf2c306287076b632b4a5500d1f903ae2d960ae0c64d35"
+        }
+      ],
+      "reason": "Flatpak app integration queried unavailable container account/system bus. Runtime retrieval succeeded."
+    },
+    {
+      "name": "prusa-flatpak3",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/download-prusa-flatpak.sh"
+        ],
+        "started_at": "2026-10-28T20:29:09.406Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "finished_at": "2026-10-28T20:29:11.202Z",
+        "duration_seconds": 1.796,
+        "exit_code": 1,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 53,
+            "sha256": "406827cfd1fa36db39273288b322cbf204948464f4f167c66e09223c6cc855e4"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 459,
+            "sha256": "f418edeb47acf21bfaec3542ac8e788031fad7c8384abb40ea2324aa7ceb18c8"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak3/stdout.log",
+          "bytes": 53,
+          "sha256": "406827cfd1fa36db39273288b322cbf204948464f4f167c66e09223c6cc855e4"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak3/stderr.log",
+          "bytes": 459,
+          "sha256": "f418edeb47acf21bfaec3542ac8e788031fad7c8384abb40ea2324aa7ceb18c8"
+        }
+      ],
+      "reason": "Private session bus did not satisfy missing system-account service."
+    },
+    {
+      "name": "prusa-flatpak4",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/download-prusa-flatpak.sh"
+        ],
+        "started_at": "2026-10-28T20:30:42.567Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "finished_at": "2026-10-28T20:30:44.216Z",
+        "duration_seconds": 1.649,
+        "exit_code": 1,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 53,
+            "sha256": "406827cfd1fa36db39273288b322cbf204948464f4f167c66e09223c6cc855e4"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 1900,
+            "sha256": "cb8cd0a3cedd3e88582af6d54cf9f24701d77ac84059936361f6ebb1c23fa646"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak4/stdout.log",
+          "bytes": 53,
+          "sha256": "406827cfd1fa36db39273288b322cbf204948464f4f167c66e09223c6cc855e4"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak4/stderr.log",
+          "bytes": 1900,
+          "sha256": "cb8cd0a3cedd3e88582af6d54cf9f24701d77ac84059936361f6ebb1c23fa646"
+        }
+      ],
+      "reason": "Verbose diagnosis established account integration as the failing step, not app execution."
+    },
+    {
+      "name": "prusa-flatpak5",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/download-prusa-flatpak.sh"
+        ],
+        "started_at": "2026-10-28T20:31:56.136Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "finished_at": "2026-10-28T20:31:56.612Z",
+        "duration_seconds": 0.476,
+        "exit_code": 1,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 121,
+            "sha256": "851d68ff701acb22dc9ed61ee2953c08567b21013699be78a3b87a624fb89cab"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak5/stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-prusa-flatpak5/stderr.log",
+          "bytes": 121,
+          "sha256": "851d68ff701acb22dc9ed61ee2953c08567b21013699be78a3b87a624fb89cab"
+        }
+      ],
+      "reason": "Capless container root could not access uid1000-owned private package repository. No permissions changed."
+    },
+    {
+      "name": "slicer-geometry2",
+      "result": {
+        "command": [
+          "python3",
+          "makervault/scripts/tests/plate-consumer-geometry.py",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/fixtures/units-rotation-copies.3mf",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-bambu-roundtrip3/roundtrip.3mf",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-orca-roundtrip3/roundtrip.3mf",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/slicer-prusa-roundtrip1/roundtrip.3mf"
+        ],
+        "started_at": "2026-10-28T20:34:27.211Z",
+        "source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "finished_at": "2026-10-28T20:34:27.359Z",
+        "duration_seconds": 0.148,
+        "exit_code": 1,
+        "signal": null,
+        "end_source_revision": "4343739d9648aecc4d0abbb37444b9b71f73cd75",
+        "end_verification_source_status": "?? makervault/api/tests/gate_plate_export_fixtures.py\n?? makervault/scripts/tests/plate-consumer-geometry.py\n?? makervault/scripts/tests/test_plate_consumer_geometry.py",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 545,
+            "sha256": "088d00f144d19f3f205ccbe5ea226280c4695cb390818258814cfab0c9d41d57"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-geometry2/stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-slicer-geometry2/stderr.log",
+          "bytes": 545,
+          "sha256": "088d00f144d19f3f205ccbe5ea226280c4695cb390818258814cfab0c9d41d57"
+        }
+      ],
+      "reason": "Comparing equality after decimal rounding misclassified Prusa coordinates on a rounding boundary. Independent comparator now measures unrounded maximum error against an explicit 0.0001 mm consumer-serialization tolerance; regression rejects scale/movement and error above that bound. Product planner tolerance is unchanged."
+    }
+  ],
+  "limitations": [
+    "CLI commands explicitly disable rearrangement; desktop GUI defaults/protocol-only launches are not covered.",
+    "Separate mesh resources in each returned object are verified, but no native GUI edit interaction is claimed.",
+    "No saved printer selection, profiles, credentials, settings, G-code or network printer connection was supplied. Consumer exports may contain their own default settings; these are fixture outputs, not MakersVault generated downloads.",
+    "The source and producer preserve exact geometry; consumer serialization tolerance is 0.0001 mm, separately measured and not an export/planner tolerance change.",
+    "No Windows/macOS launch, owner Bambu 2.8.0.6 qualification, new bridge-role activation or MP-3 closeout."
+  ],
+  "references": [
+    "https://github.com/bambulab/BambuStudio/releases/tag/v02.08.02.61",
+    "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.4.2",
+    "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.6",
+    "https://help.prusa3d.com/article/install-prusaslicer_1903",
+    "https://github.com/OrcaSlicer/OrcaSlicer/wiki/cli_actions"
+  ]
+}

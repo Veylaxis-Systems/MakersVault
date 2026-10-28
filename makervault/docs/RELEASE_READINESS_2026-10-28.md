@@ -445,3 +445,19 @@ Next: actual Bambu/Orca/Prusa consumer round trips and generated-artifact bridge
 handoff, then remaining native/matched activation and final release/security
 checks. The final UI-review container is not running yet, and the friend task
 remains reserved. Nothing has been pushed or published.
+
+### Follow-up: all three Linux consumer CLI round trips
+
+Bambu Studio 2.8.2.61, OrcaSlicer 2.4.2 and PrusaSlicer 2.9.6+flathub.org now
+import/re-export a four-object mixed-unit/rotated fixture successfully. Independent
+world-space geometry checks verify winding, counts, placement and separate mesh
+resources, with maximum serialization error below 0.000011 mm. The consumer check
+uses an explicit 0.0001-mm tolerance; exact producer coordinates and the tighter
+planner tolerance are unchanged. Forty Python harness tests pass.
+
+[Consumer evidence](evidence/gate-13/make-plate-consumers-20261028.json) retains exact
+binary/archive/runtime identities, commands, outputs and failed attempts. CLI
+rearrangement was explicitly disabled. This does not qualify desktop handler/UI,
+printer selection, owner Bambu 2.8.0.6, Windows/macOS or native preset activation.
+No workstation was modified. Generated-artifact handoff and those remaining checks
+still precede a release-ready claim or the final owner UI-review container.

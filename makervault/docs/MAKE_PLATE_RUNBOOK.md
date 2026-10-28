@@ -611,6 +611,33 @@ matched activation, MP-4/final security/artifacts and owner acceptance. A valid
 package or browser download is not a slicer pass. No Windows UI/slicer/profile
 operation, public push or final owner-review container is implied.
 
+### MP-3 Linux consumer serialization checkpoint — October 28
+
+Actual Bambu Studio **2.8.2.61**, OrcaSlicer **2.4.2** and PrusaSlicer
+**2.9.6+flathub.org** Linux x64 binaries now import and re-export a generated
+four-object fixture. An independent reader checks nested component transforms,
+object/triangle counts, independent mesh resources, face winding, source-origin
+offsets, explicit mm/inch conversion and ±37°/±90° rotations. Maximum world-coordinate
+differences are approximately **0.00000015 mm** for Bambu/Orca and **0.00001095 mm**
+for Prusa, within a separately stated 0.0001-mm consumer-serialization tolerance.
+The product's 0.000001-mm planner tolerance and exact-source producer are unchanged.
+No G-code files were generated. All 40 Python harness tests pass, including five
+new negative/comparison checks. [Evidence, binaries and retained failures](evidence/gate-13/make-plate-consumers-20261028.json).
+
+These are real **CLI import/re-export** observations with rearrangement explicitly
+disabled, not desktop UI/handler or printer-selection qualification. Bambu/Orca use
+a private virtual display inside capless, no-network containers; Prusa uses the
+signed official Flathub app/runtime files in the same isolated container boundary.
+No workstation app/profile installation, host display, printer or credential was
+accessed. Fixture setup failures and the decimal-rounding comparator bug are retained;
+the corrected comparison reports unrounded numeric error instead of decimal-string
+equality. Owner Bambu 2.8.0.6 and Windows/macOS behavior are not inferred from this.
+
+Next connect the distinct generated-plate exact-file grant and explicit local
+slicer selection, preserve legacy protocols and prove matched transfer/launch
+behavior. Native preset/profile/version/activation and final release checks remain
+open. No whole-gate acceptance or public publication is implied.
+
 ## Verification and release posture
 
 The prior exact-image E4/R57/F26/H0 security event remains historical evidence for
