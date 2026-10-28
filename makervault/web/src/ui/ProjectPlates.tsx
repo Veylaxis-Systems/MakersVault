@@ -123,6 +123,19 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
     apply(value); setVersions(history.items); setMoreVersions(history.items.length === 100); setMessage(`Saved version ${saved.version}. Source files are unchanged.`);
     await loadRecipes(signal);
   });
+  const download = () => {
+    if (!detail || dirty || detail.archived_at || !detail.version.content.validation.valid) return;
+    void run("Generating unsliced 3MF", async signal => {
+      const result = await api.downloadPlate(detail, signal);
+      if (signal.aborted || !alive.current) return;
+      const url = URL.createObjectURL(result.blob), anchor = document.createElement("a");
+      anchor.href = url; anchor.download = result.filename;
+      document.body.appendChild(anchor);
+      try { anchor.click(); }
+      finally { anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 60_000); }
+      setMessage(`Downloaded unsliced version ${detail.version.version}. Select the printer and review placement, units and settings in your slicer before slicing. Source files are unchanged.`);
+    });
+  };
   const search = (append = false) => void run("Loading sources", async signal => {
     const items = await api.plateCandidates(projectId, query.trim(), append ? candidates.length : 0, signal);
     if (signal.aborted || !alive.current) return;
@@ -200,6 +213,11 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
         <button type="button" className={button} disabled={disabled || !geometry || !instances.length} onClick={() => layout("arrange")}>Arrange</button>
         <button type="button" className={button} disabled={disabled || !geometry || !instances.length} onClick={() => layout("validate")}>Validate layout</button>
         <button type="button" className={`${button} bg-accent font-medium`} disabled={disabled || !geometry || !instances.length || !name.trim()} onClick={save}>Save recipe version</button></div>}
+      {detail && capabilities.exportContent && <div className="space-y-2">
+        <button type="button" className={button} disabled={!!busy || dirty || !!detail.archived_at || !detail.version.content.validation.valid
+          || statuses.some(s => !["verified", "requires_byte_check"].includes(s.state)) || warnings.some(w => w.endsWith("_deleted"))} onClick={download}>Download unsliced 3MF</button>
+        <p className="text-xs text-muted">Exports the selected saved version with separate editable objects. {dirty ? "Save your changes first. " : ""}Sources are rechecked on every export. No printer is automatically selected; choose and verify it in your slicer. Closed, outward-facing STL shells are required; export is limited to 256 MiB and four million triangles including copies.</p>
+      </div>}
       {picker && !readOnly && <section className="space-y-3 rounded-lg border border-panel-strong bg-panel p-3" aria-label="Select STL revision">
         <div className="flex flex-wrap gap-2"><label className="min-w-0 flex-1"><span className="text-sm">Search Project items</span><input className={`${input} w-full`} value={query} disabled={!!busy} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") search(); }} /></label>
           <button className={button} disabled={!!busy} onClick={() => search()}>Search items</button><button className={button} disabled={!!busy} onClick={() => { setPicker(false); setReview(null); }}>Close sources</button></div>
@@ -227,7 +245,7 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
           <ol className="max-h-64 space-y-1 overflow-auto">{instances.map((instance, index) => <li key={instance.id}><button className={`${button} w-full break-words text-left ${selected === instance.id ? "border-blue-500" : ""}`} aria-pressed={selected === instance.id} onClick={() => setSelected(instance.id)}>
             {index + 1}. {instance.source.filename}<span className="block text-xs text-muted">{instance.units} · {instance.transform ? "placed" : "not placed"}</span>
             {verdict?.instances.find(row => row.id === instance.id)?.reasons.map(reason => <span key={reason} className="block text-xs text-amber-600 dark:text-amber-300">{plateReason(reason)}</span>)}</button></li>)}</ol>
-          {selectedInstance && <div className="space-y-2 rounded border border-panel-strong p-3">
+          {selectedInstance && <div key={selectedInstance.id} className="space-y-2 rounded border border-panel-strong p-3">
             <p className="break-words text-sm font-medium">Selected: {selectedInstance.source.filename}</p>
             <p className="text-xs text-muted">Source size: {dimensions(selectedInstance.source, selectedInstance.units).map(format).join(" × ")} mm</p>
             <NumberField label="Left X (mm)" value={selectedBounds?.min[0] ?? 0} disabled={disabled} min={-1000000} max={1000000} onChange={v => changeInstance(placeInstance(selectedInstance, v, selectedBounds?.min[1] ?? 0))} />

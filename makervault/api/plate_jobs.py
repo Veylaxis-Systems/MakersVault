@@ -15,7 +15,7 @@ def _consume(task):
         task.exception()
 
 
-async def execute(request, function, *args):
+async def execute(request, function, *args, dispose=None):
     if not _JOBS.acquire(blocking=False):
         raise PlateError("plate_jobs_busy")
     cancelled = threading.Event()
@@ -33,6 +33,7 @@ async def execute(request, function, *args):
         _JOBS.release()
         raise
     task.add_done_callback(_consume)
+    delivered = False
     try:
         while True:
             if await request.is_disconnected():
@@ -41,6 +42,13 @@ async def execute(request, function, *args):
                 raise PlateError("plate_deadline")
             done, _ = await asyncio.wait((task,), timeout=.05)
             if done:
-                return task.result()
+                result = task.result()
+                delivered = True
+                return result
     finally:
         cancelled.set()
+        if not delivered and dispose is not None:
+            def discard(completed):
+                if not completed.cancelled() and completed.exception() is None:
+                    dispose(completed.result())
+            task.add_done_callback(discard)

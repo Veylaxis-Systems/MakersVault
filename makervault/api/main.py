@@ -494,7 +494,8 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Correlation-ID", "X-Has-More", "X-Next-Offset"],
+    expose_headers=["X-Correlation-ID", "X-Has-More", "X-Next-Offset",
+                    "X-MakersVault-Content-SHA256", "X-MakersVault-Plate-Identity"],
 )
 app.add_middleware(AuditMiddleware, engine=engine)
 app.add_middleware(SecurityHeadersMiddleware)

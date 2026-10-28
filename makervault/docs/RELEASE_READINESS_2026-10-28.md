@@ -27,8 +27,9 @@ MP-2 has verified geometry/worker, recipe-persistence/recovery, planning/lifecyc
 API and browser-editor integration slices. The editor passes 103 web tests and 21
 browser workflows, including six using the complete real API/workers/database and
 portable recovery of browser-created versions; see [the evidence](evidence/gate-13/make-plate-editor-20261028.json).
-This does not qualify native preset import or close owner acceptance. MP-3–MP-4
-have not started.
+This does not qualify native preset import or close owner acceptance. MP-3 now has
+bounded unsliced 3MF export/download; generated-artifact bridge handoff and actual
+slicer round trips remain open. MP-4 has not started.
 A successful bridge/parser test is not a completed
 user-facing feature. New Mac preset import, desktop Gate 12 and CNC remain
 deferred. The owner's G13-01 performance-tuning deferral is unchanged.
@@ -415,3 +416,32 @@ recipe API/lifecycle and the tablet layout editor. MP-1's native/matched activat
 checks, MP-3 export/consumer qualification, security disposition and final release
 assembly remain required. The friend's task and final UI-review container are
 still reserved for their agreed points in the workflow.
+
+## Latest continuation — bounded 3MF export and download
+
+MP-3 now exports the selected saved recipe version as deterministic, unsliced
+multi-object 3MF from its full exact STL bytes. The browser requires saved valid
+placement, displays no automatic printer-selection claim, and downloads only a
+bounded generated file. The API rechecks session/role, lifecycle, source hashes,
+immutable target/source links and exact version identity; missing content is not
+replaced by cached geometry. Two anonymous output slots include active downloads
+and close on errors, cancellation, late completion and response termination.
+
+Checks and retained failures are in
+[make-plate-export-20261028.json](evidence/gate-13/make-plate-export-20261028.json).
+143 focused export/authorization/cleanup tests, all 749 API tests (zero skips), 111 web tests,
+typecheck/build and six actual browser/API download workflows pass. Portable
+recovery retains the browser-created two-version recipes; source bytes remain
+unchanged. Fast switching between instances now resets that instance's numeric
+editor state, preventing the first position edit from being overwritten.
+
+Export limits count repeated copies: 256 MiB output and four million triangles,
+within the existing worker deadline/memory boundaries. Closed, consistently wound,
+positive-volume shells are required; negative cavity shells are unsupported, not
+repaired. This does not alter upload limits or certify printability. No slicing,
+G-code, profile/settings embedding or printer control is added.
+
+Next: actual Bambu/Orca/Prusa consumer round trips and generated-artifact bridge
+handoff, then remaining native/matched activation and final release/security
+checks. The final UI-review container is not running yet, and the friend task
+remains reserved. Nothing has been pushed or published.

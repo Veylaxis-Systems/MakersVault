@@ -3,7 +3,7 @@
 **2026-10-28 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
 and requests automated checks instead of mandatory owner hands-on testing. See
 the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
-progress; MP-2 now has geometry/worker, recipe persistence/recovery, planning API and browser-editor integration checks, while MP-3–MP-4 have
+progress; MP-2 now has geometry/worker, recipe persistence/recovery, planning API and browser-editor integration checks. MP-3 has bounded unsliced 3MF export/download checks; exact bridge handoff and real consumer qualification remain open. MP-4 has
 not started. The older hands-on-next-step wording below is
 historical. Native/platform properties still need evidence or an explicit support
 decision; mocks and cross-builds are not real-device passes. No activation or
@@ -189,8 +189,8 @@ import requires the [accepted decision's safety/qualification checkpoints](evide
 | UP-1 | Shared transfer progress plus accessible UI; truthful finalizing/error states, nested folders/Project membership, mixed file sizes, empty files, unknown progress and session failure. Unit/type/build plus browser transport/workflow checks | VERIFIED — [84 tests and three-engine results](evidence/gate-13/UPLOAD_PROGRESS_RESULTS.md); owner directed continuation on 2026-09-12 |
 | MP-0 | Final preset/recipe/import contracts, authority and migration/recovery decisions; existing manual-installer parity/macOS pairing repairs with failing-old-source regressions; fixture inventories for named slicer versions | ACCEPTED 2026-09-12 — [contracts/29 bridge tests/six cross-builds](evidence/gate-13/MAKE_PLATE_MP0_RESULTS.md); native device checks remain open |
 | MP-1 | Windows/Linux Bambu preset discovery/import/explicit refresh, inheritance/geometry/secret filtering and authorization negative controls; saved snapshots usable without relay. Then Orca and Prusa conformance recorded independently | IN PROGRESS — Mac-local import deferred by owner; Windows/Linux discovery/consent, native Windows/lifecycle and persistence/recovery remain open; browser planning scope unchanged |
-| MP-2 | STL instances, saved recipe lifecycle, deterministic conservative packing/manual editing, source preservation, boundary/height checks, cancellation and memory/time limits, tablet interaction | IN PROGRESS — geometry/worker and schema-19 recipe recovery verified; source-selection/recipe API and editor not yet delivered |
-| MP-3 | Editable unsliced 3MF, scoped generated-artifact handoff and actual Bambu/Orca/Prusa round trips; no stale prepared data, silent scale changes or shell/default-opener fallback | NOT STARTED |
+| MP-2 | STL instances, saved recipe lifecycle, deterministic conservative packing/manual editing, source preservation, boundary/height checks, cancellation and memory/time limits, tablet interaction | IN PROGRESS — geometry, schema-19 recipe recovery, source-selection/planning/lifecycle API and three-engine browser editor verified; owner acceptance and native prerequisites remain separate |
+| MP-3 | Editable unsliced 3MF, scoped generated-artifact handoff and actual Bambu/Orca/Prusa round trips; no stale prepared data, silent scale changes or shell/default-opener fallback | IN PROGRESS — exact-source 3MF generation and saved-version download implemented and automated; consumer round trips and generated-artifact bridge handoff remain open |
 | MP-4 | Migration/export/backup/restore/rollback, auth/audit/abuse checks, matched web/API/bridge evidence and updated release limitations; rejoin Gate 13C | NOT STARTED |
 
 Each completed slice records exact source/build, commands, expected/actual results,
@@ -562,6 +562,54 @@ native/profile/version/activation checks, MP-3 editable 3MF/exact handoff, MP-4 
 matched integration/security/release artifacts and owner acceptance remain open.
 The separate end-of-work UI-review container has not been started yet. No live
 vault, workstation UI, friend task, owner documents or public repository was changed.
+
+### MP-3 export/download checkpoint — October 28
+
+The saved-version export endpoint and browser **Download unsliced 3MF** action now
+regenerate full exact STL geometry in a bounded child process. Each instance has
+its own mesh object; build transforms apply only the explicitly confirmed units,
+Z rotation and translation. Source coordinates, triangle order and source files
+are preserved. Deterministic stored-ZIP output contains only core package parts,
+geometry and a recipe digest/application label. It embeds no slicer settings,
+prepared metadata, G-code, thumbnails, credentials or server paths. The selected
+printer must still be chosen and verified in the slicer.
+
+Generation rechecks the current account/session, exact immutable recipe version,
+active Project/recipe, original live source links, full source hashes and retained
+target snapshot before and after processing. Viewers may export saved versions
+but cannot plan or edit. Historical valid versions and detached Project sources
+remain usable; unavailable/trashed/deleted sources and target tombstones fail
+closed. Existing archived targets retain their explicit saved snapshots and UI
+warnings. Unsaved edits, invalid layouts and archived recipes cannot be exported.
+
+At most two anonymous output files are retained per API process, including slow
+downloads. Each is capped at 256 MiB and four million output triangles **including
+copies**. The shared two-worker boundary remains 512 MiB address space, 15 CPU
+seconds and a shared 20-second operation deadline. Outputs close on failure,
+late completion, cancellation/disconnect and completed download; no new schema,
+durable generated-file cache or grant authority is introduced. These are processing
+ceilings, not guarantees for every below-limit model and not library upload limits.
+
+Export currently rejects open/nonmanifold/inconsistently wound, degenerate and
+nonpositive-volume connected shells. Negative-volume enclosed cavity shells are
+unsupported; the exporter does **not** reverse them, repair holes or weld nearby
+vertices. Self-intersection, nesting and manufacturing safety are not certified.
+These limits are explained in the UI/API rather than hidden by preview success.
+
+The [export evidence](evidence/gate-13/make-plate-export-20261028.json) records the
+143 focused checks, all 749 API tests (zero skips), 111 web tests/typecheck/build and six
+real-API browser/download workflows across Chromium, Firefox and WebKit at
+1024×768 and 390×844. Browser downloads match the generated SHA-256, preserve
+historical-version bytes, reject dirty/invalid/archived exports and retain all
+13 browser-created/seeded versions through portable recovery. The first browser
+attempt exposed a fixture index mismatch and a real instance-switch field-state
+race; both are fixed and the failure retained, without forced clicks or waits.
+
+**Still open:** actual Bambu/Orca/Prusa consumer dimensions/placement/individual
+editability, generated-artifact exact-file handoff, MP-1 native/profile/version and
+matched activation, MP-4/final security/artifacts and owner acceptance. A valid
+package or browser download is not a slicer pass. No Windows UI/slicer/profile
+operation, public push or final owner-review container is implied.
 
 ## Verification and release posture
 

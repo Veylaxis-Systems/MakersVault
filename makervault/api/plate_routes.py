@@ -3,11 +3,13 @@ from contextlib import contextmanager
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from starlette.concurrency import run_in_threadpool
+from starlette.responses import StreamingResponse
 
 from auth import require_auth
 from db import engine
 from plate_geometry import PlateError
 import plate_jobs
+import plate_export_service
 import plate_service as service
 from preset_contract import exact
 from preset_routes import PrivateJSONResponse, bounded_json
@@ -23,7 +25,7 @@ def public_errors():
         yield
     except PlateError as exc:
         code = str(exc)
-        if code in {"plate_jobs_busy", "plate_workers_busy"}:
+        if code in {"plate_jobs_busy", "plate_workers_busy", "plate_exports_busy"}:
             raise HTTPException(429, "Plate planning is busy; retry shortly", headers={"Retry-After": "2"}) from exc
         if code == "plate_deadline":
             raise HTTPException(408, "Plate planning reached its time limit; select fewer sources and retry") from exc
@@ -31,8 +33,14 @@ def public_errors():
             raise HTTPException(499, "Plate planning cancelled") from exc
         if code in {"stl_source_changed", "stl_size_changed", "stl_source_unavailable", "stl_descriptor_invalid"}:
             raise HTTPException(409, "Exact source bytes are unavailable or changed; restore or review the source") from exc
-        if code in {"plate_worker_failed", "plate_worker_response_invalid", "plate_worker_output_budget", "plate_worker_platform_unsupported"}:
+        if code in {"plate_worker_failed", "plate_worker_response_invalid", "plate_worker_output_budget", "plate_worker_platform_unsupported", "plate_export_storage_unavailable"}:
             raise HTTPException(503, "Plate worker unavailable; retry or contact the administrator") from exc
+        if code in {"plate_export_mesh_topology", "plate_export_mesh_orientation", "plate_export_degenerate_mesh"}:
+            raise HTTPException(422, "3MF export requires closed, consistently wound, outward-facing STL shells. Open, degenerate or negative-volume shells are unsupported; the original was not repaired or changed") from exc
+        if code in {"plate_export_byte_budget", "plate_export_triangle_budget"}:
+            raise HTTPException(422, "3MF export exceeds the 256 MiB or 4 million output-triangle budget, including copies; use fewer objects. Upload limits are unchanged") from exc
+        if code == "plate_export_layout_invalid":
+            raise HTTPException(422, "Save a valid, fully placed layout before exporting") from exc
         # Do not reflect even an unexpected worker diagnostic/path in HTTP.
         raise HTTPException(422, "STL geometry or planning limits could not be satisfied; review sources, units and selection size") from exc
     except (ValueError, TypeError, KeyError, OverflowError, RecursionError) as exc:
@@ -112,3 +120,38 @@ async def restore(recipe_id: str, principal=Depends(require_auth)):
 @router.post("/plate-recipes/{recipe_id}/permanent")
 async def permanent(recipe_id: str, request: Request, principal=Depends(require_auth)):
     return await invoke(service.delete_recipe, principal, recipe_id, await bounded_json(request, 4096, kind="Plate"))
+
+
+class PlateDownload(StreamingResponse):
+    def __init__(self, artifact):
+        self.artifact = artifact
+        async def chunks():
+            while data := await run_in_threadpool(artifact.stream.read, 65536):
+                yield data
+        super().__init__(chunks(), media_type="model/3mf", headers={
+            "Content-Length": str(artifact.metadata["bytes"]),
+            "Content-Disposition": f'attachment; filename="{artifact.filename}"',
+            "Cache-Control": "private, no-store", "Pragma": "no-cache", "X-Content-Type-Options": "nosniff",
+            "X-MakersVault-Content-SHA256": artifact.metadata["sha256"],
+            "X-MakersVault-Plate-Identity": artifact.metadata["identity"],
+        })
+
+    async def __call__(self, scope, receive, send):
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            self.artifact.close()
+
+
+@router.post("/plate-recipes/{recipe_id}/export")
+async def export_plate(recipe_id: str, request: Request, principal=Depends(require_auth)):
+    body = await bounded_json(request, 4096, kind="Plate")
+    with public_errors():
+        exact(body, {"version_id", "sha256"})
+        artifact = await plate_jobs.execute(request, plate_export_service.generate, engine, principal,
+            recipe_id, body["version_id"], body["sha256"], dispose=lambda value: value.close())
+        try:
+            return PlateDownload(artifact)
+        except BaseException:
+            artifact.close()
+            raise

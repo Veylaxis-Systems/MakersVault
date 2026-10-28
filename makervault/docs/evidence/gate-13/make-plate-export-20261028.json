@@ -1,0 +1,1405 @@
+{
+  "schema_version": 1,
+  "checkpoint": "MP-3 bounded unsliced 3MF generation and exact saved-version download; not slicer/bridge/native qualification",
+  "date": "2026-10-28",
+  "source": {
+    "revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+    "captured_at": "2026-10-28T20:22:20.579Z",
+    "sha256": "4b0178d90cb6dca010ce06a6be5cced63ee04e9e06b4d6a0a42c05f6330a0ae2",
+    "files": [
+      {
+        "path": "makervault/api/.dockerignore",
+        "sha256": "f80cbf500a65e2629bb6fa3295fe04a03fde8252405b0139e097abd72c14d598"
+      },
+      {
+        "path": "makervault/api/Dockerfile",
+        "sha256": "812343c95340f488c40682bc073282dc6ebe452264173d61537c9b295b1a14d8"
+      },
+      {
+        "path": "makervault/api/account_service.py",
+        "sha256": "1192275c979bc90bb08c5aaa97ec6d4394c199771179242ab9e58556a1b797d7"
+      },
+      {
+        "path": "makervault/api/archive_limits.py",
+        "sha256": "3e97d8edfee225e853be17e7c954de7037a4e783c1d3c2e537cc141bf1302044"
+      },
+      {
+        "path": "makervault/api/asset_file_service.py",
+        "sha256": "2bec1a8348dec28c067f7723815b8586bec56227993fa85cf6fc16f0f36546e8"
+      },
+      {
+        "path": "makervault/api/asset_service.py",
+        "sha256": "24824fa4b80aec0417c922f983e8eeb8b2f23b9d93404fd94ac300df366dad8a"
+      },
+      {
+        "path": "makervault/api/audit_middleware.py",
+        "sha256": "3aad3bb5dea21649c6ca9eaefe0d5246aa426954f90b413211da1840d1776fd3"
+      },
+      {
+        "path": "makervault/api/audit_service.py",
+        "sha256": "0b7e5f84de3b7366c34ee00b2ddf3ebe0997d066736955e26fcfc9c3c8690f88"
+      },
+      {
+        "path": "makervault/api/auth.py",
+        "sha256": "24c1d6354fcb2db154f12039e0edac2fe1c7b618d706356ba9094cc9bb6f842b"
+      },
+      {
+        "path": "makervault/api/authorization.py",
+        "sha256": "e18e3bf3fff31e717c871cc208eedb9ab90867ce83ed4ed8dde09a56dba2c4cb"
+      },
+      {
+        "path": "makervault/api/config.py",
+        "sha256": "92e905b8aad8e09eb6d88e27bb42e787ea001b3f6ef7534d74923a513d07f461"
+      },
+      {
+        "path": "makervault/api/content_identity.py",
+        "sha256": "169ae7f2dffba097cf31b2a1595948f5bf377e2036616f70273689ffabe4063e"
+      },
+      {
+        "path": "makervault/api/content_store.py",
+        "sha256": "41b7123479db5542f6b66d73aa7f69b3526ce06d27c339dc8ce1aab82ee27cc3"
+      },
+      {
+        "path": "makervault/api/db.py",
+        "sha256": "7f4aacc3f90787b913fbdd00d8cab9044b8577913f9c39834bb2aa7732e60e1c"
+      },
+      {
+        "path": "makervault/api/docker-entrypoint.sh",
+        "sha256": "559958686053ad26b8e09860bfec534042eddc309cc22ff43b2e88d847378726"
+      },
+      {
+        "path": "makervault/api/file_utils.py",
+        "sha256": "9692952be4210bea5478e3ad4b12b802636130921d365a02fc35a3a63a8b86f7"
+      },
+      {
+        "path": "makervault/api/folder_service.py",
+        "sha256": "f7f77ba3c34bce51668b9a444157d83111dea125697ebfcf0214c1823f96303b"
+      },
+      {
+        "path": "makervault/api/http_security.py",
+        "sha256": "7f961d7d804916c0169bf3213b2d63683b0bff0a8ecbfc41af9fd340fba1e033"
+      },
+      {
+        "path": "makervault/api/identity_service.py",
+        "sha256": "42e115fc8e8d2910aa136a68b3d78960e8c0f02b521ef56a856cf9e670a97158"
+      },
+      {
+        "path": "makervault/api/import_resolvers.py",
+        "sha256": "3c2dcfd21d220b74c3eebe72b957ab483b18c8a610ff90c9748ba4c446d55454"
+      },
+      {
+        "path": "makervault/api/import_service.py",
+        "sha256": "2d24d39a9a3d79216d7652fa882294935ed8c262a24759abc68ba51b5852d564"
+      },
+      {
+        "path": "makervault/api/login_security.py",
+        "sha256": "14207335e547f6d432b2cf425cd47ca6e64b8d824388ec8f5fe095ca7e524dad"
+      },
+      {
+        "path": "makervault/api/machine_context_service.py",
+        "sha256": "4d564c2a6605cd197fb864be50c10ccaad1e9a243c151abdcb142f1c5de17a1e"
+      },
+      {
+        "path": "makervault/api/machine_service.py",
+        "sha256": "1f2a977b1ca5143968bcfd3f9535f67f1e15e71d58d7d01eb9a6b0fec62224f6"
+      },
+      {
+        "path": "makervault/api/main.py",
+        "sha256": "861d87b5749cff364babcf6873d2a0f24ef656f749b8fe103960e8b508c6dbe2"
+      },
+      {
+        "path": "makervault/api/migrations.py",
+        "sha256": "c0a77b486b4c4ff41d7db58217f050ad5c4038f4f28510a4e50b793dd1d1b44f"
+      },
+      {
+        "path": "makervault/api/models.py",
+        "sha256": "f2a663c969da35c78b61b0499552439a176a9de9bb78bdbbb71b83510431b387"
+      },
+      {
+        "path": "makervault/api/mount_import.py",
+        "sha256": "3e51db4e68db9015dd1e981d199be698ad49d2870f379b67e87b574e05575d13"
+      },
+      {
+        "path": "makervault/api/mvault_export.py",
+        "sha256": "46657ac65ff7ebfd300b06cd6d41c5bdce14f2355f32b06eaff273d244ca07b2"
+      },
+      {
+        "path": "makervault/api/mvault_import.py",
+        "sha256": "a199a8559e79ed21eab5a72496d9a63ff1580110e252581780f09ca5f116ea1f"
+      },
+      {
+        "path": "makervault/api/mvault_verify.py",
+        "sha256": "abd9959d92555c4a36b6e9765055883916500dc0e6ef35285c694409809f8836"
+      },
+      {
+        "path": "makervault/api/native-packages.lock",
+        "sha256": "117da93027adf13a71a1b5f2651548515901e475d258c407ae612993c6a660c3"
+      },
+      {
+        "path": "makervault/api/offline_recovery.py",
+        "sha256": "00c222bb2d86d82130f9c0ec0e13f1ca2be7527d19d4653a2906d8d0926d10ea"
+      },
+      {
+        "path": "makervault/api/passkey_config.py",
+        "sha256": "65910a416f65c495229dff92fdd17853bf9510f2a751fb2d11f26cbc9951074b"
+      },
+      {
+        "path": "makervault/api/passkey_service.py",
+        "sha256": "02d409e3c997cfdf3c876c1aefd0095e38feee5e3445b20b1c7d8212c492319f"
+      },
+      {
+        "path": "makervault/api/plate_contract.py",
+        "sha256": "8ecf849b6c851b25a36e4fa95c387342a106f2d145f52c6c2531ab7523c2967c"
+      },
+      {
+        "path": "makervault/api/plate_export.py",
+        "sha256": "d3927ffa84ec6710674bc0abbd80c7393d6535b38ed7aa96e39ae5c997978372"
+      },
+      {
+        "path": "makervault/api/plate_export_service.py",
+        "sha256": "5e595e424a677a2ccab479930c9b0586a3330054c284c96d9fc3a7a58b08c8df"
+      },
+      {
+        "path": "makervault/api/plate_export_supervisor.py",
+        "sha256": "2447522e015e27efaed3182186cceedf5f6e3380dd323a7f2741bc20f898bc1e"
+      },
+      {
+        "path": "makervault/api/plate_export_worker.py",
+        "sha256": "87638aa9e2c997f9339163b3a0e68f16cac72dc0bd0348e6a06a44eea85303c7"
+      },
+      {
+        "path": "makervault/api/plate_geometry.py",
+        "sha256": "4c8e8d979d77424f3fa6f7af52f52731830b9a9ca281acc13689d2b1dd768a71"
+      },
+      {
+        "path": "makervault/api/plate_jobs.py",
+        "sha256": "fa702270232b686b58c865826c8e3ecc00e838de319849292df1f04c881d45df"
+      },
+      {
+        "path": "makervault/api/plate_records.py",
+        "sha256": "85961075abd9c6ac910d9a1e07b634dd7161b03fd575830fcbd9f74d459841c1"
+      },
+      {
+        "path": "makervault/api/plate_recovery.py",
+        "sha256": "3a960112a4be2cd6c114887f3fd47761f23ead135f6b250bb53ebcfe20048848"
+      },
+      {
+        "path": "makervault/api/plate_routes.py",
+        "sha256": "1b061177c577b8f808ca5da4895909431d2ab7a88fb188cc2d747c0418ff70af"
+      },
+      {
+        "path": "makervault/api/plate_service.py",
+        "sha256": "aaee5dfd596f1ff3e057dc840b247b1cf6f8881898dc4c4597ebd92155336a68"
+      },
+      {
+        "path": "makervault/api/plate_sources.py",
+        "sha256": "d70a0f5dbb709ae8a205d82af11d3f39ea678cc635e6c7ef99e7fbcd125f600d"
+      },
+      {
+        "path": "makervault/api/plate_supervisor.py",
+        "sha256": "acb50fe128e807f8c603cdcda00ac13ad915ac5b2477805a3ebd380345e717e1"
+      },
+      {
+        "path": "makervault/api/plate_worker.py",
+        "sha256": "cada07bf42c117b3444ffa1159b3d85baa03920b29d6862a38e8e3913ea2245e"
+      },
+      {
+        "path": "makervault/api/prepared_print.py",
+        "sha256": "f04422b21871df1c191f68c687fa2e077958b31fc89773b7cb2de0b9acb5d309"
+      },
+      {
+        "path": "makervault/api/preset_contract.py",
+        "sha256": "bc2d853da2e0c0f82b4adf4bdd33b07316a5550aaee400acb0edb9354431199d"
+      },
+      {
+        "path": "makervault/api/preset_recovery.py",
+        "sha256": "c8f5a34f687328e4043b084a9c65d082bca3648684eeafe7c9543a07f1ad9069"
+      },
+      {
+        "path": "makervault/api/preset_routes.py",
+        "sha256": "b997cfd7d5319e6130c4548ad0e762ca70e96d8ed95136a6d052941fea1f1be5"
+      },
+      {
+        "path": "makervault/api/preset_service.py",
+        "sha256": "2fe7cba016d60af5141adb9d518d2c5731a7965e4be3ed748ec2eec1f66b82a2"
+      },
+      {
+        "path": "makervault/api/preview_policy.py",
+        "sha256": "28cefd762911deffb8f88c12f2606c8d6437fa9033f0194de781042892e091cb"
+      },
+      {
+        "path": "makervault/api/project_export.py",
+        "sha256": "e0e0278359c1da4e1be08b7354d375c30981cf359d7c0ce116ed4bd8b376559d"
+      },
+      {
+        "path": "makervault/api/project_service.py",
+        "sha256": "7d3b59f9c220d042fee3187deee15cf9dbbd1a8b0260d68008e07e273c24f5b0"
+      },
+      {
+        "path": "makervault/api/pytest.ini",
+        "sha256": "c809c969ec7e11b9ff37784e9c6fcc0b7c5148d168e18b05aed797e03fbd6ead"
+      },
+      {
+        "path": "makervault/api/recovery.py",
+        "sha256": "a7d5d7b79e9d1d0969f7a604f180d971fc6bb228b2c0ec76b2407a855555d4f7"
+      },
+      {
+        "path": "makervault/api/recovery_marker_service.py",
+        "sha256": "da5fcec3334a058efaeb3ff3513b881bb471cc1df27f5fbae39f851bb3c6ab4d"
+      },
+      {
+        "path": "makervault/api/recovery_mutation.py",
+        "sha256": "5f95434c28b345a28a5cadd348590633cd47ff00cb56a820d98bc5c775ef9bc6"
+      },
+      {
+        "path": "makervault/api/relationship_service.py",
+        "sha256": "79f7af6ac03dae9b851593afc1b679ead1c7efaefeee99a197fb9677cc3334bf"
+      },
+      {
+        "path": "makervault/api/requirements-build.lock",
+        "sha256": "44edd4d33957642b02f57e75e1c860cb30ac3e453e7de67ba4a77bf3a7ebcab8"
+      },
+      {
+        "path": "makervault/api/requirements-dev.lock",
+        "sha256": "54d242403e0ad9870b855a23cb03da7ce6059cd78985a3d0b2f771c5209514f5"
+      },
+      {
+        "path": "makervault/api/requirements-dev.txt",
+        "sha256": "1f00655ad3362848611d86c083c695a92d9e172fc0d1e8b6a5ebdbf935dc52ca"
+      },
+      {
+        "path": "makervault/api/requirements.lock",
+        "sha256": "573a7f8b64c9e4bbd91c45d60168e23543aa84b54774db09f0a37cc32b3ffa1b"
+      },
+      {
+        "path": "makervault/api/requirements.txt",
+        "sha256": "33beda9b12cc86ffdaf95607bc1eea5fc61d2be881288ee5f374c76c6b5c226d"
+      },
+      {
+        "path": "makervault/api/resource_limits.py",
+        "sha256": "d3b4702701e4602e578fe1ff856f7adc3183ccec7324b22bc97387e3abbe474b"
+      },
+      {
+        "path": "makervault/api/revision_export.py",
+        "sha256": "b3ffa190f0d1feccd08fa63286318a32661a2c3a15314bf06b53d0dffd8650f8"
+      },
+      {
+        "path": "makervault/api/revision_service.py",
+        "sha256": "ba675ac121d2772c7acfe13172468920968e486a0f7e3feee06bea8a2e9703bd"
+      },
+      {
+        "path": "makervault/api/revision_workflow.py",
+        "sha256": "4142b728df0e95cead9fe874a4534305518b092b8bda5fc92039d8ea0415704b"
+      },
+      {
+        "path": "makervault/api/safe_http.py",
+        "sha256": "35bc13c902792639a6fd20d561a1e16dc34259876579f00af7e231c6c00eae39"
+      },
+      {
+        "path": "makervault/api/schemas.py",
+        "sha256": "5526a9d7bfcea423aa3239419d242352b171e8d3b544d6888737d96de3604cfa"
+      },
+      {
+        "path": "makervault/api/security_config.py",
+        "sha256": "838a98bb3d029f4952f9636a29f2457c27a5c03518dcb1a7b358760b59bdb583"
+      },
+      {
+        "path": "makervault/api/session_service.py",
+        "sha256": "f393833b69490c8dc2a3d24d5701eff2c70b1603649c68179ca333d11b3ba2b7"
+      },
+      {
+        "path": "makervault/api/settings_service.py",
+        "sha256": "93bec22bd0fe12434e4cfa9e66a9e8bdf4763fd5a4d9216f32042a3ec2788eda"
+      },
+      {
+        "path": "makervault/api/tests/conftest.py",
+        "sha256": "b397b031587a17eb923bd26148593d4d6b7da4950c1562cbcd3d66aecf22fe75"
+      },
+      {
+        "path": "makervault/api/tests/fixtures/preset-bambu-v1.json",
+        "sha256": "19289276267bd735a95fb7ac8fbaa3b801c12a54fe5198047b67bc464512852d"
+      },
+      {
+        "path": "makervault/api/tests/fixtures/preset-orca-v1.json",
+        "sha256": "f921810e0835dc2f5e7a7820898b6bf96047a689e96e3b7a85af4b74c770c028"
+      },
+      {
+        "path": "makervault/api/tests/fixtures/preset-prusa-v1.json",
+        "sha256": "25473d13d5f43d5865035ee133b006b2316fffc9a631a6f04deaf6f4a1d268b5"
+      },
+      {
+        "path": "makervault/api/tests/gate10_portable_scale_drill.py",
+        "sha256": "7dbcadcf78c3a67bae9ce7992ccebc7840b44124e0a201d49a35d67e5ea8ab8b"
+      },
+      {
+        "path": "makervault/api/tests/gate11_password_benchmark.py",
+        "sha256": "22fa23deaf3f8897ecc4501558ffc83eb88c2a23b13adc6f8c19f597550f18dd"
+      },
+      {
+        "path": "makervault/api/tests/gate13_fixture.py",
+        "sha256": "99a11bcb36f8701d81e769a94dcc99570c63324efaba6567e8525bb560983718"
+      },
+      {
+        "path": "makervault/api/tests/gate5_api_verify.py",
+        "sha256": "d9fe06491681fe60dce5c9344f0c311adc1ed09f683dd61af065180bc8aeeed3"
+      },
+      {
+        "path": "makervault/api/tests/gate5_fixture.py",
+        "sha256": "0dd47b425a87c3ee2cc7e34bf6638bb09a9a5d9be2038b03c919d665dcfa2cb0"
+      },
+      {
+        "path": "makervault/api/tests/gate_make_plate_transfer.py",
+        "sha256": "a24898b9fbb5a2db4f2ecd890d3c2d479e724f475774ed4f5cdab85d611de322"
+      },
+      {
+        "path": "makervault/api/tests/gate_plate_editor.py",
+        "sha256": "3c0ef2aaaaa07facf9905721b9fca112eb23078efe82a70057c06b99f5fd48e7"
+      },
+      {
+        "path": "makervault/api/tests/test_account_administration.py",
+        "sha256": "8a6ec613aff486d606a9d9c6e5e10ea619697c3f8dab856d28679637f86767a9"
+      },
+      {
+        "path": "makervault/api/tests/test_api_smoke.py",
+        "sha256": "ed5550fb95db045642c0bd2549f732bf966f46522b78ae4646b493f07ee4f86a"
+      },
+      {
+        "path": "makervault/api/tests/test_archive_compression.py",
+        "sha256": "30bc4f6f77f6a6b8b4c5c20f02fabf097f8c7c555385ab82233be62bd9776cf9"
+      },
+      {
+        "path": "makervault/api/tests/test_archive_limits.py",
+        "sha256": "a8150987978580c7048d9440b36f4ae051f02797a1b4f193cec7d9c6fe825170"
+      },
+      {
+        "path": "makervault/api/tests/test_audit.py",
+        "sha256": "0c620e8eab5860f07e1b62b600b6b6d9eb35db08d7108dc811a43e3da93dc913"
+      },
+      {
+        "path": "makervault/api/tests/test_authorization.py",
+        "sha256": "7178b03f35a5209d992081f948ba83cd390ad95fafc71cd6899e3f8aabc3cab5"
+      },
+      {
+        "path": "makervault/api/tests/test_content_identity.py",
+        "sha256": "5da0fd4d40de80f4db9912fa75fcb043b64501716e6c4ffd4c645fdc1e8ad706"
+      },
+      {
+        "path": "makervault/api/tests/test_content_store.py",
+        "sha256": "cfbb09ebc7ea75d831e769c3c9523583bc000566bfabaa09d65b2dcf351ff48e"
+      },
+      {
+        "path": "makervault/api/tests/test_dependency_locks.py",
+        "sha256": "6b97add22a45f65f9e95baca42308731a21f267c0b68e22f0fafed178a7dee96"
+      },
+      {
+        "path": "makervault/api/tests/test_folder_listing.py",
+        "sha256": "7dcddc7c611a2be3e2da532fd08bd5fe3446f47c648107b72119ad5261eff018"
+      },
+      {
+        "path": "makervault/api/tests/test_gate5_fixture.py",
+        "sha256": "bbb073b57eed5de90c9e7f543e3e213800f31809078165cb6a6b7d2e04995ec0"
+      },
+      {
+        "path": "makervault/api/tests/test_handoff.py",
+        "sha256": "dd74296894e571bb3c16f3b2ab65daaedd2943e3c669a72ee73d3a2ed52000b9"
+      },
+      {
+        "path": "makervault/api/tests/test_identity.py",
+        "sha256": "a13f3768613ac7a584c0e106daf1058f32ad996839f12021b6b8700e7ad9bd98"
+      },
+      {
+        "path": "makervault/api/tests/test_login_security.py",
+        "sha256": "994c4a5c90e73586bb0d2148ebb6d382292f9cd1c62fa18c929fd09f8eab0276"
+      },
+      {
+        "path": "makervault/api/tests/test_machine_portability.py",
+        "sha256": "c121a3ea19b795afa29ae443dff075c8b4642ce6ae53b627e0968761e963e0a1"
+      },
+      {
+        "path": "makervault/api/tests/test_machine_relationships.py",
+        "sha256": "61bca4fa4b2563a24c2b431e55d5d5ca7fc1bba31c6f6a8e9e3d93339af80f77"
+      },
+      {
+        "path": "makervault/api/tests/test_machines.py",
+        "sha256": "e94f4ea0153cd2ae53d7ad8ab5d3334c783bf37e9dbacc4c550a8658d6c12596"
+      },
+      {
+        "path": "makervault/api/tests/test_migrations.py",
+        "sha256": "6df08e2a1b58ae8ea246f51bb3db67ce12b8885b1ce0a9b09a81e27c3fd31cc3"
+      },
+      {
+        "path": "makervault/api/tests/test_mount_scan.py",
+        "sha256": "73f8636f888f5b403b50d088b9d038bbbb94d3bf6dc49f05abea2d9639c2a965"
+      },
+      {
+        "path": "makervault/api/tests/test_mount_security.py",
+        "sha256": "e35e06410af178e5baffb685b890eee39f691969374a2d7378d2662bd86d6cb5"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_export.py",
+        "sha256": "101969cd7ce954edc66ae435f08da73a130f9de7d1871cfbb5b5f20fbffa8f07"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_import.py",
+        "sha256": "607e7f6709218d7bc05f03172834db5db6698ce4df8e34a34d7548eb4aeeb8ec"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_scale_drill.py",
+        "sha256": "7bc45500ee0e83858e981c1bf178d38b1d4b34dc992e13e479566b1fd740679e"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_verify.py",
+        "sha256": "e4e10654f69353c84e99478d6afe79264a1399a95f480224180bbca8ac7ec8f9"
+      },
+      {
+        "path": "makervault/api/tests/test_native_package_contract.py",
+        "sha256": "f391434ca32581be85c67b022d69e67048fe5bd01bcb7aaa02c9753ea83ca47e"
+      },
+      {
+        "path": "makervault/api/tests/test_organization.py",
+        "sha256": "878558d8bce8f5e40a8a5565b198ecd8afbd5f407c28e1b11ce160880ade6e47"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_foundation.py",
+        "sha256": "83032eba81351601a5f62cbdeb1badabec498877175dd29efe2853a32c2fef9a"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_login.py",
+        "sha256": "97e041e8355b8029a94ef69b91c0a70083b050612625660c6c23fa7aae9265b3"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_policy.py",
+        "sha256": "6afa847e3df8ba5d351fff6eda060be8972b088c3eec9e334dc774ae901a09ef"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_self_management.py",
+        "sha256": "13edcb081f54a2feeee40636e1a131ae9f2d58e10cfb1a13560b3ba5e727c440"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_contract.py",
+        "sha256": "880f238b84fe143f84562eacd0135883095fb45f80aaba6e0262e44a9e2a7acd"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_export.py",
+        "sha256": "6e2feffbb17f15e445a53e2354a072f2e116166ef2801d838505588e9a84536f"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_export_service.py",
+        "sha256": "6a802777b93c209eeb24b3aa8d55f441aa575e5f1f854ea98ef0cef9a386a39b"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_geometry.py",
+        "sha256": "ad6943fb9dd1d5579e7c78a00a97489d9eeab6c56da5d507048cc7ec599879f2"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_http.py",
+        "sha256": "1deb40ceae00d18fae9cee4b5b3f33301c2245000c27fe400c8dbf9adc6eee53"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_jobs_sources.py",
+        "sha256": "8d420e57cfacfd08f9075a713c3789cdb468492969666d05c7e0ac36783e46f0"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_persistence.py",
+        "sha256": "3ac32f2756a7387b204f42b1dbf94ee70e5f5244d3dde66eaa8dfa1a81d29d7e"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_service.py",
+        "sha256": "87731208cdb144f5fad285ca2746031b9a4fa9438daad4cda457d5aa063e41f4"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_supervisor.py",
+        "sha256": "d17d8ca7d5b4d91a56f5582ac89260e605ecfdf33675b73623eb468e30b09d6c"
+      },
+      {
+        "path": "makervault/api/tests/test_preset_http.py",
+        "sha256": "a73dcd6d72c1aa108d41d385a9b8c7c90c2b0f655345c6674f41bae337fe5578"
+      },
+      {
+        "path": "makervault/api/tests/test_preview_policy.py",
+        "sha256": "b024bf45299c721718c23e5c1b18fc5cccc7408ef7df02c893275001caa1cbcf"
+      },
+      {
+        "path": "makervault/api/tests/test_printer_presets.py",
+        "sha256": "7e9e849609defc9ee59f52f3cf2d3c9aff6fda30aefcd5135cb31c79c3b6fdaa"
+      },
+      {
+        "path": "makervault/api/tests/test_project_lifecycle_export.py",
+        "sha256": "b69cdc93c410eb564fdfc1a7e36bd9edec10170409bec2660cb809822077e99b"
+      },
+      {
+        "path": "makervault/api/tests/test_project_relationships.py",
+        "sha256": "24ddbbdc3b1e4bd2a2c2437b1de4ddf6d544756aa7731a1892f50f8f8a67211e"
+      },
+      {
+        "path": "makervault/api/tests/test_projects.py",
+        "sha256": "85ca0d80bf76457eaa6b8a17b55d6af63693a032e5d655bc52d6a7f9ba3144fc"
+      },
+      {
+        "path": "makervault/api/tests/test_recovery.py",
+        "sha256": "1e3a85ff8479924d9f26951b0aa129d2faef1ba8f971f1c871c67429ea94b46f"
+      },
+      {
+        "path": "makervault/api/tests/test_recovery_markers.py",
+        "sha256": "cc33c935605deb47d30c4ef9efe14efa271358510932536fabacb6497bdd2882"
+      },
+      {
+        "path": "makervault/api/tests/test_remote_host_policy.py",
+        "sha256": "f644854dda4f7bcc7eadadc90b53e0bd0928d1d6a8d7f6d9f48391d5bbf3a133"
+      },
+      {
+        "path": "makervault/api/tests/test_resource_limits.py",
+        "sha256": "925a7eaa70e53d09c0f3ccc93f323117dfc3ef81f4872529a4709c85c56f60df"
+      },
+      {
+        "path": "makervault/api/tests/test_revisions.py",
+        "sha256": "dddbb70de3c1b41b7ac8dfae1fb3719407825e4cce1af93cd74c217ee2d83dbd"
+      },
+      {
+        "path": "makervault/api/tests/test_safe_http.py",
+        "sha256": "068a3818f4913fda1eadc2dbfaf9cd6d1b1d53f3b7c8b2a4a9a7ef5ea0af643d"
+      },
+      {
+        "path": "makervault/api/tests/test_security_config.py",
+        "sha256": "6868a7ba85d8004be62d4c2feba8596574afa055008b2aee551c736e9561e200"
+      },
+      {
+        "path": "makervault/api/tests/test_sessions.py",
+        "sha256": "4493b9bb92c3b4c646699ae0cba483d3b68ac1a3070d7b01f48db479e1f9d181"
+      },
+      {
+        "path": "makervault/api/tests/test_trash.py",
+        "sha256": "75a796c6f063881cf4fc23f45ea016e968cfd70fdc8608180757b0800bc848e5"
+      },
+      {
+        "path": "makervault/api/trash_service.py",
+        "sha256": "0975fb89a8fdd4287c7b697f2fdec6afebfcc5fabb28ff05dc1fb166a388eb02"
+      },
+      {
+        "path": "makervault/api/url_utils.py",
+        "sha256": "0fc44d3de65371dc745a26a934a7a4decf98f0025d6f71d52335ede8a0b02530"
+      },
+      {
+        "path": "makervault/api/zip_service.py",
+        "sha256": "e34518b504251d5f49639e22f200ecd494385b1f7f16df1aa753da4dd169ea08"
+      },
+      {
+        "path": "makervault/scripts/tests/plate-editor-actual-api.cjs",
+        "sha256": "c0f5a6b787e89d921126dc090a84fc5e993a40c0acb864edda9c0b01c480a50e"
+      },
+      {
+        "path": "makervault/scripts/tests/plate-editor-browser.cjs",
+        "sha256": "bd23ec8403dc8e80756786eafefcb886a0948a92c3759e1f9c74854af0d54197"
+      },
+      {
+        "path": "makervault/web/src/index.css",
+        "sha256": "20ef6bfa3311e5a8182abac8397fd705047ff5bae589b741d2f7197e763347c6"
+      },
+      {
+        "path": "makervault/web/src/lib/CapabilityContext.tsx",
+        "sha256": "a29b6fe07bad107f1962026ceee0fc0056095fbfb615a586205740fa0cb4534e"
+      },
+      {
+        "path": "makervault/web/src/lib/api.ts",
+        "sha256": "6c7092a51d80d83c8e99c1dbabde3246a29bc958056712fa435094845444c8ae"
+      },
+      {
+        "path": "makervault/web/src/lib/auth.test.ts",
+        "sha256": "33ccbc12a1256a89514ac8e96afb434d4ba7a21f4e176c9d35e52a192825f222"
+      },
+      {
+        "path": "makervault/web/src/lib/auth.ts",
+        "sha256": "c7c1b4c70767521881c3962d3b135464b48e0bcfff9a58da4e2ae7072e3dcba9"
+      },
+      {
+        "path": "makervault/web/src/lib/capabilities.test.ts",
+        "sha256": "f66c7f7b34cc83a79edf46e4fc3772f929dfa353a480f5e03a7a5cef1d29a98a"
+      },
+      {
+        "path": "makervault/web/src/lib/capabilities.ts",
+        "sha256": "5869229f121ed39b5bbbe661773e8b0773f800ee872296c9f9cb94ece18bb31a"
+      },
+      {
+        "path": "makervault/web/src/lib/folderMove.test.ts",
+        "sha256": "cf9c89771d38b44c010701f5716afddea2c540216a21e84eb142dda4d1f51fc0"
+      },
+      {
+        "path": "makervault/web/src/lib/folderMove.ts",
+        "sha256": "ddbe14d67d10d004a16060edfc88716775d435b4154a15c5d545801f66bdd6e6"
+      },
+      {
+        "path": "makervault/web/src/lib/handoff.test.ts",
+        "sha256": "8e72ad67af06c30b84d996a7e79ebce5c5fe873adde88c021345c92fe17e3529"
+      },
+      {
+        "path": "makervault/web/src/lib/handoff.ts",
+        "sha256": "6e7285d7d09fc60d3cde64ef52aca3bf5b30c995f3bb4c7c0912db9dbbf2fd64"
+      },
+      {
+        "path": "makervault/web/src/lib/lightBurnPreviewWorker.ts",
+        "sha256": "cdbbc815a05af0822703ca135a507f14bd41116c2b66494bdd3dd4816d540878"
+      },
+      {
+        "path": "makervault/web/src/lib/listRequestScope.test.ts",
+        "sha256": "5057a4fc22f5e229a6d5e31f7ac1eeb296e06f1045c82d65f874043838453930"
+      },
+      {
+        "path": "makervault/web/src/lib/listRequestScope.ts",
+        "sha256": "b73d02cd3027436e29fbcb9ce0ab89a9506029a5085c1672644db71b5a9710a3"
+      },
+      {
+        "path": "makervault/web/src/lib/machineContext.test.ts",
+        "sha256": "934a36deef499a1326dd9f734d44591540b7f4902e47047acb9f1f9531924553"
+      },
+      {
+        "path": "makervault/web/src/lib/machineContext.ts",
+        "sha256": "087664dafb43e12e457fb9798474bd543bb9c7d70558892d99eb5655670b2cd8"
+      },
+      {
+        "path": "makervault/web/src/lib/mountImport.test.ts",
+        "sha256": "87c777dd33c194844cb50d59d8c18fa868840977cc39ea434c2e768eb19568a1"
+      },
+      {
+        "path": "makervault/web/src/lib/mountImport.ts",
+        "sha256": "058bcc7b52feebc9701b7c2ef19d4d010256e0c1e82ba7d50b50d61dadfae845"
+      },
+      {
+        "path": "makervault/web/src/lib/organization.test.ts",
+        "sha256": "1a4492aba0e4a5296877c970b5e0560bf2eaeb15572fdfc8cf8a28febf5f1078"
+      },
+      {
+        "path": "makervault/web/src/lib/organization.ts",
+        "sha256": "de6e47eee58b021c1487368c168147b02cc203afaac732ad6679ee74935844cb"
+      },
+      {
+        "path": "makervault/web/src/lib/passkeyFlows.ts",
+        "sha256": "debad3655a7d2c25fe72ccf750f268f952f7699e43433f74659bb64cae8a910d"
+      },
+      {
+        "path": "makervault/web/src/lib/passkeys.test.ts",
+        "sha256": "b5b5af818199e84e3f37878ab5289341168690c28f2e7dd18a71ba55303f0abe"
+      },
+      {
+        "path": "makervault/web/src/lib/passkeys.ts",
+        "sha256": "4129d6a7e44c3202be4fc303e1042714e5a60883ab241776155fa165a4aefaa9"
+      },
+      {
+        "path": "makervault/web/src/lib/plateApi.test.ts",
+        "sha256": "95ee4ad619e2d8638f39930826790d003b43ad9686e3d51ed3043abb5c3c660e"
+      },
+      {
+        "path": "makervault/web/src/lib/plateApi.ts",
+        "sha256": "75e06c10164fbaaedc8e1d90ca7f6728f0c2b519e1f5cc665da3a469a5b0aa28"
+      },
+      {
+        "path": "makervault/web/src/lib/plates.test.ts",
+        "sha256": "53754b59b1b09c640e425db09443a010a4a69f9b4b7bac6c0c5189bdee734ada"
+      },
+      {
+        "path": "makervault/web/src/lib/plates.ts",
+        "sha256": "8502da7f5ecb1b218d1faa21eb29965ac4deff394f282a5454da8f77a681cd94"
+      },
+      {
+        "path": "makervault/web/src/lib/previewJobs.ts",
+        "sha256": "531aeac3793129b17ea15e523c8a69c62c248c8b6c27f1df5fe4fa57bd1352f5"
+      },
+      {
+        "path": "makervault/web/src/lib/previewWorker.ts",
+        "sha256": "611fa1180a7d1df20be55e571b90f36bd6e73092ab70ff537cce246643c5102a"
+      },
+      {
+        "path": "makervault/web/src/lib/printerPresets.test.ts",
+        "sha256": "497583bdb287128a5b61ec8a5062d600f12f1ef0d1b915611029dfbabfa238b3"
+      },
+      {
+        "path": "makervault/web/src/lib/printerPresets.ts",
+        "sha256": "22d84c135096742697eb64ed534b53e959c09b11bb382f1c086a9850dea25745"
+      },
+      {
+        "path": "makervault/web/src/lib/projectLifecycle.test.ts",
+        "sha256": "bdaf846ce837cb53d797b4da214b0475a75a029b1bfb6f347cb37a4465dbb993"
+      },
+      {
+        "path": "makervault/web/src/lib/projectLifecycle.ts",
+        "sha256": "fae2724c8094b3089f54427225345625c4db88caeed747858256d455b085193b"
+      },
+      {
+        "path": "makervault/web/src/lib/projectWorkflows.test.ts",
+        "sha256": "4028344bdf4a7685d5836b538ac827143bdb5315c76d6e65bad82d44219c5045"
+      },
+      {
+        "path": "makervault/web/src/lib/relationships.test.ts",
+        "sha256": "98ffaa029a0ad811b69bd517fbfc9bd1d25fd969c8c1b82ff7e1994cd8a9ad48"
+      },
+      {
+        "path": "makervault/web/src/lib/relationships.ts",
+        "sha256": "32393e6bfacb23af56044613d05acae9bee003f2e99b3159ae4feb462376c3f0"
+      },
+      {
+        "path": "makervault/web/src/lib/settings.test.ts",
+        "sha256": "16935519d95e909e2ce8934ef2d28f5f729f162f903666e2339556e7f0404a05"
+      },
+      {
+        "path": "makervault/web/src/lib/settings.ts",
+        "sha256": "dab7ca1a93a906a3f8785407709950d6433a6d14ab23859cccc21d0986ba31a7"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadProgress.test.ts",
+        "sha256": "920140fe6966cc4c17ddf81dd9a411869d95983e3fe6ebcccbfd91abfc494014"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadProgress.ts",
+        "sha256": "622c63d3245a905f7101e945f4315c51ffbaefa744a6e9b7cb9f5a094cdc1a53"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadRequest.test.ts",
+        "sha256": "2b71c50401201dd183ea981852698d88236b15f9426a09c4dac627e2072d8280"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadRequest.ts",
+        "sha256": "b334addbf693e94152c35d87761348a1328726a4a5406f612da52742aca64da2"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadTree.ts",
+        "sha256": "249ec53f070db6604720862a0c6d0e5c6a8f7f6f4c8e10ae9388a2ef1331c6f1"
+      },
+      {
+        "path": "makervault/web/src/lib/zipSafety.test.js",
+        "sha256": "5311a6dc3586e67f57331d1cc3c86ca789e5b3181b95d124046456d5ef8cec5e"
+      },
+      {
+        "path": "makervault/web/src/lib/zipUtils.test.ts",
+        "sha256": "9215203038d71801ad8c86c41ef5fae3b7b9346995d43cd15d2659910b835a88"
+      },
+      {
+        "path": "makervault/web/src/lib/zipUtils.ts",
+        "sha256": "d62c8477063b8786ddad6284c932ccdf2323192db9e9488b98d934c5b0a7fecc"
+      },
+      {
+        "path": "makervault/web/src/main.tsx",
+        "sha256": "1cf5692c0f53bcca018149f878409bb94888f9ee0b3d17e26b8cfbd993f85116"
+      },
+      {
+        "path": "makervault/web/src/types/occt-import-js.d.ts",
+        "sha256": "183f38e5716ec38164dfe4b06131c6a70e7cb0ba96d7491c610a0c4e60cd2b43"
+      },
+      {
+        "path": "makervault/web/src/ui/AccountSettings.tsx",
+        "sha256": "062e45a8b576ff813a377428d5d158ac9566327cd2f817e74ddf49472b86deb9"
+      },
+      {
+        "path": "makervault/web/src/ui/App.tsx",
+        "sha256": "726b495c1dac1189e379ad8dc486587b390483e19968b1aac73602894ac97e06"
+      },
+      {
+        "path": "makervault/web/src/ui/AssetGrid.tsx",
+        "sha256": "b89be381bfbd9215a4299f4a90dfcedc80014cdcdc643761da1465177178bf47"
+      },
+      {
+        "path": "makervault/web/src/ui/AuditSettings.tsx",
+        "sha256": "4663622aeacefb94e16227e669a280b3064586767e08d4d4391c9e3089993ec3"
+      },
+      {
+        "path": "makervault/web/src/ui/FolderActionMenu.test.tsx",
+        "sha256": "4c24601fa491356a0666f67a41c70ac59633f6fa469e9fb432c0d57e4c9c73c9"
+      },
+      {
+        "path": "makervault/web/src/ui/FolderActionMenu.tsx",
+        "sha256": "68c2de36af00493c051a19eddc8c0ad1604ed1aee3ddbf7e3c513b5c2ec0871c"
+      },
+      {
+        "path": "makervault/web/src/ui/FolderMoveDialog.tsx",
+        "sha256": "3f3a842fc999edd28584ba72eb6d930e6c7ba00af77c1f087d6ec77a3c745e63"
+      },
+      {
+        "path": "makervault/web/src/ui/LightBurnPreview.tsx",
+        "sha256": "92a9fd15a723bc1c949c8b56d9d327a446a2e88db1a7523ce212bde326a4d66d"
+      },
+      {
+        "path": "makervault/web/src/ui/Login.tsx",
+        "sha256": "791871dc9ad0223a4b604fabe71a94286674815ef889c8d655db2de11ff5da6a"
+      },
+      {
+        "path": "makervault/web/src/ui/MachineContextPanel.tsx",
+        "sha256": "c00fe1ceebbe4d2735dacd9946ee4c2cbe5c52de32ef1b1b139fa5bb30b499cc"
+      },
+      {
+        "path": "makervault/web/src/ui/MachineSettings.tsx",
+        "sha256": "62078848c639137d1c5b33e55e67895643249037f0121d6a273cb95c502b5a15"
+      },
+      {
+        "path": "makervault/web/src/ui/ModelViewer.tsx",
+        "sha256": "39a161c519159c56386e060c32f3bfab3a69263cf073721e4bccadb0f4a1e096"
+      },
+      {
+        "path": "makervault/web/src/ui/PasswordChange.tsx",
+        "sha256": "185f999136b93118b3eaaf35721b36f783954b08a3a10ee820dc00f80e2a7948"
+      },
+      {
+        "path": "makervault/web/src/ui/PlateCanvas.tsx",
+        "sha256": "b45d3db5fef678c9636e832ebfb89afc9e13c4741f414074a51ecd6fc180cc0b"
+      },
+      {
+        "path": "makervault/web/src/ui/PrinterPresetSettings.test.tsx",
+        "sha256": "1ce12a6589ed3629d4d49563dfc404839288e5aef1990708a325f17c6c2da0b8"
+      },
+      {
+        "path": "makervault/web/src/ui/PrinterPresetSettings.tsx",
+        "sha256": "acef19a4f294f00b2a9ca6b719a3d014784de2c600dbae4421508fe26aed3cbe"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectPlates.test.tsx",
+        "sha256": "5298e1289514a2390695f04b4b3d4571d21cf10f8b2a1fc992ace1d3f9664cc1"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectPlates.tsx",
+        "sha256": "c4a295448f2f0c9704ce67f1e21bd0e06fa690b85759c01f7a40bd5f7f4e8b0a"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectRelationships.tsx",
+        "sha256": "71018a5ec5c541861eab83526c14080ec1dd8c92c64787095dbddcad6cba2e2d"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectWorkspace.tsx",
+        "sha256": "588b41fc096c2bdea1b0f067a33703d612222953281ead0810f41b4d1475b658"
+      },
+      {
+        "path": "makervault/web/src/ui/SessionSettings.tsx",
+        "sha256": "27230ed0fdacedf58777c81d89478e6792723e56e7f35118a86598a332d7b901"
+      },
+      {
+        "path": "makervault/web/src/ui/Settings.tsx",
+        "sha256": "30264b8fa89d3c4dbe7e33f9f28d4fee20f1f8ff5eca002eda7268f78b927554"
+      },
+      {
+        "path": "makervault/web/src/ui/Sidebar.tsx",
+        "sha256": "5750be39e1430ebac458ed15e4b7d473274ac96ea0159ac2e469e57c49db1519"
+      },
+      {
+        "path": "makervault/web/src/ui/TagBadge.tsx",
+        "sha256": "42529b22d20c96db707b232633d0121ff13c7a2c31e97ec5f341c2f40be9b505"
+      },
+      {
+        "path": "makervault/web/src/ui/TagInput.tsx",
+        "sha256": "a2a1a7aebb79db4da00cddd988d0b8a8a5ff6a9162ae1853bbeffd9a0b4715cc"
+      },
+      {
+        "path": "makervault/web/src/ui/ThemeToggle.tsx",
+        "sha256": "7d8ea422884dee8f3937b5c0b1d67cdeeb22340501a98be76cd6862ae4ea1ee6"
+      },
+      {
+        "path": "makervault/web/src/ui/TrashView.tsx",
+        "sha256": "41c38d98d55b6631648411ae9320e197156da06bda2c726c85ec4a8f81fd87b2"
+      },
+      {
+        "path": "makervault/web/src/ui/UploadBar.tsx",
+        "sha256": "dc97fc4cfdf99cf4ff1cdfd0cd0dd2d2b485cf8e08cb917d5ed544e0dbb09358"
+      },
+      {
+        "path": "makervault/web/src/ui/UploadProgress.test.tsx",
+        "sha256": "f15df6afddf2604dcf6cbc1423ca874d9333d2f705ce947a10c871523e59e820"
+      },
+      {
+        "path": "makervault/web/src/ui/UploadProgress.tsx",
+        "sha256": "61d12aad00ab363e7cb9b2556ee4f31e27b8cc2eebe75ede9269776cbaf4ccb2"
+      },
+      {
+        "path": "makervault/web/src/ui/ZipImportModal.tsx",
+        "sha256": "5924b86fa1dced5b36d87cdd3a1f50011d819d51d477f45109aed122b0132adf"
+      },
+      {
+        "path": "makervault/web/src/ui/tagColors.ts",
+        "sha256": "b836bdaec7aa65eee25f61a7f9cf291c439801ebdeb1df49ea0c5a3fba1924fb"
+      },
+      {
+        "path": "makervault/web/tests/plate-editor-fixture/index.html",
+        "sha256": "36b5d1078feaf4516f75759aab0ba9258c84e784cad6d67f1c9317ee1a69037e"
+      },
+      {
+        "path": "makervault/web/tests/plate-editor-fixture/main.tsx",
+        "sha256": "0042a7c435c95f12509bb3b6f532d567526f4ec479934df302e6b81040b155c8"
+      },
+      {
+        "path": "makervault/web/tests/plate-editor-fixture/vite.config.mjs",
+        "sha256": "c161e093ab91976498586d14b98db552f9dc304babeaeaa0cefa178ae211dda3"
+      },
+      {
+        "path": "makervault/web/tests/preset-settings-fixture/index.html",
+        "sha256": "bf088c1264faec100e58255afb9df5a701ea4f96b0ccbc81cf22c9f34d592bab"
+      },
+      {
+        "path": "makervault/web/tests/preset-settings-fixture/main.tsx",
+        "sha256": "7c9d49dc42daba0eb63ae6c2da0743c12fcf33842d5847c1d2caa0fbbe562345"
+      },
+      {
+        "path": "makervault/web/tests/preset-settings-fixture/vite.config.mjs",
+        "sha256": "7fb0f02a2abe21fe7897d48322b2cad739142e645ec972501671e18979d8e385"
+      }
+    ]
+  },
+  "runtime": {
+    "api_image": "sha256:d8c9e37c5110983b93649ca13a339b3d5368b7e31244a72fc87f01894f9a0951",
+    "web_image": "sha256:b4826016d5de2642438389bb5f5bd0267edc12d5a13d7cef49cc5c1e5530ff2d",
+    "browser_image": "mcr.microsoft.com/playwright:v1.62.1-noble",
+    "uid": 1000,
+    "cpu_limit": 2,
+    "memory_limit": "2g",
+    "capabilities": "none",
+    "no_new_privileges": true,
+    "network": "none for unit suites; disposable internal network and no published ports for browser/API fixture"
+  },
+  "checks": [
+    {
+      "name": "plate-export3",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-export.sh"
+        ],
+        "started_at": "2026-10-28T20:22:23.057Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:23:16.973Z",
+        "duration_seconds": 53.916,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 181,
+            "sha256": "a6c0e477cc0625dc92d75747fbc9ec3a53a949a2594a774c8cfef1e6e22293a7"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export3/result.json",
+          "bytes": 2318,
+          "sha256": "d4422f623bc52aa9575aa4d6c693aa451cd426c9aa2c3ce33bca2eb5afb73ec6"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export3/stdout.log",
+          "bytes": 181,
+          "sha256": "a6c0e477cc0625dc92d75747fbc9ec3a53a949a2594a774c8cfef1e6e22293a7"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "plate-export-api2",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-api.sh"
+        ],
+        "started_at": "2026-10-28T20:22:20.700Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:25:54.121Z",
+        "duration_seconds": 213.421,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 912,
+            "sha256": "42e818356ceee727e8f28b0f327dd2b44c121f2c9f030323e55ff7c2d5bb1bbb"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-api2/result.json",
+          "bytes": 2316,
+          "sha256": "bf8dc475a7a31d8a4ababe13c9af593f74980f08be7cc34bbfc3bef6d699b9c1"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-api2/stdout.log",
+          "bytes": 912,
+          "sha256": "42e818356ceee727e8f28b0f327dd2b44c121f2c9f030323e55ff7c2d5bb1bbb"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-api2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "plate-export-web2",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-web.sh"
+        ],
+        "started_at": "2026-10-28T20:20:29.975Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:20:49.060Z",
+        "duration_seconds": 19.085,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 3873,
+            "sha256": "1cc177bc797878233a49981eeafca8b4d16cf90c35df61f4bbb72f0fdbc70e35"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 2677,
+            "sha256": "a89374791ad8beba41e03469795216b0fb59e843df15c452b7248dc55f673c4c"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-web2/result.json",
+          "bytes": 2265,
+          "sha256": "5c735a51be11086b807a8f495f91d69d08bbacffaaca86ca98ff2d9c3567a6c4"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-web2/stdout.log",
+          "bytes": 3873,
+          "sha256": "1cc177bc797878233a49981eeafca8b4d16cf90c35df61f4bbb72f0fdbc70e35"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-web2/stderr.log",
+          "bytes": 2677,
+          "sha256": "a89374791ad8beba41e03469795216b0fb59e843df15c452b7248dc55f673c4c"
+        }
+      ]
+    },
+    {
+      "name": "plate-export-actual3",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-actual.sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3",
+          "mv-plate-export-actual3-20261028"
+        ],
+        "started_at": "2026-10-28T20:22:21.882Z",
+        "source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "finished_at": "2026-10-28T20:22:50.554Z",
+        "duration_seconds": 28.672,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "e8fa8e5dc077aa037d1c066e9a92fea4cdc89ce8",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/main.py\n M makervault/api/plate_jobs.py\n M makervault/api/plate_routes.py\n M makervault/api/plate_supervisor.py\n M makervault/api/tests/gate_plate_editor.py\n M makervault/api/tests/test_plate_persistence.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_export.py\n?? makervault/api/plate_export_service.py\n?? makervault/api/plate_export_supervisor.py\n?? makervault/api/plate_export_worker.py\n?? makervault/api/tests/test_plate_export.py\n?? makervault/api/tests/test_plate_export_service.py\n?? makervault/web/src/lib/plateApi.test.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 440,
+            "sha256": "8032a2abca63e74f2cdc870dee0ec44927e1f26ecdc11a59b0b241200fe8ea80"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-actual3/result.json",
+          "bytes": 2472,
+          "sha256": "eec4de5aef6e19fed2a86c386fbbeb2375262200c051d46d7ab2ad3d70522000"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-actual3/stdout.log",
+          "bytes": 440,
+          "sha256": "8032a2abca63e74f2cdc870dee0ec44927e1f26ecdc11a59b0b241200fe8ea80"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-export-actual3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "scope": "actual full main API and browser editor, real session/CSRF, worker geometry, SQLite persistence; disposable test-mode HTTP network, not production TLS/native import/slicer qualification",
+    "results": [
+      {
+        "engine": "chromium",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "recipe_id": "f121e8f3-81f8-4484-a173-a1730534e06e",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "ee0ef6add582a86348cd0a3f3eddca9e75153c7174e8c4a743d533e48840c8b9",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "400ff68d9cd7f7f78cbc1a764308ad37523d60090316b033001be610a21cc34e",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "status": "passed"
+      },
+      {
+        "engine": "chromium",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "recipe_id": "948830d8-3cb8-4bbe-8b99-56a8551e5bbb",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "ea1d4a59ec250edd47f9ba61a246fc21f9baccf185a8b1b247d6d0513cdd6800",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "d0877dbb21946ef40fae2cb80e21b450d68f48fe0c230a67d8c0761c50ab8ea3",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "status": "passed"
+      },
+      {
+        "engine": "firefox",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "recipe_id": "6abbb523-8aee-433d-8f31-3027b7db3644",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "cd1621134a71d4975875d90f613703dcdb7beca11879f1b32d389fe99f7024a1",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "41522b5c907853d703c0bf1b4bbd26784eda4eb0e7e8cd6296997f12b996a02b",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "status": "passed"
+      },
+      {
+        "engine": "firefox",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "recipe_id": "a2cfdce9-d759-463f-adbd-61aa62b27ffe",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "e2b603fd0ef77786b3ae2bd184a4966aebe6f387ca46d34f8699bbe8340531be",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "21214c28ccc64a6faf4d4d5776085a96d57de5b719462bb7950243cfa920ae39",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "status": "passed"
+      },
+      {
+        "engine": "webkit",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "recipe_id": "5f9cd908-16ef-4ac7-9c16-521877f9e454",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "5ddaf26510dbcbdebf381234dc7c4e5da5815ef7fbc94d2cd3abe1578dddf060",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "cb4e7658e9a8e2bf9c34ee6e64b3601fc0322e008c49849fe9d08aff31c220c0",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "status": "passed"
+      },
+      {
+        "engine": "webkit",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "recipe_id": "b5db551b-9e03-4cc9-81a0-a6c53bd00a6e",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "9437eeb80bb52126acfb8455142b60d6c787287f693ddf9be4b684a48ad65fb0",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "e7896a69f36495182ecfbb2fb6d5f8ad836872cea0e34bbebe790fca42a3962f",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "status": "passed"
+      }
+    ]
+  },
+  "portable_recovery": {
+    "source_bytes_unchanged": true,
+    "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+    "counts": {
+      "platerecipe": 7,
+      "platerecipeversion": 13,
+      "platerecipeinstance": 25
+    },
+    "plate_content_sha256": "95ed341d8a9797352e2b02fd76df076922b3346eea6ebd0d3ecfa6f94f8dac89",
+    "portable_format": 2,
+    "portable_staged_schema": 19,
+    "portable_recipe_history_equal": true
+  },
+  "artifacts": [
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-api-state.json",
+      "bytes": 416,
+      "sha256": "5027dbeb20ba9525dcdbcf53b79927545204df266c2154d37137f72f58d0ec92"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-browser-results.json",
+      "bytes": 4365,
+      "sha256": "cb69ee794aaf56b567cce58a3437828064b11bd6cd198813317acbc725141084"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-chromium-1024.3mf",
+      "bytes": 2360,
+      "sha256": "400ff68d9cd7f7f78cbc1a764308ad37523d60090316b033001be610a21cc34e"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-chromium-1024.png",
+      "bytes": 140575,
+      "sha256": "bddd3b9951e23dfb28f000b2b0bdbc49e39ef8d9e9bf01a6a584bf5e4bf72141"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-chromium-390.3mf",
+      "bytes": 2360,
+      "sha256": "d0877dbb21946ef40fae2cb80e21b450d68f48fe0c230a67d8c0761c50ab8ea3"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-chromium-390.png",
+      "bytes": 139302,
+      "sha256": "f7dbb5232294cdc99dfbe771afbec709cc348279dabac5b3461497a99499d393"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-firefox-1024.3mf",
+      "bytes": 2360,
+      "sha256": "41522b5c907853d703c0bf1b4bbd26784eda4eb0e7e8cd6296997f12b996a02b"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-firefox-1024.png",
+      "bytes": 177399,
+      "sha256": "214469c5b6e6a37c21877f0b181d9edd11a0684f831095f27525eb8487b6e6a1"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-firefox-390.3mf",
+      "bytes": 2360,
+      "sha256": "21214c28ccc64a6faf4d4d5776085a96d57de5b719462bb7950243cfa920ae39"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-firefox-390.png",
+      "bytes": 175676,
+      "sha256": "8611cce88dc813d629c34c295688246203b99890d06f135f7a7b98a653aea70d"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-webkit-1024.3mf",
+      "bytes": 2360,
+      "sha256": "cb4e7658e9a8e2bf9c34ee6e64b3601fc0322e008c49849fe9d08aff31c220c0"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-webkit-1024.png",
+      "bytes": 154229,
+      "sha256": "7bdfdd21067928cba8f645cd17261f4a363df7a2d3b060ff9b7c66e4f83d654e"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-webkit-390.3mf",
+      "bytes": 2360,
+      "sha256": "e7896a69f36495182ecfbb2fb6d5f8ad836872cea0e34bbebe790fca42a3962f"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/actual-webkit-390.png",
+      "bytes": 156911,
+      "sha256": "0e10fffdffe0d5045ec633e2e7391f35cdf5983d229029dcd4f2eb68b4cb3e43"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/api-exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-export-actual3/api.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "contract": {
+    "exporter": "makersvault-3mf-v1",
+    "format": "3MF core package, unsliced mm geometry; separate mesh resource for each instance",
+    "identity": "SHA256(exporter + newline + immutable recipe SHA256); bytes hashed independently by worker and API",
+    "sources": "full exact authorized held-handle STLs; no preview mesh, decimation, tolerance welding or repair",
+    "limits": {
+      "workers": 2,
+      "worker_memory_bytes": 536870912,
+      "cpu_seconds": 15,
+      "wall_seconds": 20,
+      "outputs_including_downloads": 2,
+      "output_bytes": 268435456,
+      "output_triangles_including_copies": 4000000
+    },
+    "cleanup": "anonymous temporary output; close on failed generation, late completion, disconnect, response failure and completed transfer",
+    "schema": "unchanged (19); no durable derived file cache or new grant authority"
+  },
+  "retained_attempts": [
+    {
+      "capture": "plate-export-actual1",
+      "status": "failed",
+      "reasons": [
+        "Actual fixture seed hardcoded instance-a instead of the supplied closed-mesh instance ID; generic seeding fixed.",
+        "Rapidly selecting a different instance could leave NumberField local state from the previous selection and discard the first edit; keyed selected-instance editor fixes the real state transition without sleeps/forced clicks."
+      ]
+    },
+    {
+      "capture": "plate-export-api1",
+      "status": "passed but not final source evidence",
+      "reason": "Fixture/UI edits overlapped the run; repeated complete suite against frozen final API source."
+    },
+    {
+      "capture": "plate-export-actual2",
+      "status": "passed but superseded",
+      "reason": "Added explicit CORS-exposure assertion and header support, then repeated."
+    }
+  ],
+  "limitations": [
+    "Export rejects open, degenerate, inconsistent-edge and nonpositive-volume shells; negative enclosed cavity shells are unsupported, not repaired.",
+    "Self-intersection, nesting, printability and manufacturing safety are not certified.",
+    "Budgets are processing ceilings, not a promise every below-limit file completes; upload limits are unchanged.",
+    "No printer selection/settings, G-code, thumbnails, source paths or credentials are embedded. Users must choose/verify the printer in the slicer.",
+    "Actual Bambu/Orca/Prusa object/placement/editability round trips, exact generated-artifact bridge handoff and native preset activation are still open.",
+    "Disposable seeded test-mode browser fixture does not qualify production TLS, native import, owner app versions or public release."
+  ],
+  "references": [
+    "https://raw.githubusercontent.com/3MFConsortium/spec_core/master/3MF%20Core%20Specification.md"
+  ],
+  "publication": {
+    "pushed": false,
+    "tagged": false,
+    "released": false,
+    "final_ui_review_container_started": false
+  }
+}
