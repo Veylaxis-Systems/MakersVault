@@ -3,7 +3,7 @@
 **2026-10-28 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
 and requests automated checks instead of mandatory owner hands-on testing. See
 the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
-progress; MP-2 now has geometry/worker, recipe persistence/recovery and a verified planning API, while MP-3–MP-4 have
+progress; MP-2 now has geometry/worker, recipe persistence/recovery, planning API and browser-editor integration checks, while MP-3–MP-4 have
 not started. The older hands-on-next-step wording below is
 historical. Native/platform properties still need evidence or an explicit support
 decision; mocks and cross-builds are not real-device passes. No activation or
@@ -461,10 +461,9 @@ Recipe metadata is capped at 1 MiB, 100 instances, 32 unique STL revisions,
 instances count once toward source-analysis budgets. These are planning limits,
 not library upload/storage caps; the source-selection UI must explain them.
 
-The subsequent planning-API checkpoint below implements authorized source analysis,
-cancelable arrangement/validation and optimistic recipe lifecycle. **Next:** browser
-unit/dimension review and tablet editor qualification. MP-3 still owns editable
-unsliced 3MF and real consumer qualification.
+The subsequent checkpoints below implement authorized source analysis, cancelable
+arrangement/validation, optimistic recipe lifecycle and browser editor integration.
+MP-3 still owns editable unsliced 3MF and real consumer qualification.
 MP-1 native UI/profile/version/matched dispatch remains open and inactive. This
 checkpoint is not MP-2 acceptance, final release qualification or the requested
 end-of-work UI-review container. Owner documents and the contributor task remain
@@ -512,6 +511,57 @@ This is an API checkpoint, not editor qualification, MP-2 acceptance, export/han
 or a final release candidate. Native MP-1 prerequisites and production bridge
 activation remain open. No live vault, native workstation UI or public repository
 was changed. The end-of-work local UI-review container is still pending completion.
+
+### MP-2 browser editor and actual API integration checkpoint
+
+Projects now expose an explicit **Make Plate** action and saved plate history.
+The editor selects an exact current/historical STL primary revision from active
+Project members, analyzes its full original bytes, shows interpreted dimensions,
+and requires explicit mm/inch confirmation before adding quantities. Changing
+units requires another confirmation and clears placement. It never shrinks a part,
+uploads a manual image or uses browser thumbnail meshes as authoritative geometry.
+
+The top-down interactive preview shows conservative bounding boxes over the actual
+bed/exclusion polygons, not model silhouettes. Move with mouse/pointer, keyboard
+arrows or numeric XY controls; manual Z rotation explicitly grounds the lowest
+point. Duplicate/remove instances, adjust spacing/clearance, arrange and validate
+through the bounded API. Edits invalidate prior verdicts and positive messages.
+Unplaced/invalid drafts remain savable with warnings. Saved/archived/deleted target
+snapshots, detached/unavailable source states and immutable version history remain
+visible; Viewer is read-only. No automatic new revision or target substitution.
+Abortable requests include a warning that a cancelled save may already have
+committed and needs a list/history reload before retrying.
+
+The [editor evidence](evidence/gate-13/make-plate-editor-20261028.json) records:
+
+- 103 web tests (12 new), TypeScript and production web build passing.
+- 15 isolated React StrictMode browser workflows across Chromium/Firefox/WebKit,
+  at 1024×768 and 390×844, including explicit units/quantities, real mouse drag,
+  keyboard/numeric rotation, conflict-preserved drafts, history, archive/restore,
+  cancellation and Viewer read-only behavior. These use synthetic API responses.
+- Six additional workflows against the **complete main API**, real browser
+  session/CSRF, actual geometry subprocesses and SQLite. Each saves a valid two-
+  instance layout, deliberately overlaps the parts, sees the real spacing warning,
+  saves a truthful invalid second version, and verifies unchanged first history.
+- The disposable database ends with seven recipes, 13 versions and 25 instance
+  records including its one seeded baseline. Original STL bytes are unchanged;
+  portable v2/schema-19 recovery preserves the entire recipe-history digest.
+
+Retained failures distinguish implementation and fixture fixes: an internal API
+helper import, explicit accessible select labels, private test-container cache
+permissions, asynchronous numeric display settling, Firefox raw SVG scroll/hit-
+target timing, disposable storage initialization, and an overlap-test assumption
+about packing order. No forced click, enlarged timeout, geometry bypass or skipped
+browser closes these checks. Firefox instrumentation showed zero events reaching
+the SVG before the harness used normal hover visibility/stability/hit-target checks.
+
+The real integration uses test-mode HTTP on a temporary internal Docker network
+with no published host ports, not production TLS or a native physical tablet.
+Preset/source fixtures are seeded: it does not qualify workstation import. MP-1
+native/profile/version/activation checks, MP-3 editable 3MF/exact handoff, MP-4 final
+matched integration/security/release artifacts and owner acceptance remain open.
+The separate end-of-work UI-review container has not been started yet. No live
+vault, workstation UI, friend task, owner documents or public repository was changed.
 
 ## Verification and release posture
 
