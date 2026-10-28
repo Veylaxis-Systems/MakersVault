@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 
-from models import ArtifactMachine, ArtifactRevision, Asset, MachineProfile
+from models import ArtifactMachine, ArtifactRevision, Asset, MachineProfile, PrinterPreset
 
 
 MACHINE_NAME_MAX_LENGTH = 200
@@ -185,6 +185,10 @@ def permanently_delete_machine(
         for revision in revisions:
             revision.prepared_machine_id = None
             session.add(revision)
+        for preset in session.exec(select(PrinterPreset).where(PrinterPreset.machine_id == machine_id)):
+            preset.machine_id = None
+            preset.archived_at = preset.archived_at or machine_timestamp()
+            session.add(preset)
         session.delete(machine)
         session.commit()
         return result

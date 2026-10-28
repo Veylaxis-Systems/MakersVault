@@ -176,12 +176,26 @@ Checksums detect accidental corruption and incomplete copies. They are not a
 signature from the project; release artifact signing is a separate concern.
 
 The outer archive remains `makersvault-backup` format version 1. New backups use
-recovery contract 6. Current tools accept contracts 2–5 and legacy no-marker
+recovery contract 7. Current tools accept contracts 2–6 and legacy no-marker
 manifests, then perform the complete current compatibility re-audit rather than
 trusting the older report subset. The tools add a
 separate recovery-contract version for schema-aware reports. This compatibility does
 not weaken new backups: a new manifest must contain and exactly match the complete
 current report.
+
+Schema 18 adds printer presets, immutable snapshot history and short-lived preset
+import requests. Contract 7 inventories and hashes both preset content and import
+state. Raw restore and stopped administrator recovery delete **all** copied import
+requests (including staged previews and receipts), count pending revocations in
+the recovery marker, and preserve saved preset/snapshot content. This is in addition
+to session and WebAuthn-challenge invalidation. A schema-17 binary cannot use the
+upgraded database; rollback requires the matched stopped pre-upgrade pair.
+
+Portable `.mvault` v2 instead excludes all import authority and identity state.
+It restores preset content into an empty schema-18 database and bootstraps a fresh
+identity on startup. V1 archives remain readable through schema-12 staging and
+normal additive startup migration. See the v2 addendum in
+[the portable format contract](MVAULT_FORMAT_V1.md#v2-addendum--printer-presets).
 
 ## Schema 8 revisions and Trash
 

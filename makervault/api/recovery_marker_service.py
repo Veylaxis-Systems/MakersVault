@@ -50,7 +50,7 @@ def process_recovery_markers(database_engine: Engine) -> int:
             if not isinstance(revoked, int) or isinstance(revoked, bool) or revoked < 0:
                 raise RuntimeError("invalid pending recovery marker session count")
             audit_details: dict[str, object] = {"revoked_sessions": revoked}
-            for field in ("revoked_challenges", "removed_credentials"):
+            for field in ("revoked_challenges", "removed_credentials", "revoked_preset_imports"):
                 if field not in details:
                     continue
                 count = details[field]

@@ -22,6 +22,7 @@ class Permission(str, Enum):
     CONTENT_DOWNLOAD = "content.download"
     CONTENT_EXPORT = "content.export"
     HANDOFF_CREATE = "handoff.create"
+    PRESET_IMPORT = "preset.import"
     CONTENT_MANAGE = "content.manage"
     TRASH_READ = "trash.read"
     TRASH_RESTORE = "trash.restore"
@@ -47,6 +48,7 @@ VIEWER_PERMISSIONS = frozenset(
 )
 MEMBER_PERMISSIONS = VIEWER_PERMISSIONS | frozenset(
     {
+        Permission.PRESET_IMPORT,
         Permission.CONTENT_MANAGE,
         Permission.TRASH_READ,
         Permission.TRASH_RESTORE,
@@ -86,6 +88,7 @@ class AccessKind(str, Enum):
     PUBLIC = "public"
     SESSION = "session"
     SCOPED_HANDOFF = "scoped_handoff"
+    SCOPED_PRESET_IMPORT = "scoped_preset_import"
 
 
 @dataclass(frozen=True)
@@ -111,6 +114,7 @@ def _recent(permission: Permission) -> RouteRule:
 
 PUBLIC = RouteRule(AccessKind.PUBLIC)
 SCOPED_HANDOFF = RouteRule(AccessKind.SCOPED_HANDOFF)
+SCOPED_PRESET_IMPORT = RouteRule(AccessKind.SCOPED_PRESET_IMPORT)
 
 
 # This inventory is deliberately exhaustive and separate from HTTP verbs inferred
@@ -121,6 +125,18 @@ ROUTE_AUTHORIZATION: Mapping[tuple[str, str], RouteRule] = MappingProxyType(
         ("POST", "/login"): PUBLIC,
         ("POST", "/login/passkey"): PUBLIC,
         ("GET", "/handoff/redeem"): SCOPED_HANDOFF,
+        ("POST", "/preset-imports/{request_id}/claim"): SCOPED_PRESET_IMPORT,
+        ("GET", "/preset-imports/{request_id}/bridge-status"): SCOPED_PRESET_IMPORT,
+        ("POST", "/preset-imports/{request_id}/submit"): SCOPED_PRESET_IMPORT,
+        ("POST", "/preset-imports"): _session(Permission.PRESET_IMPORT),
+        ("GET", "/preset-imports/{request_id}"): _session(Permission.PRESET_IMPORT),
+        ("POST", "/preset-imports/{request_id}/approve"): _session(Permission.PRESET_IMPORT),
+        ("POST", "/preset-imports/{request_id}/cancel"): _session(Permission.PRESET_IMPORT),
+        ("POST", "/preset-imports/{request_id}/commit"): _session(Permission.PRESET_IMPORT),
+        ("GET", "/printer-presets"): _session(Permission.VAULT_READ),
+        ("POST", "/printer-presets/{preset_id}/archive"): _session(Permission.CONTENT_MANAGE),
+        ("POST", "/printer-presets/{preset_id}/restore"): _session(Permission.CONTENT_MANAGE),
+        ("POST", "/printer-presets/{preset_id}/permanent"): _recent(Permission.CONTENT_DELETE_PERMANENTLY),
 
         ("GET", "/session"): _session(Permission.SESSION_MANAGE_SELF),
         ("GET", "/sessions"): _session(Permission.SESSION_MANAGE_SELF),

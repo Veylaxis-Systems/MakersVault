@@ -412,6 +412,10 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=None,
 )
+from preset_routes import router as preset_router
+# Keep the complete, static APIRoute inventory visible to both authorization and
+# audit. No router-level dependencies/prefix/lifespan are inherited here.
+app.router.routes.extend(preset_router.routes)
 app.add_middleware(
     HostPolicyMiddleware,
     allowed_hosts=resolve_trusted_hosts(os.environ),

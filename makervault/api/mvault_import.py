@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import BinaryIO, Callable, Iterator
 
 from content_store import LocalContentStore
-from mvault_verify import CATALOGS, VerificationLimits, verify_archive
+from mvault_verify import CATALOGS, PRESET_CATALOGS, VerificationLimits, verify_archive, catalogs_for_version
 
 
 EXPECTED_SCHEMA_VERSION = 12
@@ -132,6 +132,8 @@ class PortableVaultImporter:
         self.inventory_path: Path | None = None
         self.inventory: sqlite3.Connection | None = None
         self.source_verification: dict[str, object] | None = None
+        self.schema_version = EXPECTED_SCHEMA_VERSION
+        self.catalogs = CATALOGS
 
     def restore(self) -> dict[str, object]:
         self._notify("import_started", archive=str(self.archive))
@@ -150,9 +152,11 @@ class PortableVaultImporter:
         self.inventory_path = self.database_stage_root / "inventory.sqlite3"
         try:
             archive_sha256 = self._copy_and_verify_archive()
+            self.schema_version = 18 if self.source_verification["format_version"] == 2 else EXPECTED_SCHEMA_VERSION
+            self.catalogs = catalogs_for_version(self.source_verification["format_version"])
             self._notify("archive_verified", archive_sha256=archive_sha256)
             self._create_schema()
-            self._notify("staging_schema_created", schema_version=EXPECTED_SCHEMA_VERSION)
+            self._notify("staging_schema_created", schema_version=self.schema_version)
             self.inventory = sqlite3.connect(self.inventory_path)
             self.inventory.row_factory = sqlite3.Row
             self._create_inventory()
@@ -222,9 +226,9 @@ class PortableVaultImporter:
             if "schema_migration" not in tables:
                 raise MvaultImportError("existing target database is not a compatible empty instance")
             version = int(connection.execute("SELECT COALESCE(MAX(version),0) FROM schema_migration").fetchone()[0])
-            if version != EXPECTED_SCHEMA_VERSION:
+            if version not in (EXPECTED_SCHEMA_VERSION, 18):
                 raise MvaultImportError(f"existing target schema is {version}; expected {EXPECTED_SCHEMA_VERSION}")
-            for table in (*LOGICAL_TABLES, *OPERATIONAL_TABLES, "appconfig"):
+            for table in (*LOGICAL_TABLES, *OPERATIONAL_TABLES, "appconfig", "printerpreset", "printerpresetsnapshot", "presetimportrequest", "useraccount", "browsersession", "auditevent", "recoverymarker", "webauthncredential", "webauthnchallenge"):
                 if table in tables and int(connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]):
                     raise MvaultImportError("target database is not empty; merge restore is not supported")
         except MvaultImportError:
@@ -267,11 +271,11 @@ class PortableVaultImporter:
 
             engine = create_engine(f"sqlite:///{self.staged_database}")
             try:
-                version = run_migrations(engine, MIGRATIONS[:EXPECTED_SCHEMA_VERSION])
+                version = run_migrations(engine, MIGRATIONS[:self.schema_version])
             finally:
                 engine.dispose()
-            if version != EXPECTED_SCHEMA_VERSION:
-                raise MvaultImportError("could not create the current schema-12 staging database")
+            if version != self.schema_version:
+                raise MvaultImportError("could not create the supported staging database")
             os.chmod(self.staged_database, 0o600)
         finally:
             if old_db is None:
@@ -339,7 +343,7 @@ class PortableVaultImporter:
                         )
                     elif catalog_match:
                         catalog = catalog_match.group("name")
-                        if catalog not in CATALOGS:
+                        if catalog not in self.catalogs:
                             raise MvaultImportError(f"unknown catalog {catalog!r}")
                         source = archive.extractfile(member)
                         if source is None:
@@ -361,7 +365,13 @@ class PortableVaultImporter:
             database.close()
 
     def _insert_record(self, db: sqlite3.Connection, catalog: str, record: dict[str, object]) -> None:
-        if catalog == "folders":
+        if catalog == "printer-presets":
+            keys = ("id", "machine_id", "label", "current_version", "created_at", "updated_at", "archived_at")
+            db.execute("INSERT INTO printerpreset(" + ",".join(keys) + ") VALUES (?,?,?,?,?,?,?)", tuple(record[key] for key in keys))
+        elif catalog == "printer-preset-snapshots":
+            db.execute("INSERT INTO printerpresetsnapshot(id,preset_id,version,content_json,sha256,created_at) VALUES (?,?,?,?,?,?)",
+                (record["id"], record["preset_id"], record["version"], _canonical(record["content"]), record["sha256"], record["created_at"]))
+        elif catalog == "folders":
             db.execute("INSERT INTO folder(id,name,tags_json,parent_id) VALUES (?,?,?,?)", (record["id"], record["name"], _json_db(record["tags"]), record["parent_id"]))
         elif catalog == "machines":
             db.execute(
@@ -509,6 +519,10 @@ class PortableVaultImporter:
             for table in OPERATIONAL_TABLES:
                 if int(db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]):
                     raise MvaultImportError(f"operational table {table} must be empty after portable import")
+            if self.schema_version >= 18:
+                for table in ("presetimportrequest", "useraccount", "browsersession", "auditevent", "recoverymarker", "webauthncredential", "webauthnchallenge"):
+                    if db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]:
+                        raise MvaultImportError("Portable restore must not retain operational identity or import authority")
             checked_files = 0
             checked_bytes = 0
             for payload in self.inventory.execute("SELECT * FROM payload ORDER BY target_key"):
@@ -530,7 +544,7 @@ class PortableVaultImporter:
                 raise MvaultImportError("staged storage is missing an expected payload")
             counts = {
                 table: int(db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0])
-                for table in LOGICAL_TABLES
+                for table in (*LOGICAL_TABLES, *(("printerpreset", "printerpresetsnapshot") if self.schema_version >= 18 else ()))
             }
             self.inventory.commit()
             return {"logical_records": counts, "managed_bytes": checked_bytes, "managed_files": checked_files}

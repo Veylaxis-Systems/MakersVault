@@ -827,6 +827,40 @@ def _migration_017_origin_bound_passkey_state(conn: Connection) -> None:
     )
 
 
+def _migration_018_printer_presets(conn: Connection) -> None:
+    for statement in (
+        """CREATE TABLE printerpreset (
+            id VARCHAR PRIMARY KEY NOT NULL,
+            machine_id VARCHAR REFERENCES machineprofile(id) ON DELETE SET NULL,
+            label VARCHAR NOT NULL CHECK(length(trim(label)) BETWEEN 1 AND 200),
+            current_version INTEGER NOT NULL CHECK(current_version >= 1),
+            created_at VARCHAR NOT NULL, updated_at VARCHAR NOT NULL, archived_at VARCHAR)""",
+        "CREATE UNIQUE INDEX idx_printerpreset_active_label ON printerpreset(machine_id, lower(label)) WHERE archived_at IS NULL",
+        "CREATE INDEX idx_printerpreset_machine ON printerpreset(machine_id)",
+        """CREATE TABLE printerpresetsnapshot (
+            id VARCHAR PRIMARY KEY NOT NULL,
+            preset_id VARCHAR NOT NULL REFERENCES printerpreset(id) ON DELETE CASCADE,
+            version INTEGER NOT NULL CHECK(version >= 1),
+            content_json VARCHAR NOT NULL, sha256 VARCHAR NOT NULL CHECK(length(sha256)=64),
+            created_at VARCHAR NOT NULL, UNIQUE(preset_id, version))""",
+        "CREATE INDEX idx_printerpresetsnapshot_preset ON printerpresetsnapshot(preset_id)",
+        """CREATE TRIGGER printerpresetsnapshot_immutable BEFORE UPDATE ON printerpresetsnapshot
+            BEGIN SELECT RAISE(ABORT, 'printer preset snapshots are immutable'); END""",
+        """CREATE TABLE presetimportrequest (
+            id VARCHAR PRIMARY KEY NOT NULL, user_id VARCHAR NOT NULL, session_id VARCHAR NOT NULL,
+            origin VARCHAR NOT NULL, adapter_id VARCHAR NOT NULL CHECK(adapter_id IN ('bambu','orca','prusa')),
+            capability_digest VARCHAR NOT NULL CHECK(length(capability_digest)=64),
+            challenge_digest VARCHAR, state VARCHAR NOT NULL
+                CHECK(state IN ('pending','claimed','approved','staged','committed','cancelled')),
+            created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL CHECK(expires_at > created_at),
+            preview_json VARCHAR, preview_digest VARCHAR, commit_digest VARCHAR, receipt_json VARCHAR)""",
+        "CREATE INDEX idx_presetimportrequest_user ON presetimportrequest(user_id)",
+        "CREATE INDEX idx_presetimportrequest_session ON presetimportrequest(session_id)",
+        "CREATE INDEX idx_presetimportrequest_expiry ON presetimportrequest(expires_at)",
+    ):
+        conn.exec_driver_sql(statement)
+
+
 MIGRATIONS: tuple[Migration, ...] = (
     Migration(1, "initial_schema", _migration_001_initial_schema),
     Migration(2, "nested_folders_and_mount_sources", _migration_002_nested_folders_and_mount_sources),
@@ -845,6 +879,7 @@ MIGRATIONS: tuple[Migration, ...] = (
     Migration(15, "shared_vault_roles", _migration_015_shared_vault_roles),
     Migration(16, "account_audit_and_recovery", _migration_016_account_audit_and_recovery),
     Migration(17, "origin_bound_passkey_state", _migration_017_origin_bound_passkey_state),
+    Migration(18, "printer_presets", _migration_018_printer_presets),
 )
 
 
@@ -889,6 +924,10 @@ def run_migrations(
 
     for migration in ordered:
         with database_engine.begin() as conn:
+            # sqlite3's legacy transaction mode does not begin on SELECT/DDL.
+            # Start a real transaction before inspecting history so schema DDL
+            # and its marker roll back together, including concurrent starters.
+            conn.exec_driver_sql("BEGIN IMMEDIATE")
             existing = conn.exec_driver_sql(
                 "SELECT name FROM schema_migration WHERE version = ?",
                 (migration.version,),

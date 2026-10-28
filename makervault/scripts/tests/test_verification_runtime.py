@@ -18,25 +18,28 @@ spec.loader.exec_module(lifecycle)
 
 class RawRestoreAssertions(unittest.TestCase):
     def fixture(self):
-        before = {"schema": 17, "files": {"file": "sha256"}, "tables": {
+        before = {"schema": 18, "files": {"file": "sha256"}, "tables": {
             "useraccount": [{"id": "user", "password_hash": "hash"}],
             "webauthncredential": [{"id": "credential", "public_key": "key"}],
             "authenticatorpolicy": [{"mode": "optional"}],
             "project": [{"id": "project"}], "recoverymarker": [],
             "browsersession": [{"id": "session", "user_id": "user", "revoked_at": None}],
             "webauthnchallenge": [{"id": "challenge", "consumed_at": None}],
+            "printerpreset": [{"id": "preset"}], "printerpresetsnapshot": [{"id": "snapshot"}],
+            "presetimportrequest": [{"id": "request", "state": "pending"}],
         }}
         after = copy.deepcopy(before)
         after["tables"]["browsersession"][0]["revoked_at"] = 1
         after["tables"]["webauthnchallenge"][0]["consumed_at"] = 1
-        after["tables"]["recoverymarker"].append({"id": "marker"})
+        after["tables"]["recoverymarker"].append({"id": "marker", "details_json": '{"revoked_preset_imports":1}'})
+        after["tables"]["presetimportrequest"] = []
         return before, after
 
     def test_expected_security_mutation_only(self):
         lifecycle.assert_raw_restore(*self.fixture())
 
     def test_content_identity_policy_and_credentials_cannot_silently_change(self):
-        for table in ("useraccount", "webauthncredential", "authenticatorpolicy", "project"):
+        for table in ("useraccount", "webauthncredential", "authenticatorpolicy", "project", "printerpreset", "printerpresetsnapshot"):
             with self.subTest(table=table):
                 before, after = self.fixture()
                 after["tables"][table] = []
@@ -61,6 +64,17 @@ class RawRestoreAssertions(unittest.TestCase):
             lifecycle.assert_raw_restore(before, after)
         before, after = self.fixture()
         after["schema"] = 5
+        with self.assertRaises(AssertionError):
+            lifecycle.assert_raw_restore(before, after)
+
+
+    def test_preset_authority_must_be_destroyed_and_counted(self):
+        before, after = self.fixture()
+        after["tables"]["presetimportrequest"] = copy.deepcopy(before["tables"]["presetimportrequest"])
+        with self.assertRaises(AssertionError):
+            lifecycle.assert_raw_restore(before, after)
+        before, after = self.fixture()
+        after["tables"]["recoverymarker"][0]["details_json"] = '{"revoked_preset_imports":0}'
         with self.assertRaises(AssertionError):
             lifecycle.assert_raw_restore(before, after)
 

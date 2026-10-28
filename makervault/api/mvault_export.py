@@ -24,11 +24,13 @@ from mvault_verify import (
     HEADER_PATH,
     MANIFEST_PATH,
     MAX_JSONL_LINE_BYTES,
+    catalogs_for_version,
+    features_for_version,
     verify_archive,
 )
 
 
-SUPPORTED_SCHEMA_VERSIONS = frozenset({12, 13, 14, 15, 16, 17})
+SUPPORTED_SCHEMA_VERSIONS = frozenset({12, 13, 14, 15, 16, 17, 18})
 CHUNK_BYTES = 1024 * 1024
 DEFAULT_BATCH_SIZE = 500
 DEFAULT_STORAGE_TEMPLATE = "{folder}/{model}/{filename}"
@@ -146,6 +148,8 @@ class PortableVaultExporter:
         self.inventory: sqlite3.Connection | None = None
         self.checksums: BinaryIO | None = None
         self.catalog_counts = {name: 0 for name in CATALOGS}
+        self.format_version = 1
+        self.catalogs = CATALOGS
 
     def export(self) -> dict[str, object]:
         self._notify("export_started", output=str(self.output))
@@ -238,10 +242,13 @@ class PortableVaultExporter:
         if version not in SUPPORTED_SCHEMA_VERSIONS:
             connection.close()
             raise MvaultExportError(
-                f"schema {version} is not supported by portable format v1; expected one of "
+                f"schema {version} is not supported by this portable exporter; expected one of "
                 f"{sorted(SUPPORTED_SCHEMA_VERSIONS)}"
             )
         self.source_schema_version = version
+        self.format_version = 2 if version >= 18 else 1
+        self.catalogs = catalogs_for_version(self.format_version)
+        self.catalog_counts = {name: 0 for name in self.catalogs}
         self.connection = connection
 
     def _create_inventory(self) -> None:
@@ -351,12 +358,12 @@ class PortableVaultExporter:
         assert self.inventory is not None and self.checksums is not None
         derived_count = int(self.inventory.execute("SELECT COUNT(*) FROM derived").fetchone()[0])
         header = {
-            "catalogs": list(CATALOGS),
+            "catalogs": list(self.catalogs),
             "created_at": _created_at(),
             "format": FORMAT,
-            "format_version": FORMAT_VERSION,
+            "format_version": self.format_version,
             "optional_features": ["derived-thumbnails"] if derived_count else [],
-            "required_features": ["canonical-jsonl", "sha256-inventory"],
+            "required_features": list(features_for_version(self.format_version)),
             "source": {
                 "makersvault_version": self.makersvault_version,
                 "schema_version": self.source_schema_version,
@@ -370,7 +377,7 @@ class PortableVaultExporter:
                     for row in self.inventory.execute("SELECT * FROM payload_plan ORDER BY member"):
                         self._add_payload(archive, row)
                     external_counts = None
-                    for catalog in CATALOGS:
+                    for catalog in self.catalogs:
                         catalog_path = work / f"{catalog}.jsonl"
                         count, summary = self._write_catalog(catalog, catalog_path)
                         self.catalog_counts[catalog] = count
@@ -467,7 +474,15 @@ class PortableVaultExporter:
         return {"available": 0, "changed": 0, "failed": 0, "pending": 0, "records": 0, "unavailable": 0}
 
     def _catalog_records(self, catalog: str, external: dict[str, int] | None) -> Iterator[dict[str, object]]:
-        if catalog == "folders":
+        if catalog == "printer-presets":
+            for row in self._rows("SELECT * FROM printerpreset ORDER BY id"):
+                yield dict(row)
+        elif catalog == "printer-preset-snapshots":
+            for row in self._rows("SELECT * FROM printerpresetsnapshot ORDER BY id"):
+                record = dict(row)
+                record["content"] = _json_field(record.pop("content_json"), "Preset snapshot")
+                yield record
+        elif catalog == "folders":
             for row in self._rows("SELECT id,name,tags_json,parent_id FROM folder ORDER BY id"):
                 yield {"id": row["id"], "name": row["name"], "parent_id": row["parent_id"], "tags": _tags(row["tags_json"], f"Folder {row['id']} tags")}
         elif catalog == "machines":
@@ -600,7 +615,7 @@ class PortableVaultExporter:
             },
             "external": external,
             "format": FORMAT,
-            "format_version": FORMAT_VERSION,
+            "format_version": self.format_version,
         }
 
     @staticmethod
