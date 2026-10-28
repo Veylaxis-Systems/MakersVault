@@ -85,7 +85,7 @@ type Candidate struct {
 }
 
 func (c Candidate) Complete() bool {
-	return c.SchemaVersion == 1 && c.AdapterID == "bambu" && c.Technology == "fdm" &&
+	return c.SchemaVersion == 1 && (c.AdapterID == "bambu" || c.AdapterID == "orca" || c.AdapterID == "prusa") && c.Technology == "fdm" &&
 		len(c.Bed) >= 3 && c.SourceOrigin != nil && c.Exclusions != nil && c.Height != nil &&
 		c.Nozzle != nil && len(c.Fingerprint) == 64 && len(c.Reasons) == 0
 }
@@ -109,16 +109,29 @@ type value struct {
 // already-authorized documents; OS discovery and consent are separate gates.
 // Cancellation is cooperative; the caller must make its Reader's I/O cancellable.
 type Catalog struct {
-	ctx       context.Context
-	started   time.Time
-	documents map[key]document
-	files     int
-	bytes     int64
-	failed    bool
+	adapterID     string
+	parserVersion string
+	ctx           context.Context
+	started       time.Time
+	documents     map[key]document
+	files         int
+	bytes         int64
+	failed        bool
 }
 
 func NewBambu(ctx context.Context) *Catalog {
-	return &Catalog{ctx: ctx, started: time.Now(), documents: map[key]document{}}
+	return newJSONCatalog(ctx, "bambu", ParserVersion)
+}
+
+// NewOrca uses the shared bounded JSON/geometry engine, but produces its own
+// adapter identity and fingerprint. Independent fixtures, readers and application
+// conformance are required; Bambu results do not qualify an Orca installation.
+func NewOrca(ctx context.Context) *Catalog {
+	return newJSONCatalog(ctx, "orca", "orca-projection-1")
+}
+
+func newJSONCatalog(ctx context.Context, adapterID, parserVersion string) *Catalog {
+	return &Catalog{ctx: ctx, started: time.Now(), documents: map[key]document{}, adapterID: adapterID, parserVersion: parserVersion}
 }
 
 func (c *Catalog) check() error {
@@ -418,7 +431,7 @@ func (c *Catalog) Resolve(namespace string, kind Kind, name string) (Candidate, 
 	if err != nil {
 		return Candidate{}, err
 	}
-	result := Candidate{SchemaVersion: 1, AdapterID: "bambu", ParserVersion: ParserVersion,
+	result := Candidate{SchemaVersion: 1, AdapterID: c.adapterID, ParserVersion: c.parserVersion,
 		Source: Identity{Name: name, Kind: kind, ApplicationVersion: doc.source.ApplicationVersion,
 			BundleVersion: doc.source.BundleVersion}, Reasons: []Code{},
 		Provenance: Provenance{"unknown", "unknown", "unknown", "unknown"}, Technology: "unknown"}

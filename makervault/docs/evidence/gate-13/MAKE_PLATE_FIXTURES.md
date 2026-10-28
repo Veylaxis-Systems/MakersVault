@@ -45,6 +45,25 @@ properties as future re-entry requirements, not current release qualification.
 Windows/Linux discovery and native Windows/lifecycle checks remain required;
 existing Mac file-open and planned browser Make Plate scope are unchanged.
 
+## October 28 adapter continuation
+
+The historical observations below are not current implementation status. Bambu,
+Orca and Prusa now have independent source projections, authored fixtures, shared
+API golden encodings and scoped-persistence tests. Read-only Orca/Prusa discovery
+requires explicit vendor selection and uses the existing held-handle boundary and
+isolated private worker. Native Windows synthetic tests pass without real profiles,
+UI, installation or slicer launch; the token is administrator-enabled, not non-admin
+qualification. See the [source-bound adapter evidence](make-plate-adapters-20261028.json).
+
+Seven public vendor files from the immutable revisions below were downloaded to
+private verification storage, not added to the repository or executed. The separately
+tagged test verifies every file's SHA-256 before parsing. Bambu and Orca P1S chains
+each produce 256×256×250 mm, 0.4 mm nozzle and 18×28 mm exclusion; Prusa's complete
+vendor bundle resolves `Original Prusa MK4S 0.4 nozzle` to 250×210×220 mm and 0.4 mm.
+These are observed source-format results, not installed-slicer/version support.
+Prusa ordered inheritance and flat user loading also have independent authored
+tests. Saved user files never inherit guessed slicer defaults.
+
 ## Named public source targets reviewed
 
 **MP-1b-3 update:** [Manifest-index results](MAKE_PLATE_MP1B3_RESULTS.md) add synthetic
@@ -167,8 +186,9 @@ settings in either vendor's raw file as part of the normalized payload.
 
 Prusa's [bundled profile source](https://raw.githubusercontent.com/prusa3d/PrusaSlicer/b028299c770b8380ee81c921a2867d522f288123/resources/profiles/PrusaResearch.ini)
 contains `bed_shape`, `max_print_height`, nozzle variants and multiple-parent MK4S
-presets. Full precedence/resolution is **not tested**; no final normalized MK4S
-snapshot is asserted here. Mutable profile updates can differ from bundled files,
+presets. At the original inventory checkpoint, precedence/resolution was untested;
+the October 28 continuation above now records the specific tested projection.
+Mutable profile updates can differ from bundled files,
 so an installed slicer version alone will not identify its actual preset data.
 
 The public pages/raw tag sources above were inspected with browsing; commit identities
@@ -181,15 +201,15 @@ not a durable byte-hashed capture or proof of an installed binary's contents.
 | ID | Cases | Required result | Current state |
 |---|---|---|---|
 | PF01 | Bambu child/inherited bed/height, variant nozzle, user override | Exact allowed normalized fields and field provenance, no raw settings | MP-1a synthetic projection passes; persisted user overrides and installed profiles pending |
-| PF02 | Orca equivalents, changed/missing/renamed parent | Independent expected values or explicit unsupported state | PLANNED |
-| PF03 | Prusa INI/multiple parents/hidden sections/user preset | Prove actual precedence; do not select hidden template as a user printer | PLANNED |
+| PF02 | Orca equivalents, changed/missing/renamed parent | Independent expected values or explicit unsupported state | Authored and pinned-public projection checks pass; installed conformance and end-to-end consent remain open |
+| PF03 | Prusa INI/multiple parents/hidden sections/user preset | Prove actual precedence; do not select hidden template as a user printer | Ordered parents, hidden sections and flat-user semantics pass authored tests; pinned full-bundle MK4S projection passes; installed conformance remains open |
 | PF04 | Centered/circular/concave beds, holes/exclusions, degenerate polygon | Preserve coordinate transform; no rectangle substitution or guessed geometry | MP-1a simple polygon/rectangle projections pass; solver/other adapter cases pending |
 | PF05 | NaN/infinity/overflow, missing nozzle/height, unsupported multi-tool/belt/resin | Reject or mark incomplete; never silently choose a different machine | MP-1a synthetic rejection/completeness cases pass |
 | PF06 | Cycles, ambiguous IDs, deep/large input, traversal, symlink/reparse escape, include URL | Bounded error/cancellation without external read or network request | Pure/Linux file controls plus self-worker timeout/cancel/overflow checks pass. Windows implemented/compiled, not native-tested; Windows/Linux discovery and lifecycle/startup pending. Mac-local preset import owner-deferred from v5.1, not qualified |
 | PF07 | Fake credentials, private paths, scripts, unknown wire fields | Local reader drops nonallowlisted settings; server rejects extra fields; logs stay redacted | Projection and private worker filtering/framing/redacted errors pass; private IPC is not consent or the pending server wire/auth validator |
-| PF08 | Claim/replay/race/expiry/revocation/wrong principal, idempotent retry | No unauthorized staging or persistent mutation | PLANNED |
-| PF09 | Refresh while recipe pinned, override conflict, concurrent commit | Old snapshot unchanged; review/version conflict explicit | PLANNED |
-| PF10 | Portable v1/v2 and raw upgrade/restore/rollback, corrupt snapshot/FK/tombstone | Whole logical graph preserved or fail closed; pending authority invalidated | PLANNED |
+| PF08 | Claim/replay/race/expiry/revocation/wrong principal, idempotent retry | No unauthorized staging or persistent mutation | MP-1c API controls pass; authenticated bridge/browser integration remains open |
+| PF09 | Refresh while recipe pinned, override conflict, concurrent commit | Old snapshot unchanged; review/version conflict explicit | Immutable preset refresh, separate overrides and stale commit tests pass; recipe pinning awaits MP-2 |
+| PF10 | Portable v1/v2 and raw upgrade/restore/rollback, corrupt snapshot/FK/tombstone | Whole logical graph preserved or fail closed; pending authority invalidated | Schema-18 preset/portable-v2/raw-contract-7 lifecycle and corruption tests pass; recipe graph awaits MP-2–MP-4 |
 
 MP-2/MP-3 add original STL fixtures, golden instance transforms, invalid/missing
 source controls, separate object/dimension/placement checks in each named slicer,

@@ -60,6 +60,13 @@ func fileName(name string) bool {
 	return componentName(name) && strings.EqualFold(filepath.Ext(name), ".json")
 }
 
+// Both supported profile formats use the same confined regular-file boundary.
+// Adapter entry points still choose the exact extension and source directory;
+// this does not let JSON discovery read arbitrary INI/configuration files.
+func profileFileName(name string) bool {
+	return componentName(name) && (strings.EqualFold(filepath.Ext(name), ".json") || strings.EqualFold(filepath.Ext(name), ".ini"))
+}
+
 func componentName(name string) bool {
 	if len(name) == 0 || len(name) > 255 || !safeText(name) ||
 		strings.ContainsAny(name, `/\:<>"|?*`) || strings.TrimSpace(name) != name ||
@@ -120,6 +127,13 @@ func ListJSON(ctx context.Context, root string) ([]string, error) {
 // The caller owns the held directory and shared deadline. A reduced allowance
 // lets a location scan count its manifest entries and user listing together.
 func listJSON(ctx context.Context, dir *directory, allowance int) ([]string, error) {
+	return listExtension(ctx, dir, allowance, ".json")
+}
+
+func listExtension(ctx context.Context, dir *directory, allowance int, extension string) ([]string, error) {
+	if extension != ".json" && extension != ".ini" {
+		return nil, Code("source_selection_invalid")
+	}
 	before, err := dir.file.Stat()
 	if err != nil {
 		return nil, Code("source_unavailable")
@@ -138,10 +152,10 @@ func listJSON(ctx context.Context, dir *directory, allowance int) ([]string, err
 				return nil, Code("source_entry_limit_exceeded")
 			}
 			name := entry.Name()
-			if !strings.EqualFold(filepath.Ext(name), ".json") {
+			if !strings.EqualFold(filepath.Ext(name), extension) {
 				continue
 			}
-			if !fileName(name) {
+			if !profileFileName(name) {
 				return nil, Code("source_path_invalid")
 			}
 			folded := foldName(name)

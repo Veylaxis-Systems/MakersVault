@@ -299,3 +299,28 @@ OrcaSlicer and PrusaSlicer) as required for v5.1. No Bambu-only scope reduction 
 accepted. MP-2–MP-4 and final security/artifact qualification remain open. The
 reserved contributor task remains untouched; start the separate local UI-review
 container only after the requested implementation is complete.
+
+### Power-loss recovery
+
+After the reported outage, `HEAD` was unreadable because 52 loose Git objects
+were zero bytes: 36 blobs, 15 trees and the newest commit. A private archive of
+`.git`, indexed files and nonignored working files was created and read-verified
+before repair. The intact working files and index reconstructed all 52 objects
+with their **original hashes**, including `df10cde0e0d063f5b85a17f361760b8ed6b0fdec`.
+Only those empty object files were replaced; their originals remain quarantined
+beside the backup. No branch reset, index change, history rewrite, source overwrite,
+fetch or push occurred. `git fsck --full --no-dangling` passes. The owner's ROADMAP
+edit and untracked Desktop Architecture document remain unchanged. This restores
+the persistence checkpoint; it does not close any remaining release gate.
+
+### Independent preset adapters
+
+The continuation adds Orca JSON and separate Prusa INI projections, explicit-vendor
+read-only discovery and bounded private-worker operations. Shared API goldens and
+51 focused API tests pass for all three adapters; Go race/vet and six-platform
+builds pass. The updated five-package Windows fixture run passes 179 top-level
+entries, with matching local/remote executable hashes. No native UI, real profiles
+or slicer launch occurred; the administrator-enabled token limitation remains.
+SHA-bound public vendor profile projections pass independently for Bambu, Orca and
+Prusa. This does not qualify installed applications or activate user-facing import.
+See [adapter evidence](evidence/gate-13/make-plate-adapters-20261028.json).

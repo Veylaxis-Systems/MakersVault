@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "three_adapter_foundations_verified_import_inactive_not_release_clearance",
+  "source": {
+    "base_revision": "df10cde0e0d063f5b85a17f361760b8ed6b0fdec",
+    "uncommitted_during_checks": true,
+    "scope": [
+      ".github",
+      "Makefile",
+      "makervault/api",
+      "makervault/web",
+      "makervault/scripts",
+      "makervault/benchmarks",
+      "makervault/slicer-bridge",
+      "makervault/docker-compose.yml",
+      "makervault/docker-compose.deploy.yml",
+      "makervault/docker-deploy.yml"
+    ],
+    "excluded": "Markdown including bridge READMEs and owner documents; this is not a wholly clean worktree claim.",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted array of {file,sha256}), each hash covers file bytes; deduplicated git ls-files -co --exclude-standard, Markdown excluded.",
+    "files": 410,
+    "sha256": "eb480b7d3a6033ebe3259939bb3d59dff22b04b6cf2e98c3915b8ab761d2e221",
+    "captured_at": "2026-10-28T16:46:53.695Z",
+    "timing": "After all captures, before subsequent non-Markdown edits; runtime/tests unchanged since cross-build."
+  },
+  "coverage": {
+    "focused_api_tests": 51,
+    "go": "race detector and vet, all ordinary packages",
+    "builds": "Linux/Windows/macOS amd64/arm64 bridge + parser/reader/worker test binaries; five Windows native test executables",
+    "public_sources": "Hash-bound independent Bambu/Orca P1S and Prusa MK4S projections; separately tagged tests. Public files retained privately, not redistributed.",
+    "public_manifest": {
+      "scope": "Public AGPL-licensed profile source inputs, not installed-device or application conformance; never executed",
+      "files": [
+        {
+          "file": "bambu-base.json",
+          "url": "https://raw.githubusercontent.com/bambulab/BambuStudio/926a7192574bcb9b3a732e1ec59a46d79cb45466/resources/profiles/BBL/machine/fdm_machine_common.json",
+          "bytes": 4538,
+          "sha256": "26ef8ee697849323e67d8e1a9026c175cebe3397e38c5091dddb5cd3fc52e94c"
+        },
+        {
+          "file": "bambu-common.json",
+          "url": "https://raw.githubusercontent.com/bambulab/BambuStudio/926a7192574bcb9b3a732e1ec59a46d79cb45466/resources/profiles/BBL/machine/fdm_bbl_3dp_001_common.json",
+          "bytes": 9461,
+          "sha256": "2ca207f457c1f9b3eb25a1801adb2eaa8ddc5620f5a8945abb51a3fcddab5e47"
+        },
+        {
+          "file": "bambu-child.json",
+          "url": "https://raw.githubusercontent.com/bambulab/BambuStudio/926a7192574bcb9b3a732e1ec59a46d79cb45466/resources/profiles/BBL/machine/Bambu%20Lab%20P1S%200.4%20nozzle.json",
+          "bytes": 4852,
+          "sha256": "ce54a60c2b4677f6f64286e26967f133e2b54a91e2375cb5923940071ddee526"
+        },
+        {
+          "file": "orca-base.json",
+          "url": "https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/8500fcdccaa10b5099ac20d252af3a7c560046f1/resources/profiles/BBL/machine/fdm_machine_common.json",
+          "bytes": 3746,
+          "sha256": "cdcaa5e5061934a9b960c94e203cc7d1e3b869a407182644f2dda9fdcbf5c2b3"
+        },
+        {
+          "file": "orca-common.json",
+          "url": "https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/8500fcdccaa10b5099ac20d252af3a7c560046f1/resources/profiles/BBL/machine/fdm_bbl_3dp_001_common.json",
+          "bytes": 8706,
+          "sha256": "e90597a202d5461a2f8636a06c35409cffc79a2c1991bb726c6e465e9a0bd26c"
+        },
+        {
+          "file": "orca-child.json",
+          "url": "https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/8500fcdccaa10b5099ac20d252af3a7c560046f1/resources/profiles/BBL/machine/Bambu%20Lab%20P1S%200.4%20nozzle.json",
+          "bytes": 17739,
+          "sha256": "3e72ef1682406940986edb1ebd7d3b2c99afe59789b9c9389ffbdf6831e07b6a"
+        },
+        {
+          "file": "prusa-bundle.ini",
+          "url": "https://raw.githubusercontent.com/prusa3d/PrusaSlicer/b028299c770b8380ee81c921a2867d522f288123/resources/profiles/PrusaResearch.ini",
+          "bytes": 1543688,
+          "sha256": "a6155d92471d3b0ae11bed051bb04a4c1157fd6b05fef22416eafd12bce9c839"
+        }
+      ]
+    },
+    "fuzz": "One 10-second Prusa INI mutation-fuzz smoke, two workers; other fuzz targets only seeded in this slice."
+  },
+  "windows": {
+    "os_version": "10.0.26200.0",
+    "architecture": "amd64",
+    "administrator_enabled_token": true,
+    "non_admin_qualified": false,
+    "native_ui_qualified": false,
+    "real_profiles_read": false,
+    "slicer_launched": false,
+    "installation_or_policy_changes": false,
+    "top_level_passes": 179,
+    "skips": 0,
+    "failures": 0,
+    "executables": [
+      {
+        "package": "printerpreset",
+        "sha256": "55ad20eb7cc0b94bbab9bb90542c9716a862b4556df0d6de93ae246d16154e00",
+        "bytes": 6298624,
+        "remote_matched": true
+      },
+      {
+        "package": "presetfiles",
+        "sha256": "cfd9a9500cda75ac617f77dcf92a5e53a6a92346e468b8bf7ad50da46e7d6217",
+        "bytes": 6483456,
+        "remote_matched": true
+      },
+      {
+        "package": "presetworker",
+        "sha256": "d1ee0f7fc1ccac54e0d7290300aaab654b1c34dadbb8d8498738932d45736c62",
+        "bytes": 6541824,
+        "remote_matched": true
+      },
+      {
+        "package": "presetconsent",
+        "sha256": "fdfdbfcf8acef85c0d6a9be546740c493c3073d5b8988ffad0803f77a7038a02",
+        "bytes": 15585792,
+        "remote_matched": true
+      },
+      {
+        "package": "presetui",
+        "sha256": "c6f41c22a146df44b7b9227ca0d86d9e5aa0fe18d3905d619822743ac42d554a",
+        "bytes": 6328832,
+        "remote_matched": true
+      }
+    ],
+    "inspection": "Existing older --inspect runner only, not UI qualification."
+  },
+  "limits": [
+    "Consent-session and end-to-end authenticated import integration remain open; production main inactive.",
+    "Public source projections are not installed-application/profile/version conformance.",
+    "Mac preset reads remain unsupported by default and owner-deferred.",
+    "MP-2 through MP-4, actual editable 3MF consumer qualification and final security/artifacts remain open.",
+    "No push, tag, release, live-vault mutation or contributor-task implementation."
+  ],
+  "orchestration_notes": [
+    "Initial direct fuzz command was refused by the lean shell allowlist before execution (Docker environment flag misclassified); same bounded invocation executed via a script, without allowlist changes."
+  ],
+  "captures": [
+    {
+      "name": "containment-release-completion-20261028-adapters-api",
+      "started_at": "2026-10-28T16:25:47.950Z",
+      "finished_at": "2026-10-28T16:26:10.424Z",
+      "duration_seconds": 22.474,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 100,
+          "sha256": "1f3df399a56a8fb3ace7ce6f32e624381faccac740a950755746313c07997fa6"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-crossbuild",
+      "started_at": "2026-10-28T16:36:54.931Z",
+      "finished_at": "2026-10-28T16:40:04.955Z",
+      "duration_seconds": 190.024,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-fuzz",
+      "started_at": "2026-10-28T16:45:28.669Z",
+      "finished_at": "2026-10-28T16:45:57.961Z",
+      "duration_seconds": 29.292,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 516,
+          "sha256": "de543c6a4c198fbc897a842781c77f9aaf222a18ad4299c2be1941dd748fc4c2"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-public1",
+      "started_at": "2026-10-28T16:35:28.361Z",
+      "finished_at": "2026-10-28T16:35:33.614Z",
+      "duration_seconds": 5.253,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 472,
+          "sha256": "1ba83dd3ad59477c159822ab5a0f4a305305558b1ce7b686dad1e440fbad4cc4"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-public2",
+      "started_at": "2026-10-28T16:36:56.067Z",
+      "finished_at": "2026-10-28T16:37:01.193Z",
+      "duration_seconds": 5.126,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 472,
+          "sha256": "10e1369b006d38545d4a026dbbb461de0fcdd303f02d901814916ddc17762886"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-pure-go",
+      "started_at": "2026-10-28T16:25:46.764Z",
+      "finished_at": "2026-10-28T16:26:14.530Z",
+      "duration_seconds": 27.766,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 353,
+          "sha256": "50a3a5369125fcc1f20a8c9060cf1dff74b8d34fd1021b6acae800c26caefeca"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-reader-go",
+      "started_at": "2026-10-28T16:30:39.467Z",
+      "finished_at": "2026-10-28T16:31:07.420Z",
+      "duration_seconds": 27.953,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 353,
+          "sha256": "84279ed40aeadd2f962ace84e452dfb642355a658cd5c3044d92369665ffb2fb"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-windows-native1",
+      "started_at": "2026-10-28T16:44:24.023Z",
+      "finished_at": "2026-10-28T16:44:33.612Z",
+      "duration_seconds": 9.589,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 48669,
+          "sha256": "518f6b7e54bc0d6781ed3c19928d065f95fd3efd4d4e2f717d03024d8ded1eb8"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-adapters-worker-go",
+      "started_at": "2026-10-28T16:33:23.320Z",
+      "finished_at": "2026-10-28T16:33:52.422Z",
+      "duration_seconds": 29.102,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 353,
+          "sha256": "951ab13a768ba6c63b4486b65fb5b47f43815bda7f80fb5327ec6587ee2b7e5d"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

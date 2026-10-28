@@ -26,6 +26,16 @@ this is **not non-admin qualification**. No UI, real profiles, slicer launch,
 installation or policy changes occurred. Native UI/application/version properties
 remain unobserved. MP-1 stays open and production import dispatch stays inactive.
 
+**Three-adapter continuation, October 28:** independent Orca JSON and Prusa INI
+projections, explicit-vendor read-only discovery and private-worker operations now
+join Bambu. All three have shared API/bridge golden fixtures and persistence tests.
+Race/vet, six-target cross-builds and 179 native Windows synthetic top-level entries
+pass. SHA-bound pinned public profiles also project successfully for each adapter;
+this is source-format evidence, not installed-application qualification. No real
+profiles or native UI were accessed. Local consent integration, authenticated
+end-to-end import and the rest of Make Plate remain open and inactive. See the
+[adapter evidence](evidence/gate-13/make-plate-adapters-20261028.json).
+
 **Decision date:** 2026-09-12. **Entry:** `4858147` (schema 17).
 **Status:** MP-0 and [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md) accepted
 2026-09-12. MP-1 is in progress: Bambu projection, Linux file access and the
