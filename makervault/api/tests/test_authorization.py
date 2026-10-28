@@ -147,6 +147,7 @@ def test_route_inventory_covers_every_role_decision_and_explicit_scoped_routes()
         ("POST", "/login"),
         ("POST", "/login/passkey"),
         ("GET", "/handoff/redeem"),
+        ("GET", "/plates/handoff/redeem"),
         ("POST", "/preset-imports/{request_id}/claim"),
         ("GET", "/preset-imports/{request_id}/bridge-status"),
         ("POST", "/preset-imports/{request_id}/submit"),

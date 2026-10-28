@@ -1,0 +1,2163 @@
+{
+  "schema_version": 1,
+  "checkpoint": "MP-3 exact generated-plate grant, browser selection and bounded verified bridge download; not native slicer launch or final release",
+  "date": "2026-10-28",
+  "source": {
+    "revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+    "captured_at": "2026-10-28T22:30:27.370Z",
+    "sha256": "53984971b4b7e5aa4df88a69df38d58d110fb5bbcdc1cc32b502911bb060101e",
+    "files": [
+      {
+        "path": "makervault/api/.dockerignore",
+        "sha256": "f80cbf500a65e2629bb6fa3295fe04a03fde8252405b0139e097abd72c14d598"
+      },
+      {
+        "path": "makervault/api/Dockerfile",
+        "sha256": "812343c95340f488c40682bc073282dc6ebe452264173d61537c9b295b1a14d8"
+      },
+      {
+        "path": "makervault/api/account_service.py",
+        "sha256": "1192275c979bc90bb08c5aaa97ec6d4394c199771179242ab9e58556a1b797d7"
+      },
+      {
+        "path": "makervault/api/archive_limits.py",
+        "sha256": "3e97d8edfee225e853be17e7c954de7037a4e783c1d3c2e537cc141bf1302044"
+      },
+      {
+        "path": "makervault/api/asset_file_service.py",
+        "sha256": "2bec1a8348dec28c067f7723815b8586bec56227993fa85cf6fc16f0f36546e8"
+      },
+      {
+        "path": "makervault/api/asset_service.py",
+        "sha256": "24824fa4b80aec0417c922f983e8eeb8b2f23b9d93404fd94ac300df366dad8a"
+      },
+      {
+        "path": "makervault/api/audit_middleware.py",
+        "sha256": "3aad3bb5dea21649c6ca9eaefe0d5246aa426954f90b413211da1840d1776fd3"
+      },
+      {
+        "path": "makervault/api/audit_service.py",
+        "sha256": "1beed54d8fe9d259c560487094d684516424354546b08c7c9fa2dab6194db9a0"
+      },
+      {
+        "path": "makervault/api/auth.py",
+        "sha256": "24c1d6354fcb2db154f12039e0edac2fe1c7b618d706356ba9094cc9bb6f842b"
+      },
+      {
+        "path": "makervault/api/authorization.py",
+        "sha256": "3b6346790427aee1c1a43b8557a7da96b047326cfeb5b88337974fd78b568bbb"
+      },
+      {
+        "path": "makervault/api/config.py",
+        "sha256": "92e905b8aad8e09eb6d88e27bb42e787ea001b3f6ef7534d74923a513d07f461"
+      },
+      {
+        "path": "makervault/api/content_identity.py",
+        "sha256": "169ae7f2dffba097cf31b2a1595948f5bf377e2036616f70273689ffabe4063e"
+      },
+      {
+        "path": "makervault/api/content_store.py",
+        "sha256": "41b7123479db5542f6b66d73aa7f69b3526ce06d27c339dc8ce1aab82ee27cc3"
+      },
+      {
+        "path": "makervault/api/db.py",
+        "sha256": "7f4aacc3f90787b913fbdd00d8cab9044b8577913f9c39834bb2aa7732e60e1c"
+      },
+      {
+        "path": "makervault/api/docker-entrypoint.sh",
+        "sha256": "559958686053ad26b8e09860bfec534042eddc309cc22ff43b2e88d847378726"
+      },
+      {
+        "path": "makervault/api/file_utils.py",
+        "sha256": "9692952be4210bea5478e3ad4b12b802636130921d365a02fc35a3a63a8b86f7"
+      },
+      {
+        "path": "makervault/api/folder_service.py",
+        "sha256": "f7f77ba3c34bce51668b9a444157d83111dea125697ebfcf0214c1823f96303b"
+      },
+      {
+        "path": "makervault/api/http_security.py",
+        "sha256": "7f961d7d804916c0169bf3213b2d63683b0bff0a8ecbfc41af9fd340fba1e033"
+      },
+      {
+        "path": "makervault/api/identity_service.py",
+        "sha256": "42e115fc8e8d2910aa136a68b3d78960e8c0f02b521ef56a856cf9e670a97158"
+      },
+      {
+        "path": "makervault/api/import_resolvers.py",
+        "sha256": "3c2dcfd21d220b74c3eebe72b957ab483b18c8a610ff90c9748ba4c446d55454"
+      },
+      {
+        "path": "makervault/api/import_service.py",
+        "sha256": "2d24d39a9a3d79216d7652fa882294935ed8c262a24759abc68ba51b5852d564"
+      },
+      {
+        "path": "makervault/api/login_security.py",
+        "sha256": "14207335e547f6d432b2cf425cd47ca6e64b8d824388ec8f5fe095ca7e524dad"
+      },
+      {
+        "path": "makervault/api/machine_context_service.py",
+        "sha256": "4d564c2a6605cd197fb864be50c10ccaad1e9a243c151abdcb142f1c5de17a1e"
+      },
+      {
+        "path": "makervault/api/machine_service.py",
+        "sha256": "1f2a977b1ca5143968bcfd3f9535f67f1e15e71d58d7d01eb9a6b0fec62224f6"
+      },
+      {
+        "path": "makervault/api/main.py",
+        "sha256": "861d87b5749cff364babcf6873d2a0f24ef656f749b8fe103960e8b508c6dbe2"
+      },
+      {
+        "path": "makervault/api/migrations.py",
+        "sha256": "c0a77b486b4c4ff41d7db58217f050ad5c4038f4f28510a4e50b793dd1d1b44f"
+      },
+      {
+        "path": "makervault/api/models.py",
+        "sha256": "f2a663c969da35c78b61b0499552439a176a9de9bb78bdbbb71b83510431b387"
+      },
+      {
+        "path": "makervault/api/mount_import.py",
+        "sha256": "3e51db4e68db9015dd1e981d199be698ad49d2870f379b67e87b574e05575d13"
+      },
+      {
+        "path": "makervault/api/mvault_export.py",
+        "sha256": "46657ac65ff7ebfd300b06cd6d41c5bdce14f2355f32b06eaff273d244ca07b2"
+      },
+      {
+        "path": "makervault/api/mvault_import.py",
+        "sha256": "a199a8559e79ed21eab5a72496d9a63ff1580110e252581780f09ca5f116ea1f"
+      },
+      {
+        "path": "makervault/api/mvault_verify.py",
+        "sha256": "abd9959d92555c4a36b6e9765055883916500dc0e6ef35285c694409809f8836"
+      },
+      {
+        "path": "makervault/api/native-packages.lock",
+        "sha256": "117da93027adf13a71a1b5f2651548515901e475d258c407ae612993c6a660c3"
+      },
+      {
+        "path": "makervault/api/offline_recovery.py",
+        "sha256": "00c222bb2d86d82130f9c0ec0e13f1ca2be7527d19d4653a2906d8d0926d10ea"
+      },
+      {
+        "path": "makervault/api/passkey_config.py",
+        "sha256": "65910a416f65c495229dff92fdd17853bf9510f2a751fb2d11f26cbc9951074b"
+      },
+      {
+        "path": "makervault/api/passkey_service.py",
+        "sha256": "02d409e3c997cfdf3c876c1aefd0095e38feee5e3445b20b1c7d8212c492319f"
+      },
+      {
+        "path": "makervault/api/plate_contract.py",
+        "sha256": "8ecf849b6c851b25a36e4fa95c387342a106f2d145f52c6c2531ab7523c2967c"
+      },
+      {
+        "path": "makervault/api/plate_export.py",
+        "sha256": "d3927ffa84ec6710674bc0abbd80c7393d6535b38ed7aa96e39ae5c997978372"
+      },
+      {
+        "path": "makervault/api/plate_export_service.py",
+        "sha256": "5e595e424a677a2ccab479930c9b0586a3330054c284c96d9fc3a7a58b08c8df"
+      },
+      {
+        "path": "makervault/api/plate_export_supervisor.py",
+        "sha256": "2447522e015e27efaed3182186cceedf5f6e3380dd323a7f2741bc20f898bc1e"
+      },
+      {
+        "path": "makervault/api/plate_export_worker.py",
+        "sha256": "87638aa9e2c997f9339163b3a0e68f16cac72dc0bd0348e6a06a44eea85303c7"
+      },
+      {
+        "path": "makervault/api/plate_geometry.py",
+        "sha256": "4c8e8d979d77424f3fa6f7af52f52731830b9a9ca281acc13689d2b1dd768a71"
+      },
+      {
+        "path": "makervault/api/plate_handoff.py",
+        "sha256": "df6e68ffc357807666d7c272d55a554634859ab96789c93bf533800e2be48702"
+      },
+      {
+        "path": "makervault/api/plate_jobs.py",
+        "sha256": "fa702270232b686b58c865826c8e3ecc00e838de319849292df1f04c881d45df"
+      },
+      {
+        "path": "makervault/api/plate_records.py",
+        "sha256": "85961075abd9c6ac910d9a1e07b634dd7161b03fd575830fcbd9f74d459841c1"
+      },
+      {
+        "path": "makervault/api/plate_recovery.py",
+        "sha256": "3a960112a4be2cd6c114887f3fd47761f23ead135f6b250bb53ebcfe20048848"
+      },
+      {
+        "path": "makervault/api/plate_routes.py",
+        "sha256": "aa42b338844c3f6f3d4f8643a68de6dfd40320e5fd5c613afeb6816732ba1f53"
+      },
+      {
+        "path": "makervault/api/plate_service.py",
+        "sha256": "aaee5dfd596f1ff3e057dc840b247b1cf6f8881898dc4c4597ebd92155336a68"
+      },
+      {
+        "path": "makervault/api/plate_sources.py",
+        "sha256": "d70a0f5dbb709ae8a205d82af11d3f39ea678cc635e6c7ef99e7fbcd125f600d"
+      },
+      {
+        "path": "makervault/api/plate_supervisor.py",
+        "sha256": "acb50fe128e807f8c603cdcda00ac13ad915ac5b2477805a3ebd380345e717e1"
+      },
+      {
+        "path": "makervault/api/plate_worker.py",
+        "sha256": "cada07bf42c117b3444ffa1159b3d85baa03920b29d6862a38e8e3913ea2245e"
+      },
+      {
+        "path": "makervault/api/prepared_print.py",
+        "sha256": "f04422b21871df1c191f68c687fa2e077958b31fc89773b7cb2de0b9acb5d309"
+      },
+      {
+        "path": "makervault/api/preset_contract.py",
+        "sha256": "bc2d853da2e0c0f82b4adf4bdd33b07316a5550aaee400acb0edb9354431199d"
+      },
+      {
+        "path": "makervault/api/preset_recovery.py",
+        "sha256": "c8f5a34f687328e4043b084a9c65d082bca3648684eeafe7c9543a07f1ad9069"
+      },
+      {
+        "path": "makervault/api/preset_routes.py",
+        "sha256": "b997cfd7d5319e6130c4548ad0e762ca70e96d8ed95136a6d052941fea1f1be5"
+      },
+      {
+        "path": "makervault/api/preset_service.py",
+        "sha256": "2fe7cba016d60af5141adb9d518d2c5731a7965e4be3ed748ec2eec1f66b82a2"
+      },
+      {
+        "path": "makervault/api/preview_policy.py",
+        "sha256": "28cefd762911deffb8f88c12f2606c8d6437fa9033f0194de781042892e091cb"
+      },
+      {
+        "path": "makervault/api/project_export.py",
+        "sha256": "e0e0278359c1da4e1be08b7354d375c30981cf359d7c0ce116ed4bd8b376559d"
+      },
+      {
+        "path": "makervault/api/project_service.py",
+        "sha256": "7d3b59f9c220d042fee3187deee15cf9dbbd1a8b0260d68008e07e273c24f5b0"
+      },
+      {
+        "path": "makervault/api/pytest.ini",
+        "sha256": "c809c969ec7e11b9ff37784e9c6fcc0b7c5148d168e18b05aed797e03fbd6ead"
+      },
+      {
+        "path": "makervault/api/recovery.py",
+        "sha256": "a7d5d7b79e9d1d0969f7a604f180d971fc6bb228b2c0ec76b2407a855555d4f7"
+      },
+      {
+        "path": "makervault/api/recovery_marker_service.py",
+        "sha256": "da5fcec3334a058efaeb3ff3513b881bb471cc1df27f5fbae39f851bb3c6ab4d"
+      },
+      {
+        "path": "makervault/api/recovery_mutation.py",
+        "sha256": "5f95434c28b345a28a5cadd348590633cd47ff00cb56a820d98bc5c775ef9bc6"
+      },
+      {
+        "path": "makervault/api/relationship_service.py",
+        "sha256": "79f7af6ac03dae9b851593afc1b679ead1c7efaefeee99a197fb9677cc3334bf"
+      },
+      {
+        "path": "makervault/api/requirements-build.lock",
+        "sha256": "44edd4d33957642b02f57e75e1c860cb30ac3e453e7de67ba4a77bf3a7ebcab8"
+      },
+      {
+        "path": "makervault/api/requirements-dev.lock",
+        "sha256": "54d242403e0ad9870b855a23cb03da7ce6059cd78985a3d0b2f771c5209514f5"
+      },
+      {
+        "path": "makervault/api/requirements-dev.txt",
+        "sha256": "1f00655ad3362848611d86c083c695a92d9e172fc0d1e8b6a5ebdbf935dc52ca"
+      },
+      {
+        "path": "makervault/api/requirements.lock",
+        "sha256": "573a7f8b64c9e4bbd91c45d60168e23543aa84b54774db09f0a37cc32b3ffa1b"
+      },
+      {
+        "path": "makervault/api/requirements.txt",
+        "sha256": "33beda9b12cc86ffdaf95607bc1eea5fc61d2be881288ee5f374c76c6b5c226d"
+      },
+      {
+        "path": "makervault/api/resource_limits.py",
+        "sha256": "d3b4702701e4602e578fe1ff856f7adc3183ccec7324b22bc97387e3abbe474b"
+      },
+      {
+        "path": "makervault/api/revision_export.py",
+        "sha256": "b3ffa190f0d1feccd08fa63286318a32661a2c3a15314bf06b53d0dffd8650f8"
+      },
+      {
+        "path": "makervault/api/revision_service.py",
+        "sha256": "ba675ac121d2772c7acfe13172468920968e486a0f7e3feee06bea8a2e9703bd"
+      },
+      {
+        "path": "makervault/api/revision_workflow.py",
+        "sha256": "4142b728df0e95cead9fe874a4534305518b092b8bda5fc92039d8ea0415704b"
+      },
+      {
+        "path": "makervault/api/safe_http.py",
+        "sha256": "35bc13c902792639a6fd20d561a1e16dc34259876579f00af7e231c6c00eae39"
+      },
+      {
+        "path": "makervault/api/schemas.py",
+        "sha256": "5526a9d7bfcea423aa3239419d242352b171e8d3b544d6888737d96de3604cfa"
+      },
+      {
+        "path": "makervault/api/security_config.py",
+        "sha256": "838a98bb3d029f4952f9636a29f2457c27a5c03518dcb1a7b358760b59bdb583"
+      },
+      {
+        "path": "makervault/api/session_service.py",
+        "sha256": "f393833b69490c8dc2a3d24d5701eff2c70b1603649c68179ca333d11b3ba2b7"
+      },
+      {
+        "path": "makervault/api/settings_service.py",
+        "sha256": "93bec22bd0fe12434e4cfa9e66a9e8bdf4763fd5a4d9216f32042a3ec2788eda"
+      },
+      {
+        "path": "makervault/api/tests/conftest.py",
+        "sha256": "b397b031587a17eb923bd26148593d4d6b7da4950c1562cbcd3d66aecf22fe75"
+      },
+      {
+        "path": "makervault/api/tests/fixtures/preset-bambu-v1.json",
+        "sha256": "19289276267bd735a95fb7ac8fbaa3b801c12a54fe5198047b67bc464512852d"
+      },
+      {
+        "path": "makervault/api/tests/fixtures/preset-orca-v1.json",
+        "sha256": "f921810e0835dc2f5e7a7820898b6bf96047a689e96e3b7a85af4b74c770c028"
+      },
+      {
+        "path": "makervault/api/tests/fixtures/preset-prusa-v1.json",
+        "sha256": "25473d13d5f43d5865035ee133b006b2316fffc9a631a6f04deaf6f4a1d268b5"
+      },
+      {
+        "path": "makervault/api/tests/gate10_portable_scale_drill.py",
+        "sha256": "7dbcadcf78c3a67bae9ce7992ccebc7840b44124e0a201d49a35d67e5ea8ab8b"
+      },
+      {
+        "path": "makervault/api/tests/gate11_password_benchmark.py",
+        "sha256": "22fa23deaf3f8897ecc4501558ffc83eb88c2a23b13adc6f8c19f597550f18dd"
+      },
+      {
+        "path": "makervault/api/tests/gate13_fixture.py",
+        "sha256": "99a11bcb36f8701d81e769a94dcc99570c63324efaba6567e8525bb560983718"
+      },
+      {
+        "path": "makervault/api/tests/gate5_api_verify.py",
+        "sha256": "d9fe06491681fe60dce5c9344f0c311adc1ed09f683dd61af065180bc8aeeed3"
+      },
+      {
+        "path": "makervault/api/tests/gate5_fixture.py",
+        "sha256": "0dd47b425a87c3ee2cc7e34bf6638bb09a9a5d9be2038b03c919d665dcfa2cb0"
+      },
+      {
+        "path": "makervault/api/tests/gate_make_plate_transfer.py",
+        "sha256": "a24898b9fbb5a2db4f2ecd890d3c2d479e724f475774ed4f5cdab85d611de322"
+      },
+      {
+        "path": "makervault/api/tests/gate_plate_editor.py",
+        "sha256": "3c0ef2aaaaa07facf9905721b9fca112eb23078efe82a70057c06b99f5fd48e7"
+      },
+      {
+        "path": "makervault/api/tests/gate_plate_export_fixtures.py",
+        "sha256": "f8c64819f3db7937983057abb4452614c956a34daac78ec09341af6bafc824f1"
+      },
+      {
+        "path": "makervault/api/tests/gate_plate_handoff.py",
+        "sha256": "35244663183ffd770f04497753043a0d4ffefbbfaa1d8521c717d8d386c46e44"
+      },
+      {
+        "path": "makervault/api/tests/test_account_administration.py",
+        "sha256": "8a6ec613aff486d606a9d9c6e5e10ea619697c3f8dab856d28679637f86767a9"
+      },
+      {
+        "path": "makervault/api/tests/test_api_smoke.py",
+        "sha256": "ed5550fb95db045642c0bd2549f732bf966f46522b78ae4646b493f07ee4f86a"
+      },
+      {
+        "path": "makervault/api/tests/test_archive_compression.py",
+        "sha256": "30bc4f6f77f6a6b8b4c5c20f02fabf097f8c7c555385ab82233be62bd9776cf9"
+      },
+      {
+        "path": "makervault/api/tests/test_archive_limits.py",
+        "sha256": "a8150987978580c7048d9440b36f4ae051f02797a1b4f193cec7d9c6fe825170"
+      },
+      {
+        "path": "makervault/api/tests/test_audit.py",
+        "sha256": "0c620e8eab5860f07e1b62b600b6b6d9eb35db08d7108dc811a43e3da93dc913"
+      },
+      {
+        "path": "makervault/api/tests/test_authorization.py",
+        "sha256": "9ab8b1ebb0836b1062072fdbe1a6ec0df13ea75810b43e8c5215003df8495b6e"
+      },
+      {
+        "path": "makervault/api/tests/test_content_identity.py",
+        "sha256": "5da0fd4d40de80f4db9912fa75fcb043b64501716e6c4ffd4c645fdc1e8ad706"
+      },
+      {
+        "path": "makervault/api/tests/test_content_store.py",
+        "sha256": "cfbb09ebc7ea75d831e769c3c9523583bc000566bfabaa09d65b2dcf351ff48e"
+      },
+      {
+        "path": "makervault/api/tests/test_dependency_locks.py",
+        "sha256": "6b97add22a45f65f9e95baca42308731a21f267c0b68e22f0fafed178a7dee96"
+      },
+      {
+        "path": "makervault/api/tests/test_folder_listing.py",
+        "sha256": "7dcddc7c611a2be3e2da532fd08bd5fe3446f47c648107b72119ad5261eff018"
+      },
+      {
+        "path": "makervault/api/tests/test_gate5_fixture.py",
+        "sha256": "bbb073b57eed5de90c9e7f543e3e213800f31809078165cb6a6b7d2e04995ec0"
+      },
+      {
+        "path": "makervault/api/tests/test_handoff.py",
+        "sha256": "dd74296894e571bb3c16f3b2ab65daaedd2943e3c669a72ee73d3a2ed52000b9"
+      },
+      {
+        "path": "makervault/api/tests/test_identity.py",
+        "sha256": "a13f3768613ac7a584c0e106daf1058f32ad996839f12021b6b8700e7ad9bd98"
+      },
+      {
+        "path": "makervault/api/tests/test_login_security.py",
+        "sha256": "994c4a5c90e73586bb0d2148ebb6d382292f9cd1c62fa18c929fd09f8eab0276"
+      },
+      {
+        "path": "makervault/api/tests/test_machine_portability.py",
+        "sha256": "c121a3ea19b795afa29ae443dff075c8b4642ce6ae53b627e0968761e963e0a1"
+      },
+      {
+        "path": "makervault/api/tests/test_machine_relationships.py",
+        "sha256": "61bca4fa4b2563a24c2b431e55d5d5ca7fc1bba31c6f6a8e9e3d93339af80f77"
+      },
+      {
+        "path": "makervault/api/tests/test_machines.py",
+        "sha256": "e94f4ea0153cd2ae53d7ad8ab5d3334c783bf37e9dbacc4c550a8658d6c12596"
+      },
+      {
+        "path": "makervault/api/tests/test_migrations.py",
+        "sha256": "6df08e2a1b58ae8ea246f51bb3db67ce12b8885b1ce0a9b09a81e27c3fd31cc3"
+      },
+      {
+        "path": "makervault/api/tests/test_mount_scan.py",
+        "sha256": "73f8636f888f5b403b50d088b9d038bbbb94d3bf6dc49f05abea2d9639c2a965"
+      },
+      {
+        "path": "makervault/api/tests/test_mount_security.py",
+        "sha256": "e35e06410af178e5baffb685b890eee39f691969374a2d7378d2662bd86d6cb5"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_export.py",
+        "sha256": "101969cd7ce954edc66ae435f08da73a130f9de7d1871cfbb5b5f20fbffa8f07"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_import.py",
+        "sha256": "607e7f6709218d7bc05f03172834db5db6698ce4df8e34a34d7548eb4aeeb8ec"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_scale_drill.py",
+        "sha256": "7bc45500ee0e83858e981c1bf178d38b1d4b34dc992e13e479566b1fd740679e"
+      },
+      {
+        "path": "makervault/api/tests/test_mvault_verify.py",
+        "sha256": "e4e10654f69353c84e99478d6afe79264a1399a95f480224180bbca8ac7ec8f9"
+      },
+      {
+        "path": "makervault/api/tests/test_native_package_contract.py",
+        "sha256": "f391434ca32581be85c67b022d69e67048fe5bd01bcb7aaa02c9753ea83ca47e"
+      },
+      {
+        "path": "makervault/api/tests/test_organization.py",
+        "sha256": "878558d8bce8f5e40a8a5565b198ecd8afbd5f407c28e1b11ce160880ade6e47"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_foundation.py",
+        "sha256": "83032eba81351601a5f62cbdeb1badabec498877175dd29efe2853a32c2fef9a"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_login.py",
+        "sha256": "97e041e8355b8029a94ef69b91c0a70083b050612625660c6c23fa7aae9265b3"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_policy.py",
+        "sha256": "6afa847e3df8ba5d351fff6eda060be8972b088c3eec9e334dc774ae901a09ef"
+      },
+      {
+        "path": "makervault/api/tests/test_passkey_self_management.py",
+        "sha256": "13edcb081f54a2feeee40636e1a131ae9f2d58e10cfb1a13560b3ba5e727c440"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_contract.py",
+        "sha256": "880f238b84fe143f84562eacd0135883095fb45f80aaba6e0262e44a9e2a7acd"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_export.py",
+        "sha256": "6e2feffbb17f15e445a53e2354a072f2e116166ef2801d838505588e9a84536f"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_export_service.py",
+        "sha256": "6a802777b93c209eeb24b3aa8d55f441aa575e5f1f854ea98ef0cef9a386a39b"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_geometry.py",
+        "sha256": "ad6943fb9dd1d5579e7c78a00a97489d9eeab6c56da5d507048cc7ec599879f2"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_handoff.py",
+        "sha256": "31593e3ce1781a51dfb43f0364e23d7bf6a4741c93755725343df3933743890e"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_http.py",
+        "sha256": "1deb40ceae00d18fae9cee4b5b3f33301c2245000c27fe400c8dbf9adc6eee53"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_jobs_sources.py",
+        "sha256": "8d420e57cfacfd08f9075a713c3789cdb468492969666d05c7e0ac36783e46f0"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_persistence.py",
+        "sha256": "3ac32f2756a7387b204f42b1dbf94ee70e5f5244d3dde66eaa8dfa1a81d29d7e"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_service.py",
+        "sha256": "87731208cdb144f5fad285ca2746031b9a4fa9438daad4cda457d5aa063e41f4"
+      },
+      {
+        "path": "makervault/api/tests/test_plate_supervisor.py",
+        "sha256": "d17d8ca7d5b4d91a56f5582ac89260e605ecfdf33675b73623eb468e30b09d6c"
+      },
+      {
+        "path": "makervault/api/tests/test_preset_http.py",
+        "sha256": "a73dcd6d72c1aa108d41d385a9b8c7c90c2b0f655345c6674f41bae337fe5578"
+      },
+      {
+        "path": "makervault/api/tests/test_preview_policy.py",
+        "sha256": "b024bf45299c721718c23e5c1b18fc5cccc7408ef7df02c893275001caa1cbcf"
+      },
+      {
+        "path": "makervault/api/tests/test_printer_presets.py",
+        "sha256": "7e9e849609defc9ee59f52f3cf2d3c9aff6fda30aefcd5135cb31c79c3b6fdaa"
+      },
+      {
+        "path": "makervault/api/tests/test_project_lifecycle_export.py",
+        "sha256": "b69cdc93c410eb564fdfc1a7e36bd9edec10170409bec2660cb809822077e99b"
+      },
+      {
+        "path": "makervault/api/tests/test_project_relationships.py",
+        "sha256": "24ddbbdc3b1e4bd2a2c2437b1de4ddf6d544756aa7731a1892f50f8f8a67211e"
+      },
+      {
+        "path": "makervault/api/tests/test_projects.py",
+        "sha256": "85ca0d80bf76457eaa6b8a17b55d6af63693a032e5d655bc52d6a7f9ba3144fc"
+      },
+      {
+        "path": "makervault/api/tests/test_recovery.py",
+        "sha256": "1e3a85ff8479924d9f26951b0aa129d2faef1ba8f971f1c871c67429ea94b46f"
+      },
+      {
+        "path": "makervault/api/tests/test_recovery_markers.py",
+        "sha256": "cc33c935605deb47d30c4ef9efe14efa271358510932536fabacb6497bdd2882"
+      },
+      {
+        "path": "makervault/api/tests/test_remote_host_policy.py",
+        "sha256": "f644854dda4f7bcc7eadadc90b53e0bd0928d1d6a8d7f6d9f48391d5bbf3a133"
+      },
+      {
+        "path": "makervault/api/tests/test_resource_limits.py",
+        "sha256": "925a7eaa70e53d09c0f3ccc93f323117dfc3ef81f4872529a4709c85c56f60df"
+      },
+      {
+        "path": "makervault/api/tests/test_revisions.py",
+        "sha256": "dddbb70de3c1b41b7ac8dfae1fb3719407825e4cce1af93cd74c217ee2d83dbd"
+      },
+      {
+        "path": "makervault/api/tests/test_safe_http.py",
+        "sha256": "068a3818f4913fda1eadc2dbfaf9cd6d1b1d53f3b7c8b2a4a9a7ef5ea0af643d"
+      },
+      {
+        "path": "makervault/api/tests/test_security_config.py",
+        "sha256": "6868a7ba85d8004be62d4c2feba8596574afa055008b2aee551c736e9561e200"
+      },
+      {
+        "path": "makervault/api/tests/test_sessions.py",
+        "sha256": "4493b9bb92c3b4c646699ae0cba483d3b68ac1a3070d7b01f48db479e1f9d181"
+      },
+      {
+        "path": "makervault/api/tests/test_trash.py",
+        "sha256": "75a796c6f063881cf4fc23f45ea016e968cfd70fdc8608180757b0800bc848e5"
+      },
+      {
+        "path": "makervault/api/trash_service.py",
+        "sha256": "0975fb89a8fdd4287c7b697f2fdec6afebfcc5fabb28ff05dc1fb166a388eb02"
+      },
+      {
+        "path": "makervault/api/url_utils.py",
+        "sha256": "0fc44d3de65371dc745a26a934a7a4decf98f0025d6f71d52335ede8a0b02530"
+      },
+      {
+        "path": "makervault/api/zip_service.py",
+        "sha256": "e34518b504251d5f49639e22f200ecd494385b1f7f16df1aa753da4dd169ea08"
+      },
+      {
+        "path": "makervault/scripts/tests/plate-editor-actual-api.cjs",
+        "sha256": "61c9dc7a2bf32e33ec7d36b6244a9e81815d22d494ffb57f5bc9f59bce3b967b"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/adapters.go",
+        "sha256": "9ac6e6069f8af57762f924a4557baa3ec6acd2e6cd3a5bccdc5f6ecd890a6772"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/adapters_test.go",
+        "sha256": "63f26930a8f319b75fc4ad02821ac5e07408f47c5990299618421a3f6c326eda"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/diagnostics.go",
+        "sha256": "ae5c75f2101b5da9411ece5976499c713f0ae43c79b9b0bf79fb17517a79c528"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/diagnostics_test.go",
+        "sha256": "7155d54654fa2f53d508d42d6f814e6bee94598ceed210424dc231213f5e4168"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/handoff.go",
+        "sha256": "702a9c6d49892a28ef96b7ba08dde155660db45d3f9ac4d11378f246c64b3ecb"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/handoff_test.go",
+        "sha256": "d5bef923933aa8b8848c81deab2d24486730158d59436ae79e41ce04f87795fe"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/install_common.go",
+        "sha256": "4bedb209abe1af918c98cdb94a85b56be8bddcc6b5e3a95cbe409c484194da9d"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/install_contract_test.go",
+        "sha256": "e03255693558f5a6eb4e278f80e647c287f6ba4adde681ff27ca860cf027884d"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/install_darwin.go",
+        "sha256": "c6413f3d3d083b9d28c544c175aa137a106b71d8937816f26bde99a2c567348e"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/install_linux.go",
+        "sha256": "0ca57f85931ad30eee71e672ee43d4b4bf75bc7d68f5e1ff4aca5808ab397d44"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/install_other.go",
+        "sha256": "d86e6c4ba4a1fface1e6da77a2130af7872229ae535e30806bf679e87e3052b9"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/install_windows.go",
+        "sha256": "344600a828c8ade6af153c99bb8c3a39bcedef213ec6a81db1db2781aff11339"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/main.go",
+        "sha256": "80dd22874526972c85755bc70585c7d38c428b57504a7ce12add5d2297718b15"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/main_test.go",
+        "sha256": "a6e10f0a0b4b37437ee0a460357f0de7cf30ab4c4c51032b38740d0ae2a62ced"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/pairing.go",
+        "sha256": "ca02301039d51d54cf7a9d94176c3255d6bcf80c784d62d2a432c659a2e01e0e"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/pairing_command_test.go",
+        "sha256": "8c8b484c017f44a36f5aef3bc85eb9eebedf0c605e65dd727b937cc446e7e1e3"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go",
+        "sha256": "cedff747a9762ca444b6db9d48e8aed72025424c28856fb4cecfddd791bb67c0"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go",
+        "sha256": "101af10361f075fc5402b5ba239aab45d62c47d896d1e9510d4991a6dab550bb"
+      },
+      {
+        "path": "makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go",
+        "sha256": "7aa3717d384e9d2d4fcaae25792e3be34a713c4f22bde27bad23af7e47161cc2"
+      },
+      {
+        "path": "makervault/slicer-bridge/config.example.json",
+        "sha256": "2d8c011405abb4b072104c19639e2d0f188ee5cdd07ff69a20f9e10a19728475"
+      },
+      {
+        "path": "makervault/slicer-bridge/go.mod",
+        "sha256": "49d06f23e0ec7f8e48794df1b7fcce355463df06189a378a10482c55abafe253"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/adapters.go",
+        "sha256": "e3f9ea31e5500a3b58f51e585ace1668a868b51e4a95d0d685246b837cdcfe76"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/adapters_test.go",
+        "sha256": "5941b6cc0605f5eb86173d1dcccdb7213bf858ea0b4a123cd15e237975202662"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/browser_fixture_test.go",
+        "sha256": "518c9f5fe9f07ed43761a9bf2b45ee73df7a1ccac74d5b59f1141d13eb4218c4"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/launcher_test.go",
+        "sha256": "6f6624fd72d5fd187246c307c48df1621ee4002992512daae5e3b6f2d883f910"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/page.go",
+        "sha256": "b27e87330535d78bf392b574cb91fafdf5c77ba34af5e13a972bfff323bda9c5"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/page_test.go",
+        "sha256": "5580909887452c6c922385a6c93e0218e2df7a5264924670a3fb954a4986ea77"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/picker.go",
+        "sha256": "412bb9e8a2d5003e60b2f46bc748ad5ec052f6d45d0184c96f1d722658cbe503"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/picker_fixture_test.go",
+        "sha256": "466274907de160c78cbe69307f59907d54a88427d945bfca6822f5193446eca6"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/picker_test.go",
+        "sha256": "49739dc0702fc2b24fc99e1fbf2597e7e468dc72ad406aa0d8f04a6a8183e9a3"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/qualification_ui.go",
+        "sha256": "33ff6a96e267320a96068e5260bb980917772cb33b5ef1e2c2b9bbedbf14f6d4"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/qualification_ui_test.go",
+        "sha256": "3a8b44057c2d41da02268ffaa6372ca41df231ce85070cc26e35c332d8b06b92"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/server.go",
+        "sha256": "9cbc569174ed46da431d2ee477da83e04014d94145a78c71cf484445be69ab41"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/server_test.go",
+        "sha256": "5ad44cb11fea530e97b54fde274726a65048465f34bec5272361ef599ba6fd6a"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/session.go",
+        "sha256": "433791d8be0df4fbacd05dc06dde244ab7a91d142bafa227a3409c50389776dd"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/session_test.go",
+        "sha256": "f990de01098d0e7b42b54b88fd30d38f7e370ca29d1c7404fb7c3d87ae467e7d"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/transfer.go",
+        "sha256": "b607fc6d509a8e21a26d7d8507dac028cac7529e9bb3a1cb34953d4cdfa2e7f9"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/transfer_browser_fixture_test.go",
+        "sha256": "8709062ab241c3741a53c4a43e3c1efc982f1a7db6ed463a50b7f0dbd78f7d6b"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetconsent/transfer_test.go",
+        "sha256": "30edfe241af29dd33e37d5b276e60536adfe27fa44ecc069522d55b6dd138df9"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/accounts.go",
+        "sha256": "714e11f8986a1baf936ab109235329e401e74ff50b9ffda267039f68fc037d95"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/accounts_io_test.go",
+        "sha256": "b9474c074acad41de19a7e64c2ce934cc80f3ebc355e24d914ffee0edab9736c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/accounts_linux.go",
+        "sha256": "cbdb9adbadc982500238d22d7f9b194c2a7432635ce37c89890c9adaeae1449c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/accounts_linux_test.go",
+        "sha256": "f07c3ed07947fa8a51aba6b0acb2914b8d57b8446728d1dd896e14edca53c3c3"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/accounts_other.go",
+        "sha256": "a3da091524aba9af7ba2ee5c74b6b3157839ff5f6d31af0ed3b8310eafbd5fcd"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/accounts_test.go",
+        "sha256": "d6520044f6d793a40fc2dc079b5ba1ac1b004c1a6fbaf169a1ca0fb152ab2e8c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/accounts_windows.go",
+        "sha256": "8ecc226ae90a6e75a999eed88427e3d7daa2e706b438dd95b7e192608248a9ff"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/adapters.go",
+        "sha256": "be070c767041eda325a1232bedafcb189fc61f22f75f1e0f6664103521ad1c06"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/adapters_io_test.go",
+        "sha256": "f2ac28b55f428ff2f5183aeecee535b402f20bce47cbee0999d0954415a69ad9"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/child_linux.go",
+        "sha256": "794d9cf1d62b5b160c0e29215a3724fc567af64f275ba9a6752b2621a7bc7c9a"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/child_other.go",
+        "sha256": "9527231d9730034b46bb30bd0b26675ae306253a9bb2359d7b75dfd7789e3767"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/child_windows.go",
+        "sha256": "58708f6f54e994d3a6fa92e0c490c1ea40fcbafb6820c4db150b7089eb4a3f69"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/directory_darwin.go",
+        "sha256": "01c154e194c4812e29ee211c724b4fb2c2a74a420dfb25f6dbf16313d771d564"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/directory_linux.go",
+        "sha256": "1e841e428e362a0ace977c5e0432f9dc3ba914b657bf9f37b7a9edda06d85b75"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/directory_other.go",
+        "sha256": "523832d1c12c157173fc86acf608ce8b49ee91fc282fcc09e2ef91e21e39c84c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/directory_windows.go",
+        "sha256": "ae957a82724203cdbbd2db318dd1f5a7ca72feda251eb5bfb7f26c155d434608"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/discovery.go",
+        "sha256": "3fb6a0dcc5628943d3042f1a2077c61e24cb0d690f3f440de7695b8b17b51667"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/discovery_io_test.go",
+        "sha256": "9e64e6cbae46f07014ff0efc6ccc3e455b87640148ac657a77e99e1bf182f82b"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/discovery_linux_test.go",
+        "sha256": "37b6518f95b829f4fa2bae7a94cf07dca214cdd2424648963c7377d57b3c990b"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/discovery_test.go",
+        "sha256": "89dfcc3e25afefbd81bc7fb326dd369e62c4460723f832ed7134f17ae4c60b4a"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/hints.go",
+        "sha256": "94a18aa8b8547fa076830fa04f78eaa40e9a916a67b77d8530b71cf6cb185897"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/hints_linux.go",
+        "sha256": "7d760ad80867774dcf2b12e7c3c9f06568c87df807d594fa85f0bbd6c104e508"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/hints_linux_test.go",
+        "sha256": "717de311e221f7d1c5a4831be727ab6e9138fae8481372f3793426e8d4a4c6a6"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/hints_other.go",
+        "sha256": "90a1ffab301eaee52d9bee3adfd8277717e3dc2ec06a9d4dbfda862e04ccff21"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/hints_test.go",
+        "sha256": "48a2ce3a72d777ed16b880fb4a84354497a983ef31d1fac9b497d529c5a4c1d7"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/hints_windows.go",
+        "sha256": "75a3c9009c3e37be43cb72a8fef4c4444c084b7e6d250de298498f3fd7740bd7"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/locations.go",
+        "sha256": "97f8f34c4679941bf7ef61343a8437649215fcb566c2606116b6428b5450ec59"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/locations_io_test.go",
+        "sha256": "f8c30a025a9fceaf1204464eab877d068e8e071b0ccf76bf721679df7d9e4875"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/locations_linux_test.go",
+        "sha256": "c1e3c8ae855f0c32e9c25b095339c65a46aa07811a6c1ebacce7ede29a789ba1"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/locations_test.go",
+        "sha256": "a9d93757f6cc44cd8b6cdff237168182664379b9d899fbb86dc7b1d0f292c59f"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/manifest.go",
+        "sha256": "edbe2bc9d0a3881d15228d3022b416cb56850d098c3d314d55092aa8b45226bb"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/manifest_io_test.go",
+        "sha256": "3e838759c8f3e8e64c992df8974f62ad7c7401b70e2fc9fabcc3675e3b560830"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/manifest_linux_test.go",
+        "sha256": "355b7b5327cf5b53134c28873ed0d05ccfaac0214fc540639c172877d3b323ca"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/manifest_test.go",
+        "sha256": "deef7ed717c68a7c5ad229da71a1ec1d10bede073559e07f16d102694d91dd27"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/reader.go",
+        "sha256": "e6842a83edf89d357af928db6383c9e2a22fa3dbd6d60bcaeef58bef7ca1aa7e"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/reader_darwin_test.go",
+        "sha256": "eb59bb53c91de5f440bab7a26f8218bcbaf68e7ed5a4908594825a7c9baf420a"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/reader_linux_test.go",
+        "sha256": "7302974f1af908f3f17a057e77a119d4c8d50c5ed368ac01fd888359e42507c3"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/reader_other_test.go",
+        "sha256": "80c76832f1152cef5dbc65563c62ca57a7c9db9d369dd454ae6c52554e400dce"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/reader_test.go",
+        "sha256": "c43411a3339884a738f0c20788430e667151e0d2e673bad6bad62a31bf2095a8"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/reader_windows_test.go",
+        "sha256": "5389ae8b32c94737e3edc7b595291a41529aaf2bd0bbce5eff3685fa510cbd42"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/saved_user_io_test.go",
+        "sha256": "b4fc39f941340ec202b5ceddaa0f45e0384f97f2c80865020aaf1d01eb764ea1"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/saved_user_linux_test.go",
+        "sha256": "2068feb304b853d0f2bc43337a6ade26da408fd2d0d3c7d4132436db8c5f2a9c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/testdata/accounts/user/fixture-account/README.txt",
+        "sha256": "ba28fcbc5f624fecbc530396ea924d0a9a71d92052f37d2cc73f54c21f750dd9"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/testdata/location/system/BBL.json",
+        "sha256": "8a8ab886ee006e26697ae758e905d9bac86f7fe3c78716eabd946af7b91ebbed"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/windows_policy.go",
+        "sha256": "bb88fcd29fa55912cc3fdd515b6d8d3ebc6449cdf3a646117cedd5e2a01812ee"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetfiles/windows_policy_test.go",
+        "sha256": "bd26b534b2825a32acff1879904bda082f7d83dbc74674ff57ffb96f12550ef9"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetimport/client.go",
+        "sha256": "2971250d854b2280125e1f636db4983dc927a41beb367482b65706c1e83039c3"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetimport/client_test.go",
+        "sha256": "5ba4b50adb0dfb6672eec4003b0ac69f7412452052351d41c2dc88b86bc63281"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetimport/json.go",
+        "sha256": "0a7f6b4d6989592b1ca72831a36824e480d459d9b7bf4d8681d36051567138f2"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetimport/protocol.go",
+        "sha256": "50f9adac32f8df42ca27aaa71dc5b8723801c27225e62c11cba235880fe2ac92"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetimport/protocol_test.go",
+        "sha256": "962a2f12d0667a5201dc2abca31d3230517283cf0a425deeea427e803f41e58b"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetimport/wire_fixture_test.go",
+        "sha256": "2ce47eaa4bfd4ceb5e0a51fc7ebd1415f11e123ad7e12536f142bfff9ba14bf9"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/linux_policy.go",
+        "sha256": "4ebc9a36a79decae07c2ee2dc8d5d9bfe58ab77a92be408fc7d5f387fa12ee6d"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/linux_policy_test.go",
+        "sha256": "57d36c18dacf038bf1d8468669a5b4c715254562c0aabe640c47736dba0861db"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/native_linux.go",
+        "sha256": "64a3e470acf2abe9c9a83d1d57d623647007f76b9d73471755131d969f1b44af"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/native_linux_test.go",
+        "sha256": "6952aca87311e58ee1a97971e1a033c3fe1fca3f3fe1fda51c0189420111cce5"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/native_unsupported.go",
+        "sha256": "881cf257b9eda3c5d3c34111a59c865ced016c9b04036b16304b652420b623d2"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/native_windows.go",
+        "sha256": "2b8839f530fd7c5a312305ec7298933943b74d32e5ac45cb64ef32dbe33ac312"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/native_windows_test.go",
+        "sha256": "44438c7e207ecbfac103c69e98876e12fbd3424545dcd650efe5e76a5d5cfc7c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/supervisor.go",
+        "sha256": "0809aee2432537e9f7d737b20d975cfe7b176beedd4d76f7ad370fd20d1e6c14"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/supervisor_test.go",
+        "sha256": "922a00092441d5b5db45d28ca96ce77f33c7a2d0a9c3024963ddeb761ec07685"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/wire.go",
+        "sha256": "4697a9f7bc58c712f4fb1549ac8d0077e05543971d77d079e243d489142d0766"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetui/wire_test.go",
+        "sha256": "ea29771c7cb1072e230cd84e9e63cfbd38aa5408abece3a91be41355bfefe8a7"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/accounts_test.go",
+        "sha256": "5d85c3227c235f05255c4313503a8d23015fe437b00941693b11af11a7e43fe0"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/adapter_locations.go",
+        "sha256": "5fbefc53da9cd2aafbc4985cf21f3b55c5cc3cc78d5dcbff1643a79ca2679db2"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/adapter_locations_test.go",
+        "sha256": "d9fa4a0fb5328df26a29a2bce9b1db0caae9096c808c76dc2fad8fb24c4f4d8c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/adapter_wire.go",
+        "sha256": "56bed78fcd5cdff6864ed39f07c11d707d2a058e64a00dfa3ef7b17b6208b21c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/adapters_test.go",
+        "sha256": "aba2706f58b6dc0a09a8d6574c6682f1dd92fc10a4817176972eaa113b710a05"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/discovery_test.go",
+        "sha256": "2e29171e0314da972cf10f17ffef83c8af02fbc6179a8fb5a79c7332bc8ed5cf"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/locations.go",
+        "sha256": "63b584ba6c8b8abcf3e8702937593c2ae65b0e8fd2ff3270a75eec0cdf5ec526"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/locations_test.go",
+        "sha256": "f66e2549fab857458141da4cfd8ce2f52b63111a43a8944c44537d2498576d2a"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/manifest_test.go",
+        "sha256": "6aadaead3ecfcb6bbc3fa632ff74ff9e8583b2d35f00aeef17937b7ca348e47d"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/native_locations_test.go",
+        "sha256": "5291e106d90e4222ebec1cbe6f5ee2a8899fb18291ca2d4c40d497c21b1cba77"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/saved_user_test.go",
+        "sha256": "9fabcad228983c179a7ff499b3755127a2de880fd6006f9662ec0f64a27f3452"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/supervisor.go",
+        "sha256": "103219389f0375d8e82296f9de9a47fd394c495d75e8139f4d09e0e9a0670b52"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/wire.go",
+        "sha256": "95d3f844cd8c096bb38f1ab890b58f22e12836d1d3e5d842ab9a2d15da229e26"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/worker_darwin_test.go",
+        "sha256": "39c35d418686bc7e6a062debe56fa98bd9adda1779820b5a03358bae1df2b9a7"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/presetworker/worker_test.go",
+        "sha256": "9885ffb1a80c45e25d10a8958215c4525e43b1488f7ded28b39b3931744571e4"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/adapters_test.go",
+        "sha256": "f88b5a1ce86565a19a9d6ca9f22556c1cd867353c265e4b37dc63c9040d82d75"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/bambu.go",
+        "sha256": "adf2d98d2caedc9ab9a1681949c964e9bc86828cd261c7767bd04258c6e4d74c"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/bambu_test.go",
+        "sha256": "d24c1e4b7c644e9fb452cb0ca1447dc0b7a97e90105754d44c93bfa6653c1003"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/contract_test.go",
+        "sha256": "30bcddd739b6fe27da0ceb65efab7ad4f21a7cbca55c3d8146b849438f32012a"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/discovery_test.go",
+        "sha256": "2d932516e7a01ad7b4b8f65d2f4513a1755e07b30cbfd9ac52204546958f8d79"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/geometry.go",
+        "sha256": "39e80b39d6a1e87ad2f7658114ef102802ae7946aac5bf23151415c5270643cf"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/json.go",
+        "sha256": "cad10a1b31451c442b7daccb00e90148fd46d2664386572a24771671352e16db"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/prusa.go",
+        "sha256": "b38eda66ee9a99e4ff3f00807078140034d92f451a53977bd0c1933a125968d6"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/public_sources_test.go",
+        "sha256": "24654bb3cabe85e6474f8d41f8175d9b6856b987f6ba12b3f4439942a2fedba6"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/saved_user.go",
+        "sha256": "5b5663316602811d62b267f4fe59436bd42728a586f0915e53c5462690840ec1"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/saved_user_test.go",
+        "sha256": "b84641c5348c82ea249145f60fb2badbe61c738b97539c97d4f038b52f62eeb5"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/base.json",
+        "sha256": "f69aa8c9fd9a708ffb1231cd48c46052f81cff264c4f40c63c611b0f55e86c90"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/child.json",
+        "sha256": "97d454308038be8b12011875eb79f5a25bf9be84de87bb04e33c8985e467487f"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/common.json",
+        "sha256": "1bdccbdc937911bf1e3c4c28404b5831719c4928cd513ff2ca0747655b7489b5"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/orca-base.json",
+        "sha256": "1076d940a9936fdbcc966ec9503bf973dd5a03dca5efddfa02315762f552288a"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/orca-child.json",
+        "sha256": "bd89a588f89071e5ea4cb6797d7264ea17ebcffbaf4db4a60f173bfcc4d76267"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/preset-bambu-v1.json",
+        "sha256": "19289276267bd735a95fb7ac8fbaa3b801c12a54fe5198047b67bc464512852d"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/preset-orca-v1.json",
+        "sha256": "f921810e0835dc2f5e7a7820898b6bf96047a689e96e3b7a85af4b74c770c028"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/preset-prusa-v1.json",
+        "sha256": "25473d13d5f43d5865035ee133b006b2316fffc9a631a6f04deaf6f4a1d268b5"
+      },
+      {
+        "path": "makervault/slicer-bridge/internal/printerpreset/testdata/prusa-bundle.ini",
+        "sha256": "700c5ce52a2a33564e42fce665c1913f735f70a25d2298986511b0e3ff75a110"
+      },
+      {
+        "path": "makervault/slicer-bridge/qualification/preset-native/main.go",
+        "sha256": "0b815a14c20d28046bf991fb71f40f7ad3ac721a75e1c2690cd50974897fa45b"
+      },
+      {
+        "path": "makervault/slicer-bridge/qualification/preset-native/main_test.go",
+        "sha256": "b9f1a8aeca9f881b330d9103e228738609a7e9c58e5185021d18719e1c23c6fd"
+      },
+      {
+        "path": "makervault/slicer-bridge/scripts/install-linux.sh",
+        "sha256": "9b027a1488802ec427f9359bee8f7ef6833887e0564be1fba623cd7365dfce7d"
+      },
+      {
+        "path": "makervault/slicer-bridge/scripts/install-windows.ps1",
+        "sha256": "c06614081d219fc372f1ea0b0945cffb6c23803bf4ae43ca5cda468d10723499"
+      },
+      {
+        "path": "makervault/web/src/index.css",
+        "sha256": "20ef6bfa3311e5a8182abac8397fd705047ff5bae589b741d2f7197e763347c6"
+      },
+      {
+        "path": "makervault/web/src/lib/CapabilityContext.tsx",
+        "sha256": "a29b6fe07bad107f1962026ceee0fc0056095fbfb615a586205740fa0cb4534e"
+      },
+      {
+        "path": "makervault/web/src/lib/api.ts",
+        "sha256": "6c7092a51d80d83c8e99c1dbabde3246a29bc958056712fa435094845444c8ae"
+      },
+      {
+        "path": "makervault/web/src/lib/auth.test.ts",
+        "sha256": "33ccbc12a1256a89514ac8e96afb434d4ba7a21f4e176c9d35e52a192825f222"
+      },
+      {
+        "path": "makervault/web/src/lib/auth.ts",
+        "sha256": "c7c1b4c70767521881c3962d3b135464b48e0bcfff9a58da4e2ae7072e3dcba9"
+      },
+      {
+        "path": "makervault/web/src/lib/capabilities.test.ts",
+        "sha256": "f66c7f7b34cc83a79edf46e4fc3772f929dfa353a480f5e03a7a5cef1d29a98a"
+      },
+      {
+        "path": "makervault/web/src/lib/capabilities.ts",
+        "sha256": "5869229f121ed39b5bbbe661773e8b0773f800ee872296c9f9cb94ece18bb31a"
+      },
+      {
+        "path": "makervault/web/src/lib/folderMove.test.ts",
+        "sha256": "cf9c89771d38b44c010701f5716afddea2c540216a21e84eb142dda4d1f51fc0"
+      },
+      {
+        "path": "makervault/web/src/lib/folderMove.ts",
+        "sha256": "ddbe14d67d10d004a16060edfc88716775d435b4154a15c5d545801f66bdd6e6"
+      },
+      {
+        "path": "makervault/web/src/lib/handoff.test.ts",
+        "sha256": "8e72ad67af06c30b84d996a7e79ebce5c5fe873adde88c021345c92fe17e3529"
+      },
+      {
+        "path": "makervault/web/src/lib/handoff.ts",
+        "sha256": "6e7285d7d09fc60d3cde64ef52aca3bf5b30c995f3bb4c7c0912db9dbbf2fd64"
+      },
+      {
+        "path": "makervault/web/src/lib/lightBurnPreviewWorker.ts",
+        "sha256": "cdbbc815a05af0822703ca135a507f14bd41116c2b66494bdd3dd4816d540878"
+      },
+      {
+        "path": "makervault/web/src/lib/listRequestScope.test.ts",
+        "sha256": "5057a4fc22f5e229a6d5e31f7ac1eeb296e06f1045c82d65f874043838453930"
+      },
+      {
+        "path": "makervault/web/src/lib/listRequestScope.ts",
+        "sha256": "b73d02cd3027436e29fbcb9ce0ab89a9506029a5085c1672644db71b5a9710a3"
+      },
+      {
+        "path": "makervault/web/src/lib/machineContext.test.ts",
+        "sha256": "934a36deef499a1326dd9f734d44591540b7f4902e47047acb9f1f9531924553"
+      },
+      {
+        "path": "makervault/web/src/lib/machineContext.ts",
+        "sha256": "087664dafb43e12e457fb9798474bd543bb9c7d70558892d99eb5655670b2cd8"
+      },
+      {
+        "path": "makervault/web/src/lib/mountImport.test.ts",
+        "sha256": "87c777dd33c194844cb50d59d8c18fa868840977cc39ea434c2e768eb19568a1"
+      },
+      {
+        "path": "makervault/web/src/lib/mountImport.ts",
+        "sha256": "058bcc7b52feebc9701b7c2ef19d4d010256e0c1e82ba7d50b50d61dadfae845"
+      },
+      {
+        "path": "makervault/web/src/lib/organization.test.ts",
+        "sha256": "1a4492aba0e4a5296877c970b5e0560bf2eaeb15572fdfc8cf8a28febf5f1078"
+      },
+      {
+        "path": "makervault/web/src/lib/organization.ts",
+        "sha256": "de6e47eee58b021c1487368c168147b02cc203afaac732ad6679ee74935844cb"
+      },
+      {
+        "path": "makervault/web/src/lib/passkeyFlows.ts",
+        "sha256": "debad3655a7d2c25fe72ccf750f268f952f7699e43433f74659bb64cae8a910d"
+      },
+      {
+        "path": "makervault/web/src/lib/passkeys.test.ts",
+        "sha256": "b5b5af818199e84e3f37878ab5289341168690c28f2e7dd18a71ba55303f0abe"
+      },
+      {
+        "path": "makervault/web/src/lib/passkeys.ts",
+        "sha256": "4129d6a7e44c3202be4fc303e1042714e5a60883ab241776155fa165a4aefaa9"
+      },
+      {
+        "path": "makervault/web/src/lib/plateApi.test.ts",
+        "sha256": "95ee4ad619e2d8638f39930826790d003b43ad9686e3d51ed3043abb5c3c660e"
+      },
+      {
+        "path": "makervault/web/src/lib/plateApi.ts",
+        "sha256": "dfe44dffe9115453884938ac119f6970755f91ab70bd64aeb573c766c7310cc9"
+      },
+      {
+        "path": "makervault/web/src/lib/plateHandoff.test.ts",
+        "sha256": "158b76bd55c975fe83071db5213fa9e0a912c6500300b8145e5353e716211e5c"
+      },
+      {
+        "path": "makervault/web/src/lib/plateHandoff.ts",
+        "sha256": "61882e9f202821b8833bfed1bcb7c9d9bd607855688d223460ec273f4d0e8f09"
+      },
+      {
+        "path": "makervault/web/src/lib/plates.test.ts",
+        "sha256": "53754b59b1b09c640e425db09443a010a4a69f9b4b7bac6c0c5189bdee734ada"
+      },
+      {
+        "path": "makervault/web/src/lib/plates.ts",
+        "sha256": "8502da7f5ecb1b218d1faa21eb29965ac4deff394f282a5454da8f77a681cd94"
+      },
+      {
+        "path": "makervault/web/src/lib/previewJobs.ts",
+        "sha256": "531aeac3793129b17ea15e523c8a69c62c248c8b6c27f1df5fe4fa57bd1352f5"
+      },
+      {
+        "path": "makervault/web/src/lib/previewWorker.ts",
+        "sha256": "611fa1180a7d1df20be55e571b90f36bd6e73092ab70ff537cce246643c5102a"
+      },
+      {
+        "path": "makervault/web/src/lib/printerPresets.test.ts",
+        "sha256": "497583bdb287128a5b61ec8a5062d600f12f1ef0d1b915611029dfbabfa238b3"
+      },
+      {
+        "path": "makervault/web/src/lib/printerPresets.ts",
+        "sha256": "22d84c135096742697eb64ed534b53e959c09b11bb382f1c086a9850dea25745"
+      },
+      {
+        "path": "makervault/web/src/lib/projectLifecycle.test.ts",
+        "sha256": "bdaf846ce837cb53d797b4da214b0475a75a029b1bfb6f347cb37a4465dbb993"
+      },
+      {
+        "path": "makervault/web/src/lib/projectLifecycle.ts",
+        "sha256": "fae2724c8094b3089f54427225345625c4db88caeed747858256d455b085193b"
+      },
+      {
+        "path": "makervault/web/src/lib/projectWorkflows.test.ts",
+        "sha256": "4028344bdf4a7685d5836b538ac827143bdb5315c76d6e65bad82d44219c5045"
+      },
+      {
+        "path": "makervault/web/src/lib/relationships.test.ts",
+        "sha256": "98ffaa029a0ad811b69bd517fbfc9bd1d25fd969c8c1b82ff7e1994cd8a9ad48"
+      },
+      {
+        "path": "makervault/web/src/lib/relationships.ts",
+        "sha256": "32393e6bfacb23af56044613d05acae9bee003f2e99b3159ae4feb462376c3f0"
+      },
+      {
+        "path": "makervault/web/src/lib/settings.test.ts",
+        "sha256": "16935519d95e909e2ce8934ef2d28f5f729f162f903666e2339556e7f0404a05"
+      },
+      {
+        "path": "makervault/web/src/lib/settings.ts",
+        "sha256": "dab7ca1a93a906a3f8785407709950d6433a6d14ab23859cccc21d0986ba31a7"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadProgress.test.ts",
+        "sha256": "920140fe6966cc4c17ddf81dd9a411869d95983e3fe6ebcccbfd91abfc494014"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadProgress.ts",
+        "sha256": "622c63d3245a905f7101e945f4315c51ffbaefa744a6e9b7cb9f5a094cdc1a53"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadRequest.test.ts",
+        "sha256": "2b71c50401201dd183ea981852698d88236b15f9426a09c4dac627e2072d8280"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadRequest.ts",
+        "sha256": "b334addbf693e94152c35d87761348a1328726a4a5406f612da52742aca64da2"
+      },
+      {
+        "path": "makervault/web/src/lib/uploadTree.ts",
+        "sha256": "249ec53f070db6604720862a0c6d0e5c6a8f7f6f4c8e10ae9388a2ef1331c6f1"
+      },
+      {
+        "path": "makervault/web/src/lib/zipSafety.test.js",
+        "sha256": "5311a6dc3586e67f57331d1cc3c86ca789e5b3181b95d124046456d5ef8cec5e"
+      },
+      {
+        "path": "makervault/web/src/lib/zipUtils.test.ts",
+        "sha256": "9215203038d71801ad8c86c41ef5fae3b7b9346995d43cd15d2659910b835a88"
+      },
+      {
+        "path": "makervault/web/src/lib/zipUtils.ts",
+        "sha256": "d62c8477063b8786ddad6284c932ccdf2323192db9e9488b98d934c5b0a7fecc"
+      },
+      {
+        "path": "makervault/web/src/main.tsx",
+        "sha256": "1cf5692c0f53bcca018149f878409bb94888f9ee0b3d17e26b8cfbd993f85116"
+      },
+      {
+        "path": "makervault/web/src/types/occt-import-js.d.ts",
+        "sha256": "183f38e5716ec38164dfe4b06131c6a70e7cb0ba96d7491c610a0c4e60cd2b43"
+      },
+      {
+        "path": "makervault/web/src/ui/AccountSettings.tsx",
+        "sha256": "062e45a8b576ff813a377428d5d158ac9566327cd2f817e74ddf49472b86deb9"
+      },
+      {
+        "path": "makervault/web/src/ui/App.tsx",
+        "sha256": "726b495c1dac1189e379ad8dc486587b390483e19968b1aac73602894ac97e06"
+      },
+      {
+        "path": "makervault/web/src/ui/AssetGrid.tsx",
+        "sha256": "b89be381bfbd9215a4299f4a90dfcedc80014cdcdc643761da1465177178bf47"
+      },
+      {
+        "path": "makervault/web/src/ui/AuditSettings.tsx",
+        "sha256": "4663622aeacefb94e16227e669a280b3064586767e08d4d4391c9e3089993ec3"
+      },
+      {
+        "path": "makervault/web/src/ui/FolderActionMenu.test.tsx",
+        "sha256": "4c24601fa491356a0666f67a41c70ac59633f6fa469e9fb432c0d57e4c9c73c9"
+      },
+      {
+        "path": "makervault/web/src/ui/FolderActionMenu.tsx",
+        "sha256": "68c2de36af00493c051a19eddc8c0ad1604ed1aee3ddbf7e3c513b5c2ec0871c"
+      },
+      {
+        "path": "makervault/web/src/ui/FolderMoveDialog.tsx",
+        "sha256": "3f3a842fc999edd28584ba72eb6d930e6c7ba00af77c1f087d6ec77a3c745e63"
+      },
+      {
+        "path": "makervault/web/src/ui/LightBurnPreview.tsx",
+        "sha256": "92a9fd15a723bc1c949c8b56d9d327a446a2e88db1a7523ce212bde326a4d66d"
+      },
+      {
+        "path": "makervault/web/src/ui/Login.tsx",
+        "sha256": "791871dc9ad0223a4b604fabe71a94286674815ef889c8d655db2de11ff5da6a"
+      },
+      {
+        "path": "makervault/web/src/ui/MachineContextPanel.tsx",
+        "sha256": "c00fe1ceebbe4d2735dacd9946ee4c2cbe5c52de32ef1b1b139fa5bb30b499cc"
+      },
+      {
+        "path": "makervault/web/src/ui/MachineSettings.tsx",
+        "sha256": "62078848c639137d1c5b33e55e67895643249037f0121d6a273cb95c502b5a15"
+      },
+      {
+        "path": "makervault/web/src/ui/ModelViewer.tsx",
+        "sha256": "39a161c519159c56386e060c32f3bfab3a69263cf073721e4bccadb0f4a1e096"
+      },
+      {
+        "path": "makervault/web/src/ui/PasswordChange.tsx",
+        "sha256": "185f999136b93118b3eaaf35721b36f783954b08a3a10ee820dc00f80e2a7948"
+      },
+      {
+        "path": "makervault/web/src/ui/PlateCanvas.tsx",
+        "sha256": "b45d3db5fef678c9636e832ebfb89afc9e13c4741f414074a51ecd6fc180cc0b"
+      },
+      {
+        "path": "makervault/web/src/ui/PrinterPresetSettings.test.tsx",
+        "sha256": "1ce12a6589ed3629d4d49563dfc404839288e5aef1990708a325f17c6c2da0b8"
+      },
+      {
+        "path": "makervault/web/src/ui/PrinterPresetSettings.tsx",
+        "sha256": "acef19a4f294f00b2a9ca6b719a3d014784de2c600dbae4421508fe26aed3cbe"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectPlates.test.tsx",
+        "sha256": "5298e1289514a2390695f04b4b3d4571d21cf10f8b2a1fc992ace1d3f9664cc1"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectPlates.tsx",
+        "sha256": "7ccce80e073edd908a5e368fb4fdb81067683ca59861e800610e686185ff895e"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectRelationships.tsx",
+        "sha256": "71018a5ec5c541861eab83526c14080ec1dd8c92c64787095dbddcad6cba2e2d"
+      },
+      {
+        "path": "makervault/web/src/ui/ProjectWorkspace.tsx",
+        "sha256": "588b41fc096c2bdea1b0f067a33703d612222953281ead0810f41b4d1475b658"
+      },
+      {
+        "path": "makervault/web/src/ui/SessionSettings.tsx",
+        "sha256": "27230ed0fdacedf58777c81d89478e6792723e56e7f35118a86598a332d7b901"
+      },
+      {
+        "path": "makervault/web/src/ui/Settings.tsx",
+        "sha256": "30264b8fa89d3c4dbe7e33f9f28d4fee20f1f8ff5eca002eda7268f78b927554"
+      },
+      {
+        "path": "makervault/web/src/ui/Sidebar.tsx",
+        "sha256": "5750be39e1430ebac458ed15e4b7d473274ac96ea0159ac2e469e57c49db1519"
+      },
+      {
+        "path": "makervault/web/src/ui/TagBadge.tsx",
+        "sha256": "42529b22d20c96db707b232633d0121ff13c7a2c31e97ec5f341c2f40be9b505"
+      },
+      {
+        "path": "makervault/web/src/ui/TagInput.tsx",
+        "sha256": "a2a1a7aebb79db4da00cddd988d0b8a8a5ff6a9162ae1853bbeffd9a0b4715cc"
+      },
+      {
+        "path": "makervault/web/src/ui/ThemeToggle.tsx",
+        "sha256": "7d8ea422884dee8f3937b5c0b1d67cdeeb22340501a98be76cd6862ae4ea1ee6"
+      },
+      {
+        "path": "makervault/web/src/ui/TrashView.tsx",
+        "sha256": "41c38d98d55b6631648411ae9320e197156da06bda2c726c85ec4a8f81fd87b2"
+      },
+      {
+        "path": "makervault/web/src/ui/UploadBar.tsx",
+        "sha256": "dc97fc4cfdf99cf4ff1cdfd0cd0dd2d2b485cf8e08cb917d5ed544e0dbb09358"
+      },
+      {
+        "path": "makervault/web/src/ui/UploadProgress.test.tsx",
+        "sha256": "f15df6afddf2604dcf6cbc1423ca874d9333d2f705ce947a10c871523e59e820"
+      },
+      {
+        "path": "makervault/web/src/ui/UploadProgress.tsx",
+        "sha256": "61d12aad00ab363e7cb9b2556ee4f31e27b8cc2eebe75ede9269776cbaf4ccb2"
+      },
+      {
+        "path": "makervault/web/src/ui/ZipImportModal.tsx",
+        "sha256": "5924b86fa1dced5b36d87cdd3a1f50011d819d51d477f45109aed122b0132adf"
+      },
+      {
+        "path": "makervault/web/src/ui/tagColors.ts",
+        "sha256": "b836bdaec7aa65eee25f61a7f9cf291c439801ebdeb1df49ea0c5a3fba1924fb"
+      },
+      {
+        "path": "makervault/web/tests/plate-editor-fixture/index.html",
+        "sha256": "36b5d1078feaf4516f75759aab0ba9258c84e784cad6d67f1c9317ee1a69037e"
+      },
+      {
+        "path": "makervault/web/tests/plate-editor-fixture/main.tsx",
+        "sha256": "0042a7c435c95f12509bb3b6f532d567526f4ec479934df302e6b81040b155c8"
+      },
+      {
+        "path": "makervault/web/tests/plate-editor-fixture/vite.config.mjs",
+        "sha256": "c161e093ab91976498586d14b98db552f9dc304babeaeaa0cefa178ae211dda3"
+      },
+      {
+        "path": "makervault/web/tests/preset-settings-fixture/index.html",
+        "sha256": "bf088c1264faec100e58255afb9df5a701ea4f96b0ccbc81cf22c9f34d592bab"
+      },
+      {
+        "path": "makervault/web/tests/preset-settings-fixture/main.tsx",
+        "sha256": "7c9d49dc42daba0eb63ae6c2da0743c12fcf33842d5847c1d2caa0fbbe562345"
+      },
+      {
+        "path": "makervault/web/tests/preset-settings-fixture/vite.config.mjs",
+        "sha256": "7fb0f02a2abe21fe7897d48322b2cad739142e645ec972501671e18979d8e385"
+      }
+    ]
+  },
+  "source_note": "Final source freeze covers API, bridge, web and browser harness. Full API, TLS wire and Windows/cross-build captures started before this inventory on unchanged respective component bytes; final web/browser/Go race captures started after it. Owner documentation is excluded and untouched.",
+  "checks": [
+    {
+      "name": "plate-handoff-fullapi1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-api.sh"
+        ],
+        "started_at": "2026-10-28T22:26:16.552Z",
+        "source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "finished_at": "2026-10-28T22:30:08.282Z",
+        "duration_seconds": 231.73,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 992,
+            "sha256": "c68de0b4c79b0789b884a1ed7709ba617fd74276c20df3e50c66cca02c6df5d0"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-fullapi1/result.json",
+          "bytes": 2471,
+          "sha256": "e67a59ced6fa74271553f36efb1e51df90669394553ff4c0431eecaa704efe87"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-fullapi1/stdout.log",
+          "bytes": 992,
+          "sha256": "c68de0b4c79b0789b884a1ed7709ba617fd74276c20df3e50c66cca02c6df5d0"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-fullapi1/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "plate-handoff-web4",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-web.sh"
+        ],
+        "started_at": "2026-10-28T22:30:27.482Z",
+        "source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/README.md\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "finished_at": "2026-10-28T22:30:45.104Z",
+        "duration_seconds": 17.622,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/README.md\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 3974,
+            "sha256": "c8987f78da9023eb7803a1f50523ef65571150169479a54c7edab9814803e041"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 2677,
+            "sha256": "a89374791ad8beba41e03469795216b0fb59e843df15c452b7248dc55f673c4c"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-web4/result.json",
+          "bytes": 2553,
+          "sha256": "6d12b4378611d22c5ba38cb9d33edf883bd08ba0bffcb09b81841a95c33f9ad8"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-web4/stdout.log",
+          "bytes": 3974,
+          "sha256": "c8987f78da9023eb7803a1f50523ef65571150169479a54c7edab9814803e041"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-web4/stderr.log",
+          "bytes": 2677,
+          "sha256": "a89374791ad8beba41e03469795216b0fb59e843df15c452b7248dc55f673c4c"
+        }
+      ]
+    },
+    {
+      "name": "plate-handoff-browser3",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-actual.sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3",
+          "mv-plate-handoff-browser3-20261028"
+        ],
+        "started_at": "2026-10-28T22:30:28.655Z",
+        "source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/README.md\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "finished_at": "2026-10-28T22:31:06.770Z",
+        "duration_seconds": 38.115,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/README.md\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 440,
+            "sha256": "09eafc8b0be7738aa87de12c9c1a27e371fb27b91107102720d38bb9f4a3dc79"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-browser3/result.json",
+          "bytes": 2710,
+          "sha256": "a83b6762966788f2de3c469348c3dbdb215d63673dd88e6afc1309968d4a408b"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-browser3/stdout.log",
+          "bytes": 440,
+          "sha256": "09eafc8b0be7738aa87de12c9c1a27e371fb27b91107102720d38bb9f4a3dc79"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-browser3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "plate-handoff-go2",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-consent-final.sh"
+        ],
+        "started_at": "2026-10-28T22:30:29.838Z",
+        "source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/README.md\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "finished_at": "2026-10-28T22:31:47.111Z",
+        "duration_seconds": 77.273,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/README.md\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 71216,
+            "sha256": "fdbc76fb92aef8509563c1aef7147e068b35a18dabf6d0beec3c0d628a362b9a"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-go2/result.json",
+          "bytes": 2555,
+          "sha256": "6ede719736813e3a445587652befb2facab2c8754de873ee375496605587eb50"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-go2/stdout.log",
+          "bytes": 71216,
+          "sha256": "fdbc76fb92aef8509563c1aef7147e068b35a18dabf6d0beec3c0d628a362b9a"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-go2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "plate-handoff-wire2",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-handoff-wire.sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-wire2"
+        ],
+        "started_at": "2026-10-28T22:26:15.366Z",
+        "source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "finished_at": "2026-10-28T22:26:46.130Z",
+        "duration_seconds": 30.764,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 463,
+            "sha256": "2fc5a3313b1726c52848873eedc8d9f98f0b0b1d4dc9c20f9e45a1660bcb8df8"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-wire2/result.json",
+          "bytes": 2593,
+          "sha256": "32884222999e1f47e7a7f3fe874ae775e9191c81f8d6ffc141f4d46136cad868"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-wire2/stdout.log",
+          "bytes": 463,
+          "sha256": "2fc5a3313b1726c52848873eedc8d9f98f0b0b1d4dc9c20f9e45a1660bcb8df8"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-wire2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "plate-handoff-windows1",
+      "result": {
+        "command": [
+          "sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/test-plate-handoff-windows.sh",
+          "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1"
+        ],
+        "started_at": "2026-10-28T22:26:54.893Z",
+        "source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "finished_at": "2026-10-28T22:29:12.284Z",
+        "duration_seconds": 137.391,
+        "exit_code": 0,
+        "signal": null,
+        "end_source_revision": "6f878ad434aa737e0b8c6c9d9c88b467f2c2a21f",
+        "end_verification_source_status": "M makervault/api/audit_service.py\n M makervault/api/authorization.py\n M makervault/api/plate_routes.py\n M makervault/api/tests/test_authorization.py\n M makervault/scripts/tests/plate-editor-actual-api.cjs\n M makervault/slicer-bridge/cmd/slicer-bridge/adapters.go\n M makervault/slicer-bridge/cmd/slicer-bridge/handoff.go\n M makervault/web/src/lib/plateApi.ts\n M makervault/web/src/ui/ProjectPlates.tsx\n?? makervault/api/plate_handoff.py\n?? makervault/api/tests/gate_plate_handoff.py\n?? makervault/api/tests/test_plate_handoff.py\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_handoff_test.go\n?? makervault/slicer-bridge/cmd/slicer-bridge/plate_wire_test.go\n?? makervault/web/src/lib/plateHandoff.test.ts\n?? makervault/web/src/lib/plateHandoff.ts",
+        "artifacts": [
+          {
+            "file": "stdout.log",
+            "bytes": 3718,
+            "sha256": "072b588b1212405a955e1d0d08654dc639d3068d545645cb2640b07ede176810"
+          },
+          {
+            "file": "stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-windows1/result.json",
+          "bytes": 2601,
+          "sha256": "b5671bff07855c2f36a65f8b5832f174e419aa5f26af60d3ede1544bef451d06"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-windows1/stdout.log",
+          "bytes": 3718,
+          "sha256": "072b588b1212405a955e1d0d08654dc639d3068d545645cb2640b07ede176810"
+        },
+        {
+          "path": "/home/vinnyc/.local/state/makersvault/verification/containment-release-completion-20261028-plate-handoff-windows1/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "api": "802",
+    "go_top_level_passes": 254,
+    "windows_top_level_passes": 3
+  },
+  "browser": {
+    "scope": "actual full main API and browser editor, real session/CSRF, worker geometry, SQLite persistence; disposable test-mode HTTP network, not production TLS/native import/slicer qualification",
+    "results": [
+      {
+        "engine": "chromium",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "recipe_id": "3d93f21f-3702-482d-bae8-60c8f6dc4973",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "e9791707182d52f1bd04b7fc1ce8a45c0426302a478bf90a5d2e712708492675",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "f2397570742fad1e793ed14c4cb2f7e3d06a42520fc75a8130d50454674f0925",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "exact_handoff_adapters": [
+          "bambu",
+          "orca",
+          "prusa"
+        ],
+        "native_launch": false,
+        "status": "passed"
+      },
+      {
+        "engine": "chromium",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "recipe_id": "482770a1-e07d-4afc-9799-1f405763b793",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "858f89620bfe6937e6965b7256b29d9542e62e2b78a13c9d0dd0e1a550c64d28",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "1cfcadb925fd8cd9164f266043bc545df6c994f9fbb8be4e35304b84aa543490",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "exact_handoff_adapters": [
+          "bambu",
+          "orca",
+          "prusa"
+        ],
+        "native_launch": false,
+        "status": "passed"
+      },
+      {
+        "engine": "firefox",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "recipe_id": "a61dffd9-06e3-47b3-945c-1b37273b35ae",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "20dabaa64f93f5103c846abc5668776404e2608e8995e6490be2d677fb36415f",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "69f345d2108bf5b5882ed33b0ad36cba65223be23bdae24d3aa2b42b0e0273ba",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "exact_handoff_adapters": [
+          "bambu",
+          "orca",
+          "prusa"
+        ],
+        "native_launch": false,
+        "status": "passed"
+      },
+      {
+        "engine": "firefox",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "recipe_id": "82a59bb1-6cfb-47da-b636-d7ce80c43592",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "c3e4db3e45b0d2643889deb93d8580b9d66693ac630ae5960c6e4bb09345fea1",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "ca2a6ece1a40ff00230a48636d15e760be96e3e331ef6e91fe1b4102ba44ab1a",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "exact_handoff_adapters": [
+          "bambu",
+          "orca",
+          "prusa"
+        ],
+        "native_launch": false,
+        "status": "passed"
+      },
+      {
+        "engine": "webkit",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "recipe_id": "c317c4c2-98aa-4dc3-98b5-2f2b9a63e891",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "ca898fe3edeb5b213bc68fa3f348001257f5d1dd5e35861f5303f9d420cb9a9b",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "1b7cf50f49d3929cf1fa2e0c79db3fb32431419a6554530f203d5a4fe4f2a617",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "exact_handoff_adapters": [
+          "bambu",
+          "orca",
+          "prusa"
+        ],
+        "native_launch": false,
+        "status": "passed"
+      },
+      {
+        "engine": "webkit",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "recipe_id": "0097ad9d-527e-4388-b525-13ce8bdfab2a",
+        "versions": 2,
+        "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+        "first_recipe_sha256": "ef19ac9741677c2801c56577e6827a15a41d9c40ac3f301ac7d03c1ebf5fbacf",
+        "invalid_second_version": true,
+        "original_version_equal": true,
+        "export_sha256": "7ab6ccdbc33d7ce3f92f484c8d9c12053fa93b826f09cbe729d184b060a0fa61",
+        "export_bytes": 2360,
+        "export_history_equal": true,
+        "invalid_dirty_archived_export_refused": true,
+        "exact_handoff_adapters": [
+          "bambu",
+          "orca",
+          "prusa"
+        ],
+        "native_launch": false,
+        "status": "passed"
+      }
+    ]
+  },
+  "portable_recovery": {
+    "source_bytes_unchanged": true,
+    "source_sha256": "c4d4609999f4c43aeb471b81c3d0ea2e9955a511cbaca957b71f5f88f5f36bdd",
+    "counts": {
+      "platerecipe": 7,
+      "platerecipeversion": 13,
+      "platerecipeinstance": 25
+    },
+    "plate_content_sha256": "fdee60616c4493b5eda7591dc91b483f9d7220c46fd5232fe43bbfb1a61833bc",
+    "portable_format": 2,
+    "portable_staged_schema": 19,
+    "portable_recipe_history_equal": true
+  },
+  "artifacts": [
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-api-state.json",
+      "bytes": 416,
+      "sha256": "693de3f9b2a72a8185b3ea3bf0acf07b0ed08fb1ecd8bfc44db8b793fcf3f1f2"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-browser-results.json",
+      "bytes": 5097,
+      "sha256": "2bef62af2e90b40c617567e4bfe168323496568cf5d1d54be7c433e34e218d35"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-chromium-1024.3mf",
+      "bytes": 2360,
+      "sha256": "f2397570742fad1e793ed14c4cb2f7e3d06a42520fc75a8130d50454674f0925"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-chromium-1024.png",
+      "bytes": 160501,
+      "sha256": "c89a8a42d76f2d9f17ce307e7f5ba473122d5fa7ad64c7ab47d402173293df6d"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-chromium-390.3mf",
+      "bytes": 2360,
+      "sha256": "1cfcadb925fd8cd9164f266043bc545df6c994f9fbb8be4e35304b84aa543490"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-chromium-390.png",
+      "bytes": 159070,
+      "sha256": "84fdaf7ee5721365f92a3506b4575224445f76fdf1cc0ad5e4c45fdd873a7970"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-firefox-1024.3mf",
+      "bytes": 2360,
+      "sha256": "69f345d2108bf5b5882ed33b0ad36cba65223be23bdae24d3aa2b42b0e0273ba"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-firefox-1024.png",
+      "bytes": 201266,
+      "sha256": "8b2151d19c6f586907d9a839ab5973c61b6101d2b6d4b7a09fba424af385162c"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-firefox-390.3mf",
+      "bytes": 2360,
+      "sha256": "ca2a6ece1a40ff00230a48636d15e760be96e3e331ef6e91fe1b4102ba44ab1a"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-firefox-390.png",
+      "bytes": 198919,
+      "sha256": "089e6d256484051932a60025f266c0f7f61f86f78287317ac8ef471a4e043b1c"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-webkit-1024.3mf",
+      "bytes": 2360,
+      "sha256": "1b7cf50f49d3929cf1fa2e0c79db3fb32431419a6554530f203d5a4fe4f2a617"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-webkit-1024.png",
+      "bytes": 174462,
+      "sha256": "fef6afe267349edf1c40f84715bb101d0ff641884280d6058467413038d74791"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-webkit-390.3mf",
+      "bytes": 2360,
+      "sha256": "7ab6ccdbc33d7ce3f92f484c8d9c12053fa93b826f09cbe729d184b060a0fa61"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/actual-webkit-390.png",
+      "bytes": 176633,
+      "sha256": "66103e1cb4ce1c6ac0143541bc1e616c087cd87b898f391957d7f9faa663da80"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/api-exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-browser3/api.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/bridge-darwin-amd64",
+      "bytes": 10122416,
+      "sha256": "055e8c155f2dacb9294836285b89679437e29f9d7afbd43b850fd2b97c42bcf6"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/bridge-darwin-arm64",
+      "bytes": 9485474,
+      "sha256": "32498d1a3bc88a7ad09f179c9cdfe1d09b11f3f0ec294a10a376a552ec0ce26d"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/bridge-linux-amd64",
+      "bytes": 9917084,
+      "sha256": "28384328c8c3434ac18cf9caf376b0a29db1d1a7faff4d6b2da55e2f53a8b2c7"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/bridge-linux-arm64",
+      "bytes": 9248617,
+      "sha256": "ae83a9f61fe6eacc94b4d1b938deb2fb7dbb48e048747c7140060b6ccd4d9798"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/bridge-windows-amd64",
+      "bytes": 10043392,
+      "sha256": "12599facf0cb3d6bd6a1044b8bb705113f09bf3c8ca7f5c86d523452cea7c357"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/bridge-windows-arm64",
+      "bytes": 9195008,
+      "sha256": "6a4e869b2d8ae1d4a267dcd6087be0a600ebc1c21350f6410bfb248c1b11798c"
+    },
+    {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/plate-tests.exe",
+      "bytes": 11422208,
+      "sha256": "c818d0e2c7a8d6780747482427938e65534368820603d912a01008eee0587f2a"
+    }
+  ],
+  "contract": {
+    "role": "generated_plate",
+    "adapters": [
+      "bambu",
+      "orca",
+      "prusa"
+    ],
+    "grant_seconds": 90,
+    "grant_key": "purpose-derived separate key, not the legacy file or preset-import key",
+    "grant_binding": "issuing account/session, exact immutable recipe version and digest, exporter identity, output byte SHA-256/size/filename and selected adapter",
+    "redemption": "GET /plates/handoff/redeem; reusable within expiry, live authority and full original source bytes checked every time; no durable artifact cache",
+    "bridge": "strict protocol fields, fixed safe filename, bounded no-redirect/no-proxy download, exact response metadata and actual byte digest, exclusive creation and partial-file cleanup; fixed built-in adapter only",
+    "browser": "no default slicer; explicit prepare then user-initiated Open link; expiry/dirty/version/adapter changes remove link; original API base retained across request",
+    "compatibility": "additive role, catalog/config schema remains 1; old bridge refuses unknown role; existing asset grants and custom roles are unchanged",
+    "permissions": "handoff.create remains distinct from export/manage/import; Viewer may handoff saved valid content, not write/import",
+    "printer": "unsliced geometry only; printer/settings must be selected and verified in the slicer; no slicing, G-code, settings writes or printer control"
+  },
+  "native_windows": {
+    "os": "Windows 11 Pro x64; cmd ver reports 10.0.26200.9711",
+    "scope": "Only three generated-plate test entrypoints and subcases in private qualification directory; synthetic HTTP/files, no native UI/slicer launch/installation/profile access",
+    "privilege": "Existing SSH token administrator-enabled; not ordinary non-admin qualification",
+    "binary": {
+      "path": "/home/vinnyc/.local/state/makersvault/verification/release-completion-20261028.6cOTJ4/plate-handoff-windows1/plate-tests.exe",
+      "bytes": 11422208,
+      "sha256": "c818d0e2c7a8d6780747482427938e65534368820603d912a01008eee0587f2a"
+    }
+  },
+  "retained_attempts": [
+    {
+      "capture": "plate-handoff-api1",
+      "status": "failed",
+      "reason": "Test used admin instead of schema role administrator; explicit scoped-route inventory expected set needed the new route. Corrected without broadening permissions."
+    },
+    {
+      "capture": "plate-handoff-web1",
+      "status": "failed",
+      "reason": "Object.hasOwn/URLSearchParams iteration unavailable in project TypeScript lib; compatible methods used without loosening compiler target."
+    },
+    {
+      "capture": "plate-handoff-web2",
+      "status": "failed",
+      "reason": "Pure protocol builder depended on window in Node test environment; base resolution moved to API boundary and builder made pure."
+    },
+    {
+      "capture": "plate-handoff-browser1",
+      "status": "failed",
+      "reason": "Implicit select name included option text; added explicit accessible label, no forced click or timeout increase."
+    },
+    {
+      "capture": "plate-handoff-wire1",
+      "status": "failed",
+      "reason": "Test fixture used created.session_id instead of created.id; fixed fixture, kept TLS/session checks."
+    }
+  ],
+  "limitations": [
+    "No native OS handler/UI, real slicer launch/printer selection or installed profile version is qualified by these tests.",
+    "Windows tests use the existing administrator-enabled SSH token and synthetic sources.",
+    "MP-1 production preset-import dispatch remains inactive pending native/matched qualification.",
+    "MP-4 final matched candidate, current image-security disposition and release artifact qualification remain open.",
+    "The reserved contributor task is untouched and no final UI-review container has started."
+  ],
+  "publication": {
+    "pushed": false,
+    "tagged": false,
+    "released": false
+  }
+}

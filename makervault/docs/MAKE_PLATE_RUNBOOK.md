@@ -190,7 +190,7 @@ import requires the [accepted decision's safety/qualification checkpoints](evide
 | MP-0 | Final preset/recipe/import contracts, authority and migration/recovery decisions; existing manual-installer parity/macOS pairing repairs with failing-old-source regressions; fixture inventories for named slicer versions | ACCEPTED 2026-09-12 — [contracts/29 bridge tests/six cross-builds](evidence/gate-13/MAKE_PLATE_MP0_RESULTS.md); native device checks remain open |
 | MP-1 | Windows/Linux Bambu preset discovery/import/explicit refresh, inheritance/geometry/secret filtering and authorization negative controls; saved snapshots usable without relay. Then Orca and Prusa conformance recorded independently | IN PROGRESS — Mac-local import deferred by owner; Windows/Linux discovery/consent, native Windows/lifecycle and persistence/recovery remain open; browser planning scope unchanged |
 | MP-2 | STL instances, saved recipe lifecycle, deterministic conservative packing/manual editing, source preservation, boundary/height checks, cancellation and memory/time limits, tablet interaction | IN PROGRESS — geometry, schema-19 recipe recovery, source-selection/planning/lifecycle API and three-engine browser editor verified; owner acceptance and native prerequisites remain separate |
-| MP-3 | Editable unsliced 3MF, scoped generated-artifact handoff and actual Bambu/Orca/Prusa round trips; no stale prepared data, silent scale changes or shell/default-opener fallback | IN PROGRESS — exact-source 3MF generation and saved-version download implemented and automated; consumer round trips and generated-artifact bridge handoff remain open |
+| MP-3 | Editable unsliced 3MF, scoped generated-artifact handoff and actual Bambu/Orca/Prusa round trips; no stale prepared data, silent scale changes or shell/default-opener fallback | IN PROGRESS — generation/download, three Linux CLI geometry round trips and exact generated-artifact bridge download implemented and automated; native desktop handler/slicer/printer-selection behavior remains unqualified |
 | MP-4 | Migration/export/backup/restore/rollback, auth/audit/abuse checks, matched web/API/bridge evidence and updated release limitations; rejoin Gate 13C | NOT STARTED |
 
 Each completed slice records exact source/build, commands, expected/actual results,
@@ -654,6 +654,54 @@ unobserved physical/native behavior explicitly; do not invent device passes.
 Platform evidence or explicit owner support decisions remain necessary. Gate 12's desktop deferral
 and G13-01's performance deferral are unchanged. The frozen Gate 5 candidate stays
 at `f6ff55b`; this work does not authorize the agent to push or publish.
+
+### MP-3 generated-plate handoff checkpoint — October 28
+
+The API/web/bridge now share an additive `generated_plate` role for the three
+built-in Bambu/Orca/Prusa adapters, restricted to unsliced `.3mf`. Catalog/config
+schema remains 1; older bridges reject the unknown role. Legacy asset grants and
+custom-adapter roles are unchanged. The separate purpose-derived signing key,
+strict claims and `/plates/handoff/redeem` route confer only download authority,
+never preset import, slicing or settings writes.
+
+The 90-second grant binds the issuing user/session, exact immutable recipe version
+and digest, exporter/derived identity, byte SHA-256/size/filename and selected
+adapter. Every redemption rechecks current authority, source/target lifecycle and
+full original bytes. There is no durable derived-file cache. The bridge validates
+strict protocol fields, exact response metadata and streamed byte digest, refuses
+redirects, creates downloads exclusively and removes only its own partial file on
+failure. A previously downloaded file is never overwritten.
+
+The editor requires explicit slicer choice, prepares a short-lived link and waits
+for a separate user **Open in…** action. Dirty/version/adapter changes or expiry
+remove that link. No native application starts merely by opening a recipe or
+preparing the grant. The original API base is retained across the request. Users
+must select and verify the printer, placement, units and settings in the slicer.
+
+[Handoff evidence](evidence/gate-13/make-plate-handoff-20261028.json) records:
+
+- All **802 API tests** and **130 web tests** in 25 files, typecheck/build.
+- Six actual React/full-API workflows across Chromium/Firefox/WebKit at desktop
+  and tablet widths, all three selected adapters per workflow, exact byte equality,
+  dirty-link removal and unchanged source/two-version portable recovery.
+- CA-verified Go/Python HTTPS redemption for all three adapters, with wrong
+  checksum/adapter and revoked-session denial; no slicer launch.
+- Full Go race/vet, six Linux/Windows/macOS × amd64/arm64 builds and native Windows
+  execution of the three new generated-plate test entrypoints with no skips.
+  `cmd ver` reports `10.0.26200.9711`; local/remote test-executable hashes match.
+  The existing SSH token remains administrator-enabled, not non-admin evidence.
+
+The source inventory and retained failures are explicit. No workstation UI, real
+profiles, slicers, handlers, installations or policies were changed. After the
+second power outage, `git fsck --full --no-dangling` passed without another repair.
+Owner ROADMAP/Desktop Architecture edits and the friend's task remain untouched.
+
+**Not closed:** native desktop handler/slicer/printer-selection behavior, native
+preset/profile/version qualification and matched import activation, MP-4 final
+candidate recovery/integration, current image-security disposition and release
+artifacts. The owner was asked separately for scoped native UI/profile-read
+permission; absent an explicit reply, the no-UI/no-profile boundary still applies.
+No push, tag, release or final owner UI-review container follows from this checkpoint.
 
 ## References and known format constraints
 

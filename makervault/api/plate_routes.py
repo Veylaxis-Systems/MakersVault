@@ -10,6 +10,7 @@ from db import engine
 from plate_geometry import PlateError
 import plate_jobs
 import plate_export_service
+import plate_handoff
 import plate_service as service
 from preset_contract import exact
 from preset_routes import PrivateJSONResponse, bounded_json
@@ -150,6 +151,31 @@ async def export_plate(recipe_id: str, request: Request, principal=Depends(requi
         exact(body, {"version_id", "sha256"})
         artifact = await plate_jobs.execute(request, plate_export_service.generate, engine, principal,
             recipe_id, body["version_id"], body["sha256"], dispose=lambda value: value.close())
+        try:
+            return PlateDownload(artifact)
+        except BaseException:
+            artifact.close()
+            raise
+
+
+@router.post("/plate-recipes/{recipe_id}/handoff")
+async def create_plate_handoff(recipe_id: str, request: Request, principal=Depends(require_auth)):
+    return await planning(request, plate_handoff.create, principal, recipe_id,
+                          await bounded_json(request, 4096, kind="Plate"))
+
+
+@router.get("/plates/handoff/redeem")
+async def redeem_plate_handoff(request: Request):
+    authorization = request.headers.get("Authorization", "")
+    if not authorization.startswith("MakerVault-Handoff "):
+        raise HTTPException(401, "Plate handoff grant required")
+    payload = plate_handoff.decode(authorization[len("MakerVault-Handoff "):])
+    if (request.headers.get("X-MakerVault-Handoff-Tool") != "open"
+        or request.headers.get("X-MakerVault-Handoff-Role") != plate_handoff.ROLE
+        or request.headers.get("X-MakerVault-Handoff-Adapter") != payload["adapter_id"]):
+        raise HTTPException(403, "Plate handoff grant is not valid for this tool, role or adapter")
+    with public_errors():
+        artifact = await plate_jobs.execute(request, plate_handoff.redeem, engine, payload, dispose=lambda value: value.close())
         try:
             return PlateDownload(artifact)
         except BaseException:

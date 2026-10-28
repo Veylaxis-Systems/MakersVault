@@ -28,8 +28,10 @@ API and browser-editor integration slices. The editor passes 103 web tests and 2
 browser workflows, including six using the complete real API/workers/database and
 portable recovery of browser-created versions; see [the evidence](evidence/gate-13/make-plate-editor-20261028.json).
 This does not qualify native preset import or close owner acceptance. MP-3 now has
-bounded unsliced 3MF export/download; generated-artifact bridge handoff and actual
-slicer round trips remain open. MP-4 has not started.
+bounded unsliced 3MF export/download, Linux CLI geometry round trips in all three
+slicers and exact generated-artifact bridge download checks. Native desktop
+handler/slicer/printer-selection behavior remains unqualified. MP-4's final
+matched-candidate integration has not started.
 A successful bridge/parser test is not a completed
 user-facing feature. New Mac preset import, desktop Gate 12 and CNC remain
 deferred. The owner's G13-01 performance-tuning deferral is unchanged.
@@ -461,3 +463,30 @@ rearrangement was explicitly disabled. This does not qualify desktop handler/UI,
 printer selection, owner Bambu 2.8.0.6, Windows/macOS or native preset activation.
 No workstation was modified. Generated-artifact handoff and those remaining checks
 still precede a release-ready claim or the final owner UI-review container.
+
+### Latest checkpoint: exact generated-plate bridge handoff
+
+The second outage left Git intact: full integrity verification passed without a
+new repair. The resumed work now connects saved valid plates to an explicit
+Bambu/Orca/Prusa choice and a user-initiated, short-lived **Open in…** link.
+Generated plates use separate download-only authority, not a stored-asset grant
+or preset-import capability. Revocation, lifecycle and full source bytes are
+rechecked on redemption. The bridge verifies size/identity/SHA-256, refuses
+redirects and removes partial downloads without overwriting existing files.
+No slicing, settings embedding, printer selection or control is added.
+
+All 802 API tests, 130 web tests/typecheck/build, six real browser/API workflows,
+three-adapter CA-verified HTTPS wire checks, full Go race/vet and six platform
+cross-builds pass. Native Windows passes the three new download/protocol entrypoints
+and their subcases using an exact hash-matched test executable; `cmd ver` reports
+`10.0.26200.9711`. This is synthetic no-UI qualification under the existing
+administrator-enabled SSH token, not ordinary non-admin or native slicer proof.
+The [source-bound manifest](evidence/gate-13/make-plate-handoff-20261028.json)
+retains successful captures, output hashes, browser recovery and failed attempts.
+
+**Release remains open:** native preset UI/profile/version checks and matched
+production import dispatch; native desktop slicer behavior; final MP-4/security
+and artifact qualification. Scoped native UI/profile-read permission was requested
+separately and is not assumed. No manual-test chores are assigned in its place.
+The final UI-review container is not started, nothing is pushed/published, and the
+friend's folder-search task remains untouched.

@@ -69,6 +69,24 @@ const server=http.createServer((req,res)=>{
             assert.equal(exportBytes.length,Number(generated.headers()['content-length']));
             assert.equal(download.suggestedFilename(),`plate-${generated.headers()['x-makersvault-plate-identity']}.3mf`);
             await page.getByText(/^Downloaded unsliced version 1\./).waitFor();
+            assert(await page.getByRole('button',{name:'Prepare slicer link',exact:true}).isDisabled());
+            const handoffAdapters=[];
+            for(const [adapter,label] of Object.entries({bambu:'Bambu Studio',orca:'OrcaSlicer',prusa:'PrusaSlicer'})){
+              await page.getByLabel('Open plate with',{exact:true}).selectOption(adapter);
+              await page.getByRole('button',{name:'Prepare slicer link',exact:true}).click();
+              const link=page.getByRole('link',{name:'Open in '+label,exact:true});await link.waitFor();
+              const protocol=new URL(await link.getAttribute('href'));
+              assert.equal(protocol.protocol,'makersvault-open:');
+              assert.equal(protocol.searchParams.get('role'),'generated_plate');assert.equal(protocol.searchParams.get('adapter'),adapter);
+              assert.equal(protocol.searchParams.get('sha256'),exportSHA);assert.equal(Number(protocol.searchParams.get('size')),exportBytes.length);
+              assert.equal(protocol.searchParams.get('redeem'),origin+'/api/plates/handoff/redeem');
+              // Deliberately do not click/launch native UI. Redeem the scoped grant
+              // without cookies and compare exact bytes from the real worker.
+              const response=await fetch(protocol.searchParams.get('redeem'),{headers:{Authorization:'MakerVault-Handoff '+protocol.searchParams.get('grant'),
+                'X-MakerVault-Handoff-Tool':'open','X-MakerVault-Handoff-Role':'generated_plate','X-MakerVault-Handoff-Adapter':adapter}});
+              assert.equal(response.status,200);assert.equal(crypto.createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex'),exportSHA);
+              handoffAdapters.push(adapter);
+            }
             // Persist a truthful invalid draft: both copies deliberately overlap.
             // Packing order is stable instance identity, not the list's index.
             const anchor=first.version.content.instances[0],angle=anchor.transform.rotation_z_degrees*Math.PI/180;
@@ -78,6 +96,8 @@ const server=http.createServer((req,res)=>{
             await page.getByRole('button',{name:/^2\. fixture.stl/}).click();
             await page.getByLabel('Left X (mm)',{exact:true}).fill(String(left));await page.getByLabel('Left X (mm)',{exact:true}).press('Tab');
             assert(await page.getByRole('button',{name:'Download unsliced 3MF',exact:true}).isDisabled());
+            assert(await page.getByRole('button',{name:'Prepare slicer link',exact:true}).isDisabled());
+            assert.equal(await page.getByRole('link',{name:/^Open in /}).count(),0);
             await page.getByLabel('Front Y (mm)',{exact:true}).fill(String(front));await page.getByLabel('Front Y (mm)',{exact:true}).press('Tab');
             await page.getByRole('button',{name:'Validate layout',exact:true}).click();
             await page.getByText('Insufficient object spacing',{exact:true}).first().waitFor();
@@ -100,7 +120,7 @@ const server=http.createServer((req,res)=>{
             const restored=await context.request.post(origin+'/api/plate-recipes/'+recipe.id+'/restore',{data:{},headers});assert.equal(restored.status(),200);
             assert.deepEqual(errors,[]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
             await page.screenshot({path:`/evidence/actual-${engine}-${viewport.width}.png`,fullPage:true});
-            results.push({engine,viewport,recipe_id:recipe.id,versions:2,source_sha256:first.version.content.instances[0].source.sha256,first_recipe_sha256:first.version.sha256,invalid_second_version:true,original_version_equal:true,export_sha256:exportSHA,export_bytes:exportBytes.length,export_history_equal:true,invalid_dirty_archived_export_refused:true,status:'passed'});
+            results.push({engine,viewport,recipe_id:recipe.id,versions:2,source_sha256:first.version.content.instances[0].source.sha256,first_recipe_sha256:first.version.sha256,invalid_second_version:true,original_version_equal:true,export_sha256:exportSHA,export_bytes:exportBytes.length,export_history_equal:true,invalid_dirty_archived_export_refused:true,exact_handoff_adapters:handoffAdapters,native_launch:false,status:'passed'});
           }catch(error){await page.screenshot({path:`/evidence/actual-failed-${engine}-${viewport.width}.png`,fullPage:true});fs.writeFileSync(`/evidence/actual-failed-${engine}-${viewport.width}.html`,await page.content());throw error;}
           finally{await context.close();}
         }
