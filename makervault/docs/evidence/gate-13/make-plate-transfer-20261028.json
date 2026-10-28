@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "scoped_transfer_and_review_ui_verified_production_dispatch_inactive",
+  "source": {
+    "base_revision": "eca1d2a1d6483818a648945b2712ad682b16f940",
+    "uncommitted_during_checks": true,
+    "scope": [
+      "makervault/slicer-bridge",
+      "makervault/web",
+      "makervault/api",
+      "makervault/scripts/tests/preset-transfer-browser.cjs",
+      "makervault/scripts/tests/preset-settings-browser.cjs"
+    ],
+    "excluded": "Markdown and owner documents; no clean-worktree assertion.",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted deduplicated array of {file,sha256}) from git ls-files -co --exclude-standard, excluding Markdown.",
+    "files": 357,
+    "sha256": "cd6a96aa311e4b813f3d666e8bb3c4a523fb05c1291bcde33341d0d0168efbeb",
+    "captured_at": "2026-10-28T17:40:46.937Z",
+    "timing": "Final post-fix bytes. Initial failed attempts predate their respective fixes; bridge runtime/tests unchanged through final Go/browser/native/build captures. Web-only changes occurred during bridge captures."
+  },
+  "linux": {
+    "top_level_passes": 251,
+    "skips": 0,
+    "failures": 0,
+    "race_detector": true,
+    "vet": true,
+    "unprivileged": true,
+    "fixture_bind_mount_negatives_executed": true
+  },
+  "windows": {
+    "top_level_passes": 195,
+    "skips": 0,
+    "failures": 0,
+    "os_version": "10.0.26200.0",
+    "architecture": "amd64",
+    "administrator_enabled_token": true,
+    "non_admin_qualified": false,
+    "native_ui_qualified": false,
+    "real_profiles_read": false,
+    "slicer_launched": false,
+    "installation_or_policy_changes": false,
+    "binaries": [
+      {
+        "package": "printerpreset",
+        "sha256": "55ad20eb7cc0b94bbab9bb90542c9716a862b4556df0d6de93ae246d16154e00",
+        "bytes": 6298624,
+        "remote_matched": true
+      },
+      {
+        "package": "presetfiles",
+        "sha256": "cfd9a9500cda75ac617f77dcf92a5e53a6a92346e468b8bf7ad50da46e7d6217",
+        "bytes": 6483456,
+        "remote_matched": true
+      },
+      {
+        "package": "presetworker",
+        "sha256": "2fc17e29a5d9d98e02fd8846defe84f57b2b50e262d015b92c00df985cf25736",
+        "bytes": 6551040,
+        "remote_matched": true
+      },
+      {
+        "package": "presetconsent",
+        "sha256": "4168f1f37d107c166ec2e699202f01b3049fe3ff72723832ca5bce29606f64a2",
+        "bytes": 15706112,
+        "remote_matched": true
+      },
+      {
+        "package": "presetui",
+        "sha256": "7e227a5993d2e73325aac0df55554c8777092c7ab15b03870e3244f0744ace1e",
+        "bytes": 6328832,
+        "remote_matched": true
+      },
+      {
+        "package": "presetimport",
+        "sha256": "59bc205ac8a1fe605d681144c6dbb6f10af70ad51a542bbeff3d166cfe15a6e8",
+        "bytes": 12413440,
+        "remote_matched": true
+      }
+    ],
+    "inspection": "Older --inspect environment runner, not a native UI pass."
+  },
+  "cross_builds": {
+    "targets": [
+      "linux/amd64",
+      "linux/arm64",
+      "windows/amd64",
+      "windows/arm64",
+      "darwin/amd64",
+      "darwin/arm64"
+    ],
+    "bridge_plus_consent_ui_worker_transfer": true,
+    "mac_local_import_still_refused": true
+  },
+  "local_browser": {
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "widths": [
+      1024,
+      390
+    ],
+    "scenarios": 103,
+    "new_transfer_scenarios": 36,
+    "new_transfer_stages": 348,
+    "fixture_sha256": "0eabb9e21847c7741e2fc7fcf1d73b87b7b6d6ab213aa74538b510059726a23f",
+    "reports": [
+      {
+        "file": "local-http-browser-results.json",
+        "sha256": "0209439da23dc32bd8ff9cce86875a1225a831d346b184fc856ff74e4cce3372",
+        "scenarios": 25
+      },
+      {
+        "file": "async-picker-browser-results.json",
+        "sha256": "fd6b464c95cba904aefc3206e45a3201a7f606f8237ab77334fcb8e5f674c456",
+        "scenarios": 30
+      },
+      {
+        "file": "adapter-browser-results.json",
+        "sha256": "e4a2792144a866df9b75bcbc930174334481be39db674cd61af7d0f4f738900d",
+        "scenarios": 12
+      },
+      {
+        "file": "transfer-browser-results.json",
+        "sha256": "c178e583172c500c2feded63dc2105651d5979fdce4908b0fc3550333179eab6",
+        "scenarios": 36
+      }
+    ],
+    "scope": "Actual local HTTP/forms with synthetic profile readers and remote approval dependencies; no native UI or real remote API."
+  },
+  "settings_browser": {
+    "scenarios": 30,
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "widths": [
+      1024,
+      390
+    ],
+    "sha256": "4b071b4dd624c0f2f3537e3407b99144b3cd18256dfe1b7849b66f08177e21da",
+    "scope": "isolated real React UI with synthetic API responses; no native launch or live vault",
+    "no_protocol_launched": true
+  },
+  "web": {
+    "unit_tests": 91,
+    "test_files": 21,
+    "typecheck": true,
+    "production_build": true
+  },
+  "api_interoperability": {
+    "adapters": [
+      "bambu",
+      "orca",
+      "prusa"
+    ],
+    "transport": "Real Go client and Python scoped routes over CA-verified isolated loopback HTTPS; disposable fixture vault.",
+    "claim_approval_submit_commit": true,
+    "saved_snapshots": 3,
+    "viewer_read_only": true,
+    "fixture_sha256": "df7665871d8ca8ef090ec52143d1109f3b67ef1685a312176746e59a4764b8c7",
+    "not_browser_or_native_ui": true
+  },
+  "fuzz": {
+    "target": "FuzzPresetImportProtocol",
+    "seconds": 10,
+    "executions": 149677,
+    "scope": "Short mutation smoke; not exhaustive fuzzing."
+  },
+  "retained_failures": {
+    "preset-web1": "URLSearchParams.keys unavailable in existing TypeScript lib; changed to forEach, no compiler setting relaxation.",
+    "transfer-api1": "Test drill imported httpx rather than the locked httpx2 package; fixture corrected, no dependency update.",
+    "transfer-api2": "Fixture supplied unused AUTH_ENABLED env instead of existing AUTH_USERNAME/AUTH_PASSWORD; corrected isolated test environment.",
+    "preset-settings-browser1": "Implicit select labels included option text; explicit Slicer/Save as accessible names added and all 30 scenarios rerun."
+  },
+  "limitations": [
+    "Production bridge main/installed handlers remain unchanged; scoped transfer is not activated end-to-end.",
+    "No native browser/folder-picker UI, installed profile/application-version conformance, non-admin Windows token or slicer round trip is qualified.",
+    "MP-1 stays open; MP-2–MP-4 and final security/release qualification remain open.",
+    "Mac-local preset import remains deferred; existing file-open protocols are unchanged.",
+    "No push, publication, live-vault change or contributor-task implementation."
+  ],
+  "captures": [
+    {
+      "name": "containment-release-completion-20261028-transfer1",
+      "started_at": "2026-10-28T17:05:04.860Z",
+      "finished_at": "2026-10-28T17:06:06.343Z",
+      "duration_seconds": 61.483,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 3842,
+          "sha256": "3be4106f310f8c5462cddffebf9e12344601b5dab52503194c6d671184a4e33f"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-consent2",
+      "started_at": "2026-10-28T17:11:27.186Z",
+      "finished_at": "2026-10-28T17:12:43.187Z",
+      "duration_seconds": 76.001,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 68002,
+          "sha256": "934ebe0ed2a1e0fcd7e4a94faef1cf6731cefd78b012f9ac5fe8068f0da97d54"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-preset-web1",
+      "started_at": "2026-10-28T17:18:57.241Z",
+      "finished_at": "2026-10-28T17:19:03.263Z",
+      "duration_seconds": 6.022,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 6111,
+          "sha256": "4592dbc84db19569ae877f549f9b0eca85a3e5a4b7b2a6b0193865442a1107be"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-preset-web2",
+      "started_at": "2026-10-28T17:19:35.770Z",
+      "finished_at": "2026-10-28T17:19:45.241Z",
+      "duration_seconds": 9.471,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 8729,
+          "sha256": "65296ddf2fc083cfe52ab7f37104774360fa26556b7c94290eb7b3bce0f4ab1e"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-api1",
+      "started_at": "2026-10-28T17:22:44.079Z",
+      "finished_at": "2026-10-28T17:23:13.232Z",
+      "duration_seconds": 29.153,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 167,
+          "sha256": "c3f2191841962e7d6b980059c91b34ac3932d06dcc5e0e0f13d9075ea77094d6"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-api2",
+      "started_at": "2026-10-28T17:29:04.715Z",
+      "finished_at": "2026-10-28T17:29:34.095Z",
+      "duration_seconds": 29.38,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 381,
+          "sha256": "056f64b32e92f3602fc388a007eb0c10e67a8300957872e6139e215e89ac34cd"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-api3",
+      "started_at": "2026-10-28T17:30:26.401Z",
+      "finished_at": "2026-10-28T17:30:58.925Z",
+      "duration_seconds": 32.524,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 260,
+          "sha256": "5195c50a12cd7bbbc09b885c8237405cfd012a02c4d2daf39f4c4a33e220302f"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-browser1",
+      "started_at": "2026-10-28T17:32:00.801Z",
+      "finished_at": "2026-10-28T17:34:42.907Z",
+      "duration_seconds": 162.106,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 1080,
+          "sha256": "9aa5b71de30de17be5761a9b866db066cfb3c81e9f78131905ff64802c2c4573"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-preset-settings-browser1",
+      "started_at": "2026-10-28T17:34:12.871Z",
+      "finished_at": "2026-10-28T17:34:23.527Z",
+      "duration_seconds": 10.656,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 373,
+          "sha256": "1c7feab1a2c6c510f433fa5402ce4ef263a58bee01d4e1203539747811e5d10a"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 255,
+          "sha256": "4d094eb9a70ecbfae93323c54226061bf460d468e287008451ac9c8308e154af"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-preset-settings-browser2",
+      "started_at": "2026-10-28T17:35:01.741Z",
+      "finished_at": "2026-10-28T17:35:40.501Z",
+      "duration_seconds": 38.76,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 387,
+          "sha256": "c8a404e81d5237d1c0481ae82811ba4d1fddfe846d3673c8225073d432b4ab34"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-final1",
+      "started_at": "2026-10-28T17:35:25.950Z",
+      "finished_at": "2026-10-28T17:36:37.667Z",
+      "duration_seconds": 71.717,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 68002,
+          "sha256": "a19fda2ef6b50654e17cd3706295a1d90a71e5472343c9bfefcbb2348fe6e449"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-preset-web3",
+      "started_at": "2026-10-28T17:36:55.228Z",
+      "finished_at": "2026-10-28T17:37:04.969Z",
+      "duration_seconds": 9.741,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 8806,
+          "sha256": "366f8e1784e1117cf7d852bf343564390efa8edee41412439812feaf4587a8d9"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-build1",
+      "started_at": "2026-10-28T17:35:24.770Z",
+      "finished_at": "2026-10-28T17:38:57.953Z",
+      "duration_seconds": 213.183,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-fuzz1",
+      "started_at": "2026-10-28T17:38:00.761Z",
+      "finished_at": "2026-10-28T17:38:45.876Z",
+      "duration_seconds": 45.116,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 532,
+          "sha256": "85a6ac3c03410676e7f60ec87a0ddccc74330c55494ed4738291a94b2882bd33"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-transfer-windows1",
+      "started_at": "2026-10-28T17:39:35.267Z",
+      "finished_at": "2026-10-28T17:39:46.004Z",
+      "duration_seconds": 10.737,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 54908,
+          "sha256": "1d5c1cb24677241c504752c99d0868c1d07af3fc59e16c68b70d4b83111e8573"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 103,
+          "sha256": "a3a81f48dbc38e5cb8a342b8e49b2266cde9fda6119527dbc8ad41c042bca24c"
+        }
+      ]
+    }
+  ]
+}

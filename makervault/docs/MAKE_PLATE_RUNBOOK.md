@@ -48,6 +48,23 @@ next connect the separate scoped claim, matching-code approval and staged import
 The [consent evidence](evidence/gate-13/make-plate-consent-adapters-20261028.json)
 retains the initial cross-build capture cut off by the wrapper; it is not a pass.
 
+**Scoped-transfer/review continuation, October 28:** the strict HTTPS Go client,
+separate local connect/matching-code/read/send sequence and Machine-scoped web
+review/settings panel now exist. Real Go/Python HTTPS claim→approval→staging→commit
+passes independently for Bambu, Orca and Prusa in a disposable fixture vault.
+The browser cannot save without explicit selections; refresh pins the reviewed
+version, overrides require confirmation, and archive/restore preserves snapshots.
+Checks pass: 251 Linux race-tested top-level entries with no skips, 195 native
+Windows synthetic entries, 103 local HTTP/browser scenarios, 30 web-panel workflows,
+91 web unit tests/typecheck/build, six-target builds and a short protocol fuzz run.
+See [transfer evidence](evidence/gate-13/make-plate-transfer-20261028.json), including
+four retained failed attempts and their fixes. Production main/handler dispatch
+is unchanged. Native desktop UI, installed profile/version conformance and matched
+activation remain open; the Windows token is still administrator-enabled. This is
+not MP-1 closeout or a completed Make Plate feature. Continue safe MP-2 foundations
+while native permission/qualification remains separately unresolved; no later gate
+may mask or waive MP-1's open checks.
+
 **Decision date:** 2026-09-12. **Entry:** `4858147` (schema 17).
 **Status:** MP-0 and [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md) accepted
 2026-09-12. MP-1 is in progress: Bambu projection, Linux file access and the

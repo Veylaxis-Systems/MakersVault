@@ -333,3 +333,37 @@ browser scenarios across Chromium/Firefox/WebKit at desktop and tablet widths.
 See [consent evidence](evidence/gate-13/make-plate-consent-adapters-20261028.json).
 These remain inactive foundations; authenticated metadata transfer and the finished
 Make Plate feature are not delivered by this checkpoint.
+
+### Scoped transfer and preset review
+
+The next continuation implements a separate capability-bound HTTPS client and
+connect/matching-code/read/review/send consent sequence, with a Machine-scoped
+web panel for stored presets, explicit import/refresh, immutable-version conflict
+handling, separately confirmed overrides and archive/restore. Viewer access stays
+read-only. Capabilities are not placed in DOM links, browser storage or logs.
+
+The real Go client and Python scoped routes pass isolated CA-verified HTTPS
+claim, browser approval, staging and commit for all three adapters. A disposable
+vault retains all three snapshots; current viewer permissions deny new imports.
+The final Go race/vet run passes 251 top-level entries with no skips, including
+unprivileged bind/permission negatives. Six platform builds pass. Native Windows
+passes 195 synthetic entries across six packages with matched executable hashes;
+one expected untrusted-certificate negative logs a loopback TLS rejection. No
+native UI, installed profiles, slicer launch, installation or policy change occurs.
+The administrator-enabled-token limitation remains; this is not non-admin proof.
+
+Three-engine desktop/tablet checks pass 103 local HTTP consent scenarios and 30
+actual React-panel workflows. Those browser fixtures use synthetic dependencies;
+they do not claim native dialogs or installed-slicer conformance. The web passes
+91 unit tests, typecheck and production build. A ten-second protocol fuzz smoke
+passes 149,677 executions, not exhaustive fuzzing. Four failed attempts remain
+recorded: a TypeScript library-method mismatch, two integration-fixture setup
+errors and ambiguous implicit select labels; corrected reruns pass without
+loosening compiler settings, TLS or authority checks.
+
+The [source-bound transfer manifest](evidence/gate-13/make-plate-transfer-20261028.json)
+records all captures. Production bridge main and installed-handler dispatch remain
+unchanged pending matched/native qualification; MP-1 is still open. Continue safe
+plate-planning foundations without claiming later work closes that gap. The
+friend's task remains reserved, owner documents untouched, and no release/push or
+final UI-review container is implied by this checkpoint.

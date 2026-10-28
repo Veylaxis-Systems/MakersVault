@@ -34,6 +34,11 @@ func TestMain(m *testing.M) {
 	if len(os.Args) == 2 && os.Args[1] == "--local-prusa-fixture" {
 		os.Exit(serveAdapterBrowserFixture("prusa"))
 	}
+	for _, adapter := range []string{"bambu", "orca", "prusa"} {
+		if len(os.Args) == 2 && os.Args[1] == "--transfer-"+adapter+"-fixture" {
+			os.Exit(serveTransferBrowserFixture(adapter))
+		}
+	}
 	if len(os.Args) == 2 && os.Args[1] == presetworker.Argument {
 		os.Exit(presetworker.Serve(os.Stdin, os.Stdout))
 	}
