@@ -285,7 +285,7 @@ are validated independently before an archive can be published or restored.
 The optional bridge-reported fingerprint is descriptive; it is not substituted
 for the server's snapshot/preview digest.
 
-V2 clean import stages schema 18, retains immutable snapshot history, and leaves
+Preset-only v2 clean import stages schema 18, retains immutable snapshot history, and leaves
 accounts, sessions, audit/recovery state, WebAuthn credentials/challenges and preset
 import requests empty. It does not reproduce workstation paths, claim secrets,
 verifiers, temporary previews, receipts, trust or derived plate caches. Raw backups
@@ -295,3 +295,46 @@ The offline verifier remains standard-library-only. When copying it away from
 the repository, ship `preset_contract.py` beside `mvault_verify.py` for v2 support;
 copying just the old single script does not establish v2 verification. V1 checking
 does not depend on that module. Unknown later required features must be rejected.
+
+## V2 addendum — plate recipes
+
+Schema-19 writers additionally require `plate-recipes-v1`. This is a required
+feature, not an optional catalog older readers may silently discard. Major v2
+archives without it remain readable and stage schema 18; v1 still stages schema
+12. Archives with it stage schema 19. Normal startup then performs any remaining
+additive migrations. The format major remains 2, with the complete sorted required
+feature set and the following catalogs appended after the two preset catalogs:
+
+- `plate-recipes`: `id`, `project_id`, `name`, `current_version`, `created_at`,
+  `updated_at`, nullable `archived_at`; sorted by ID.
+- `plate-recipe-versions`: `id`, `recipe_id`, `version`, nullable `preset_id`,
+  `preset_snapshot_id`, `machine_id`, plus `content`, `sha256`, `created_at`;
+  sorted by ID.
+- `plate-recipe-instances`: `version_id`, `instance_id`, nullable `asset_id`,
+  `revision_id`; sorted by version ID then instance ID.
+
+The version's digest covers canonical compact JSON content without a newline.
+Content contract 1 embeds the exact source identities/digests/byte sizes/full-STL
+bounds, explicit mm/inch interpretation, instance transforms, full immutable preset
+and descriptive Machine snapshots, algorithm/tolerance/spacing/clearance, captured
+geometry verdict and timestamp. The independent verifier recomputes the geometric
+verdict. Invalid or unplaced drafts are legal only with truthful invalid verdicts;
+no print-safety or present-file-availability claim follows from geometric validity.
+
+Every recipe has a contiguous version sequence from 1 through `current_version`.
+Active recipe names are unique per Project under SQLite `lower()` semantics.
+Every version has exactly its embedded instance IDs in the separate live-link
+catalog. Non-null live links must resolve to the same original identities and
+source/preset digests. Nullable links retain deletion tombstones; import never
+reconnects a tombstone even if that original ID exists elsewhere in the archive.
+Source membership, current filename, current revision, availability and target
+archive state never rewrite old versions. Existing payload catalogs carry managed
+source bytes; recipes introduce no byte cache or import authority.
+
+The standard-library offline verifier needs `plate_contract.py`,
+`plate_geometry.py` and `plate_records.py` alongside `mvault_verify.py` and
+`preset_contract.py` for this feature. The application importer also uses
+`plate_recovery.py` for its staged/published database audit. Unknown features,
+missing/extra catalogs, invalid history, conflicting links and forged verdicts fail
+verification before publication. This extension does not qualify the editor,
+generated 3MF, native slicer behavior or final matched release artifacts.

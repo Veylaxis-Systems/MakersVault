@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "mp2_recipe_persistence_and_recovery_verified_no_recipe_routes_or_editor",
+  "source": {
+    "base_revision": "86f8d561e9c47d3e6caf64edc6ebd64314b95713",
+    "uncommitted_during_checks": true,
+    "scope": "API and verification scripts excluding Markdown; owner documents excluded; no clean-worktree claim.",
+    "files": 171,
+    "sha256": "88094a6e9c62f4a5789998a0755681ffe16bb7ba1530130758d58de0d032690a",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(sorted deduplicated array of {file,sha256}) from git ls-files -co --exclude-standard.",
+    "timing": "Final API5 and lifecycle4 used unchanged inputs fingerprinted b8974077150f377e05905a926b49f8d24ac781cf5036273a7be20fc1484c2fda. Afterward, one extra blank EOF line was removed from plate_records.py for diff hygiene; the final source fingerprint above includes only that nonsemantic change. Earlier API4 passed before fixture import-path and composite-key regression fixes; harness2 used the same harness bytes as lifecycle4."
+  },
+  "runtime": {
+    "unit_test_image": "sha256:d8c9e37c5110983b93649ca13a339b3d5368b7e31244a72fc87f01894f9a0951",
+    "unit_test_source": "Current API read-only source bind",
+    "uid": 1000,
+    "network": "none",
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "lifecycle_images": {
+      "api": "sha256:4d11e98a8527a43d6ec74134a04ad58781c7aad08ef2bb0a949d6be5936b5158",
+      "web": "sha256:5906ba29663608cdc418ad831f97f0fa01c39fd4a77641f78e10fbb28fc074cd"
+    },
+    "lifecycle_version": "development-gate13b-dirty",
+    "release_candidate": false
+  },
+  "checks": {
+    "full_api_tests": 597,
+    "new_contract_and_persistence_tests": 64,
+    "skips": 0,
+    "python_harness_tests": 35,
+    "node_harness_tests": 28,
+    "release_contract": "passed",
+    "schema18_to19_failure_rollback": true,
+    "idempotent_upgrade": true,
+    "immutable_history": true,
+    "foreign_keys_on_and_off_deletion": true,
+    "raw_contract8": true,
+    "old_contract7_reaudit": true,
+    "portable_v1_and_preset_only_v2_retained": true,
+    "portable_recipe_v2_to_schema19": true,
+    "standalone_stdlib_verifier": true,
+    "multiple_version_composite_instance_keys": true,
+    "project_export3_detached_source_closure": true,
+    "actual_archived_source_bytes_hashed": true,
+    "raw_and_portable_authority_destruction": true,
+    "exact_stopped_schema4_rollback": true
+  },
+  "lifecycle": {
+    "benchmark_session_helper": "passed",
+    "dirty": true,
+    "exact_schema4_rollback": true,
+    "external_availability_normalized": true,
+    "fresh_identity_only": true,
+    "fresh_smoke": {
+      "generated_preview_restart_sha256": "81fe920eb6e9803d394e68e306d37ed3a13d9ed5d89d1649c6719ba852a97920",
+      "https_secure_cookie_csrf": true,
+      "logout_revocation": true,
+      "non_root_api_web": true,
+      "process_privileges": {
+        "api": {
+          "capabilities": {
+            "CapAmb": 0,
+            "CapBnd": 0,
+            "CapEff": 0,
+            "CapInh": 0,
+            "CapPrm": 0
+          },
+          "no_new_privileges": true,
+          "uid": 1000
+        },
+        "web": {
+          "capabilities": {
+            "CapAmb": 0,
+            "CapBnd": 0,
+            "CapEff": 0,
+            "CapInh": 0,
+            "CapPrm": 0
+          },
+          "no_new_privileges": true,
+          "uid": 101,
+          "workers": [
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            },
+            {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapBnd": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "no_new_privileges": true,
+              "uid": 101
+            }
+          ]
+        }
+      },
+      "restart_bytes": "1455ce259069704cf240787e3ba134426f9d6b04cdc49b7716a824ee905a65f6",
+      "schema": 19
+    },
+    "images": {
+      "api": "sha256:4d11e98a8527a43d6ec74134a04ad58781c7aad08ef2bb0a949d6be5936b5158",
+      "web": "sha256:5906ba29663608cdc418ad831f97f0fa01c39fd4a77641f78e10fbb28fc074cd"
+    },
+    "offline_portable_graph_equal": true,
+    "plate_fixture_versions": 2,
+    "plate_recipe_history_preserved": true,
+    "portable_format": 2,
+    "portable_import_schema": 19,
+    "portable_members_compared": 23,
+    "portable_staged_pair_verified": true,
+    "portable_startup_schema": 19,
+    "pre_start_revocation": true,
+    "preset_import_authority_destroyed": true,
+    "preset_snapshot_history_preserved": true,
+    "raw_restore_contract": 8,
+    "refusals": [
+      "nonempty_raw_target",
+      "corrupt_raw_archive",
+      "nonempty_portable_target"
+    ],
+    "revision": "86f8d561e9c47d3e6caf64edc6ebd64314b95713",
+    "startup_audit": true,
+    "startup_preview_reconciliation": "legacy_3mf_pending",
+    "status": "passed",
+    "upgrade": "4-to-19",
+    "version": "development-gate13b-dirty"
+  },
+  "failures": [
+    {
+      "capture": "plate-persistence1",
+      "cause": "Fixture preset timestamp used +00:00 rather than the established portable UTC-Z format; corrected fixture and explicitly enforced UTC-Z for new recipe timestamps."
+    },
+    {
+      "capture": "plate-api2",
+      "cause": "Indentation error in an updated Project-export assertion; corrected before execution."
+    },
+    {
+      "capture": "plate-api3",
+      "cause": "Legacy verifier report assertion omitted newly returned required_features; golden archive byte digest remains unchanged."
+    },
+    {
+      "capture": "plate-harness1",
+      "cause": "Raw-restore assertion fixture still declared schema18; changed explicit expected schema to19 and added recipe preservation negatives."
+    },
+    {
+      "capture": "plate-lifecycle1",
+      "cause": "Relative script path resolved from capture helper repository root; rerun uses absolute script path."
+    },
+    {
+      "capture": "plate-lifecycle2",
+      "cause": "Offline fixture script directory lacked application module import path; added explicit fixture-local parent path."
+    },
+    {
+      "capture": "plate-lifecycle3",
+      "cause": "Real portable importer defect: instance records used an empty inventory key, colliding across versions. Importer now shares verifier composite keys; two-version roundtrip regression added."
+    }
+  ],
+  "limitations": [
+    "Persistence checkpoint, not Make Plate completion or MP-2 acceptance: no public recipe routes, source-selection/unit-review flow, interactive editor or 3MF output yet.",
+    "Production bridge dispatch stays inactive; MP-1 native UI, installed profile/version and matched activation remain open.",
+    "The lifecycle recipe is explicitly seeded in a stopped disposable fixture; it is not evidence of an implemented user-facing recipe creation flow.",
+    "Source bounds and saved geometry verdicts do not certify current source availability, manufacturing safety or slicer compatibility; later regeneration must recheck bytes and lifecycle.",
+    "No live vault, workstation UI/profile, handler, push, publication or final UI-review container action."
+  ],
+  "captures": [
+    {
+      "name": "containment-release-completion-20261028-plate-contract1",
+      "started_at": "2026-10-28T18:05:56.876Z",
+      "finished_at": "2026-10-28T18:05:58.598Z",
+      "duration_seconds": 1.722,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 99,
+          "sha256": "77a33dd1eae4050657fd9b1fe948582d92a3d45214e4019ff78e3058bb71c3b1"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-persistence1",
+      "started_at": "2026-10-28T18:21:48.559Z",
+      "finished_at": "2026-10-28T18:22:03.238Z",
+      "duration_seconds": 14.679,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 7245,
+          "sha256": "5f75a0d306474f5f139a9851fd55ed2b5f8d253181ddfba8ba28bb04118dd17f"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-persistence2",
+      "started_at": "2026-10-28T18:22:53.289Z",
+      "finished_at": "2026-10-28T18:23:08.720Z",
+      "duration_seconds": 15.431,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 100,
+          "sha256": "0975aaeb972ca0e46f4d39830c236e4e863b691ebe4267ff0cd118ca560b77e0"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-api2",
+      "started_at": "2026-10-28T18:24:02.809Z",
+      "finished_at": "2026-10-28T18:24:06.248Z",
+      "duration_seconds": 3.439,
+      "exit_code": 2,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 1683,
+          "sha256": "38f627c28fa31eab73aeae0edac6175ec7b060552df4ce861490590b45febe4f"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-api3",
+      "started_at": "2026-10-28T18:24:44.284Z",
+      "finished_at": "2026-10-28T18:26:52.163Z",
+      "duration_seconds": 127.879,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 2611,
+          "sha256": "8ebf1eda0b4d0ca27cd2f6e3ca7fe3adb01af47efa2d70c7e0e837829e3a6ac9"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-api4",
+      "started_at": "2026-10-28T18:28:09.085Z",
+      "finished_at": "2026-10-28T18:30:19.178Z",
+      "duration_seconds": 130.093,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 752,
+          "sha256": "8daca82829429502c43ca631d61b9340b6ad2f802f0f523b8d2cfe025bf53141"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-api5",
+      "started_at": "2026-10-28T18:32:31.567Z",
+      "finished_at": "2026-10-28T18:34:44.789Z",
+      "duration_seconds": 133.222,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 752,
+          "sha256": "9359609ef380ba30ab2c95056b4580257f9796a0d87c8768cf035b41bf6b9bda"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-harness1",
+      "started_at": "2026-10-28T18:29:23.529Z",
+      "finished_at": "2026-10-28T18:29:25.642Z",
+      "duration_seconds": 2.113,
+      "exit_code": 2,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 60,
+          "sha256": "5c1c09be7e452b1939b4890075e23e073dc1b4239df83f822377f193b970b631"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 6341,
+          "sha256": "5e724811ba08e56b2758a1ed8a8459d8288bfcf75b60dea50a779b4e42a46d0f"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-harness2",
+      "started_at": "2026-10-28T18:30:42.716Z",
+      "finished_at": "2026-10-28T18:30:46.249Z",
+      "duration_seconds": 3.533,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 6642,
+          "sha256": "6cb34c5ecc61dc957eaa161fa790925d5b614f21ec9fb71b43e67b3ff2942ca9"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 5505,
+          "sha256": "eef8041e26b5e99e2b13d4e23b56c1b399d17ca881a55f995c3daad15228950b"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-lifecycle1",
+      "started_at": "2026-10-28T18:28:23.461Z",
+      "finished_at": "2026-10-28T18:28:23.511Z",
+      "duration_seconds": 0.05,
+      "exit_code": 2,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 140,
+          "sha256": "e1db01cb62ec74d8c05f6da26661e3796e06fe7b01b07cbfe6160622b6a26895"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-lifecycle2",
+      "started_at": "2026-10-28T18:28:31.722Z",
+      "finished_at": "2026-10-28T18:28:58.739Z",
+      "duration_seconds": 27.018,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 116,
+          "sha256": "f2627b533eab042ef63a859184677b0d436ada8226122489054894d89bcc4cdc"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 1774,
+          "sha256": "9715c71b77e160736cd9d8d6143712e17e8b17d88da57b35a2e2961ff40b4573"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-lifecycle3",
+      "started_at": "2026-10-28T18:30:41.569Z",
+      "finished_at": "2026-10-28T18:31:26.437Z",
+      "duration_seconds": 44.868,
+      "exit_code": 1,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 286,
+          "sha256": "037ae32961872e0ef5411c89b84de99cc50cb681692d9c2dc942558bcbe397c5"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 2319,
+          "sha256": "21d921d5e3f0014158d82a7379eb573b1e4aae9084cdfa4749938c0fb99b1a8a"
+        }
+      ]
+    },
+    {
+      "name": "containment-release-completion-20261028-plate-lifecycle4",
+      "started_at": "2026-10-28T18:32:32.729Z",
+      "finished_at": "2026-10-28T18:33:49.449Z",
+      "duration_seconds": 76.72,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "file": "stdout.log",
+          "bytes": 3993,
+          "sha256": "076b3f253db50f89d9f51d77ed8315f66cd76fcbc94eabd51715ee73ae6bcc12"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

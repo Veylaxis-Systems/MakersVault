@@ -192,7 +192,7 @@ def test_v2_portable_roundtrip_preserves_history_without_authority(vault, tmp_pa
     imported = import_archive(archive, target, tmp_path / "restored-storage")
     assert imported["staged_audit"]["logical_records"]["printerpreset"] == 1
     with sqlite3.connect(target) as connection:
-        assert connection.execute("SELECT MAX(version) FROM schema_migration").fetchone()[0] == 18
+        assert connection.execute("SELECT MAX(version) FROM schema_migration").fetchone()[0] == 19
         assert connection.execute("SELECT COUNT(*) FROM useraccount").fetchone()[0] == 0
         assert connection.execute("SELECT COUNT(*) FROM presetimportrequest").fetchone()[0] == 0
         assert audit_presets(connection)["invalid_preset_snapshot_ids"] == []
@@ -218,8 +218,8 @@ def test_raw_restore_destroys_ephemeral_imports_and_preserves_content(vault):
 def test_older_schema_upgrade_is_additive_and_repeatable(tmp_path):
     engine = create_engine(f"sqlite:///{tmp_path / 'old.db'}")
     assert run_migrations(engine, MIGRATIONS[:17]) == 17
-    assert run_migrations(engine) == 18
-    assert run_migrations(engine) == 18
+    assert run_migrations(engine, MIGRATIONS[:18]) == 18
+    assert run_migrations(engine, MIGRATIONS[:18]) == 18
     with engine.connect() as connection:
         assert connection.exec_driver_sql("SELECT COUNT(*) FROM printerpreset").scalar() == 0
     with pytest.raises(RuntimeError):
@@ -238,7 +238,7 @@ def test_failed_preset_migration_rolls_back_ddl_and_history(tmp_path):
     with engine.connect() as connection:
         assert connection.exec_driver_sql("SELECT MAX(version) FROM schema_migration").scalar_one() == 17
         assert connection.exec_driver_sql("SELECT COUNT(*) FROM sqlite_master WHERE name='printerpreset'").scalar_one() == 0
-    assert run_migrations(engine) == 18
+    assert run_migrations(engine, MIGRATIONS[:18]) == 18
     engine.dispose()
 
 
@@ -281,7 +281,7 @@ def test_independent_adapter_claim_and_golden_persistence(vault, adapter_id):
     assert stored["effective"] == effective(projected, {})
 
 
-def test_schema18_raw_backup_represents_content_and_operational_state(vault, tmp_path):
+def test_current_raw_backup_represents_preset_content_and_operational_state(vault, tmp_path):
     request, _, _, _, commit = stage(vault)
     service.commit(vault.engine, vault.principal, request["id"], commit)
     start(vault)
@@ -290,10 +290,10 @@ def test_schema18_raw_backup_represents_content_and_operational_state(vault, tmp
         archive.add(vault.database, arcname="app.db")
     with tarfile.open(storage_tar, "w"):
         pass
-    backup = tmp_path / "schema18.backup.tar.gz"
-    manifest = create_backup(database_tar, storage_tar, backup, "development", "schema18-fixture")
-    assert manifest["recovery_contract_version"] == 7
-    assert manifest["database"]["schema_version"] == 18
+    backup = tmp_path / "current.backup.tar.gz"
+    manifest = create_backup(database_tar, storage_tar, backup, "development", "current-fixture")
+    assert manifest["recovery_contract_version"] == 8
+    assert manifest["database"]["schema_version"] == 19
     assert manifest["consistency"]["preset_count"] == 1
     assert manifest["consistency"]["preset_snapshot_count"] == 1
     assert manifest["consistency"]["pending_preset_import_count"] == 1

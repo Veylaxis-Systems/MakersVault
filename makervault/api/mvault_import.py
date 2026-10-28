@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import BinaryIO, Callable, Iterator
 
 from content_store import LocalContentStore
-from mvault_verify import CATALOGS, PRESET_CATALOGS, VerificationLimits, verify_archive, catalogs_for_version
+from mvault_verify import CATALOGS, PRESET_CATALOGS, VerificationLimits, verify_archive, catalogs_for_version, _primary_key
 
 
 EXPECTED_SCHEMA_VERSION = 12
@@ -152,8 +152,9 @@ class PortableVaultImporter:
         self.inventory_path = self.database_stage_root / "inventory.sqlite3"
         try:
             archive_sha256 = self._copy_and_verify_archive()
-            self.schema_version = 18 if self.source_verification["format_version"] == 2 else EXPECTED_SCHEMA_VERSION
-            self.catalogs = catalogs_for_version(self.source_verification["format_version"])
+            features = self.source_verification["required_features"]
+            self.schema_version = 19 if "plate-recipes-v1" in features else (18 if self.source_verification["format_version"] == 2 else EXPECTED_SCHEMA_VERSION)
+            self.catalogs = catalogs_for_version(self.source_verification["format_version"], features)
             self._notify("archive_verified", archive_sha256=archive_sha256)
             self._create_schema()
             self._notify("staging_schema_created", schema_version=self.schema_version)
@@ -226,9 +227,9 @@ class PortableVaultImporter:
             if "schema_migration" not in tables:
                 raise MvaultImportError("existing target database is not a compatible empty instance")
             version = int(connection.execute("SELECT COALESCE(MAX(version),0) FROM schema_migration").fetchone()[0])
-            if version not in (EXPECTED_SCHEMA_VERSION, 18):
+            if version not in (EXPECTED_SCHEMA_VERSION, 18, 19):
                 raise MvaultImportError(f"existing target schema is {version}; expected {EXPECTED_SCHEMA_VERSION}")
-            for table in (*LOGICAL_TABLES, *OPERATIONAL_TABLES, "appconfig", "printerpreset", "printerpresetsnapshot", "presetimportrequest", "useraccount", "browsersession", "auditevent", "recoverymarker", "webauthncredential", "webauthnchallenge"):
+            for table in (*LOGICAL_TABLES, *OPERATIONAL_TABLES, "appconfig", "printerpreset", "printerpresetsnapshot", "presetimportrequest", "platerecipe", "platerecipeversion", "platerecipeinstance", "useraccount", "browsersession", "auditevent", "recoverymarker", "webauthncredential", "webauthnchallenge"):
                 if table in tables and int(connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]):
                     raise MvaultImportError("target database is not empty; merge restore is not supported")
         except MvaultImportError:
@@ -307,11 +308,8 @@ class PortableVaultImporter:
 
     @staticmethod
     def _record_key(catalog: str, record: dict[str, object]) -> str:
-        if catalog == "project-memberships":
-            return f"{record['project_id']}\x1f{record['asset_id']}"
-        if catalog == "artifact-machines":
-            return f"{record['asset_id']}\x1f{record['machine_id']}"
-        return str(record.get("id", record.get("key", "")))
+        # The verifier and importer must agree, including composite instance keys.
+        return _primary_key(catalog, record)
 
     def _stage_archive(self) -> None:
         assert self.private_archive is not None and self.storage_stage is not None and self.inventory is not None
@@ -365,7 +363,15 @@ class PortableVaultImporter:
             database.close()
 
     def _insert_record(self, db: sqlite3.Connection, catalog: str, record: dict[str, object]) -> None:
-        if catalog == "printer-presets":
+        if catalog in ("plate-recipes", "plate-recipe-versions", "plate-recipe-instances"):
+            from plate_records import CATALOGS as plate_catalogs, TABLES
+            table = TABLES[plate_catalogs.index(catalog)]
+            row = dict(record)
+            if "content" in row:
+                row["content_json"] = _canonical(row.pop("content"))
+            keys = tuple(row)
+            db.execute(f"INSERT INTO {table}(" + ",".join(keys) + ") VALUES (" + ",".join("?" for _ in keys) + ")", tuple(row[key] for key in keys))
+        elif catalog == "printer-presets":
             keys = ("id", "machine_id", "label", "current_version", "created_at", "updated_at", "archived_at")
             db.execute("INSERT INTO printerpreset(" + ",".join(keys) + ") VALUES (?,?,?,?,?,?,?)", tuple(record[key] for key in keys))
         elif catalog == "printer-preset-snapshots":
@@ -523,6 +529,11 @@ class PortableVaultImporter:
                 for table in ("presetimportrequest", "useraccount", "browsersession", "auditevent", "recoverymarker", "webauthncredential", "webauthnchallenge"):
                     if db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]:
                         raise MvaultImportError("Portable restore must not retain operational identity or import authority")
+            if self.schema_version >= 19:
+                from plate_recovery import FINDINGS, audit_plates
+                plate_report = audit_plates(db)
+                if any(plate_report[key] for key in FINDINGS):
+                    raise MvaultImportError("Restored plate recipe history failed its independent audit")
             checked_files = 0
             checked_bytes = 0
             for payload in self.inventory.execute("SELECT * FROM payload ORDER BY target_key"):
@@ -544,7 +555,8 @@ class PortableVaultImporter:
                 raise MvaultImportError("staged storage is missing an expected payload")
             counts = {
                 table: int(db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0])
-                for table in (*LOGICAL_TABLES, *(("printerpreset", "printerpresetsnapshot") if self.schema_version >= 18 else ()))
+                for table in (*LOGICAL_TABLES, *(("printerpreset", "printerpresetsnapshot") if self.schema_version >= 18 else ()),
+                              *(("platerecipe", "platerecipeversion", "platerecipeinstance") if self.schema_version >= 19 else ()))
             }
             self.inventory.commit()
             return {"logical_records": counts, "managed_bytes": checked_bytes, "managed_files": checked_files}

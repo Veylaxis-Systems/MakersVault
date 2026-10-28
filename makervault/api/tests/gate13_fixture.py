@@ -42,7 +42,7 @@ def seed_public_credential(user_id, database=Path("/app/data/app.db")):
     public_key = encode(bytes.fromhex("a5010203262001215820" + x + "225820" + y))
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     with sqlite3.connect(database) as connection:
-        assert connection.execute("SELECT MAX(version) FROM schema_migration").fetchone()[0] == 18
+        assert connection.execute("SELECT MAX(version) FROM schema_migration").fetchone()[0] == 19
         assert connection.execute("SELECT role FROM useraccount WHERE id=?", (user_id,)).fetchone() == ("member",)
         connection.execute("UPDATE useraccount SET mfa_enabled=1 WHERE id=?", (user_id,))
         connection.execute("""INSERT INTO webauthncredential(
@@ -52,14 +52,65 @@ def seed_public_credential(user_id, database=Path("/app/data/app.db")):
             (str(uuid4()), user_id, encode(uuid4().bytes), public_key, now))
 
 
+def seed_plate_recipes(database=Path("/app/data/app.db"), storage=Path("/app/storage")):
+    # Stopped disposable fixture only, not evidence of a public recipe API/editor.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from plate_contract import layout_verdict, recipe_content
+    from plate_geometry import ALGORITHM, TOLERANCE_MM, analyze_stl, place_at
+    from plate_recovery import FINDINGS, audit_plates
+    from preset_contract import canonical, digest as content_digest
+    with sqlite3.connect(database) as connection:
+        connection.row_factory = sqlite3.Row
+        assert connection.execute("SELECT MAX(version) FROM schema_migration").fetchone()[0] == 19
+        assert connection.execute("SELECT COUNT(*) FROM platerecipe").fetchone()[0] == 0
+        project = connection.execute("SELECT * FROM project WHERE name='Recovery Project'").fetchone()
+        revision = connection.execute("SELECT artifactrevision.* FROM artifactrevision JOIN asset ON asset.current_revision_id=artifactrevision.id WHERE asset.id='asset-managed'").fetchone()
+        preset = connection.execute("SELECT * FROM printerpreset WHERE label='Recovery 0.4 mm'").fetchone()
+        snapshot = connection.execute("SELECT * FROM printerpresetsnapshot WHERE preset_id=? AND version=?", (preset["id"], preset["current_version"])).fetchone()
+        machine = connection.execute("SELECT * FROM machineprofile WHERE id=?", (preset["machine_id"],)).fetchone()
+        assert project and revision and revision["content_state"] == "ready"
+        path = (storage / revision["storage_path"]).resolve()
+        assert path.is_relative_to(storage.resolve())
+        with path.open("rb") as stream:
+            analysis = analyze_stl(stream, revision["size"], revision["sha256"])
+        source = {"asset_id": revision["asset_id"], "revision_id": revision["id"], "sha256": revision["sha256"],
+                  "bytes": revision["size"], "filename": revision["filename"], "format": analysis["format"],
+                  "triangles": analysis["triangles"], "bounds": analysis["bounds"]}
+        captured = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        recipe_id = str(uuid4())
+        connection.execute("INSERT INTO platerecipe(id,project_id,name,current_version,created_at,updated_at) VALUES (?,?,?,2,?,?)",
+                           (recipe_id, project["id"], "Recovery plate", captured, captured))
+        for number, position in ((1, 50), (2, 80)):
+            version_id = str(uuid4())
+            instances = [{"id": "source-a", "source": source, "units": "mm", "unit_scale": 1, "units_confirmed": True,
+                          "transform": place_at(source["bounds"], "mm", 0, position, position)}]
+            preset_content = json.loads(snapshot["content_json"])
+            content = recipe_content({"schema_version": 1, "project_id": project["id"],
+                "preset": {"id": preset["id"], "snapshot_id": snapshot["id"], "version": snapshot["version"], "sha256": snapshot["sha256"], "content": preset_content,
+                           "machine": {key: machine[key] for key in ("id", "name", "category", "manufacturer", "model")}},
+                "algorithm": ALGORITHM, "spacing_mm": 2, "clearance_mm": 1, "tolerance_mm": TOLERANCE_MM,
+                "instances": instances, "validation": layout_verdict(preset_content["effective"], instances, 2, 1), "captured_at": captured})
+            assert content["validation"]["valid"]
+            connection.execute("INSERT INTO platerecipeversion(id,recipe_id,version,preset_id,preset_snapshot_id,machine_id,content_json,sha256,created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                (version_id, recipe_id, number, preset["id"], snapshot["id"], machine["id"], canonical(content), content_digest(content), captured))
+            connection.execute("INSERT INTO platerecipeinstance VALUES (?,?,?,?)", (version_id, "source-a", revision["asset_id"], revision["id"]))
+        report = audit_plates(connection)
+        assert all(not report[key] for key in FINDINGS), report
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("snapshot", "seed-public-credential"))
+    parser.add_argument("action", choices=("snapshot", "seed-public-credential", "seed-plate-recipes"))
     parser.add_argument("--user-id")
     parser.add_argument("--confirm-disposable", action="store_true")
     args = parser.parse_args()
     if args.action == "snapshot":
         print(json.dumps(snapshot(), sort_keys=True))
+    elif args.action == "seed-plate-recipes":
+        if not args.confirm_disposable:
+            parser.error("Fixture mutation requires --confirm-disposable")
+        seed_plate_recipes()
     else:
         if not args.confirm_disposable or not args.user_id:
             parser.error("Fixture mutation requires --confirm-disposable and --user-id")

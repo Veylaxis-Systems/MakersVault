@@ -23,7 +23,8 @@ required for v5.1. The agent does not publish; the owner will submit the release
 
 The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
 and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). MP-1 is in progress;
-MP-2 has inactive geometry/worker foundations; MP-3–MP-4 have not started.
+MP-2 has geometry/worker and recipe-persistence/recovery foundations, but no recipe
+API/editor yet; MP-3–MP-4 have not started.
 A successful bridge/parser test is not a completed
 user-facing feature. New Mac preset import, desktop Gate 12 and CNC remain
 deferred. The owner's G13-01 performance-tuning deferral is unchanged.
@@ -386,3 +387,27 @@ This slice does not add routes, database tables, an interactive editor, unit
 confirmation UI, saved recipes or 3MF output. Next implement recipes with the
 complete schema-19/portable/raw-recovery/Project-export counterpart before enabling
 persistence. MP-1's native qualification and production-dispatch gaps stay open.
+
+### Recipe persistence/recovery continuation
+
+Schema 19 now persists immutable Project recipe versions, exact embedded source
+and preset snapshots and nullable live links/tombstones. Portable v2's required
+`plate-recipes-v1` feature, Project export format 3 and raw contract 8 ship together;
+older portable/raw contracts remain supported. Detached source closure does not
+re-add Project membership; deleted sources are not kept through a hidden cache.
+Referenced bytes written to a Project ZIP must match the saved identity.
+
+All 597 API tests pass (64 new recipe cases, zero skips), plus 35 Python/28 Node
+harness tests and the release contract. The disposable HTTPS lifecycle passes
+schema 4→19, two-version recipe preservation through raw and portable recovery,
+authority destruction, fresh identity startup and exact stopped schema-4 rollback.
+The container fixture exposed and now covers a real multi-version instance-key
+collision in portable import. The [recipe evidence](evidence/gate-13/make-plate-recipes-20261028.json)
+records the corrected pass and all failed attempts. Development images, not a
+release candidate, were used; no live vault or workstation UI/profile was touched.
+
+Next connect bounded source selection/analysis, explicit units/dimensions review,
+recipe API/lifecycle and the tablet layout editor. MP-1's native/matched activation
+checks, MP-3 export/consumer qualification, security disposition and final release
+assembly remain required. The friend's task and final UI-review container are
+still reserved for their agreed points in the workflow.

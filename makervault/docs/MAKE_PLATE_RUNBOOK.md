@@ -3,7 +3,7 @@
 **2026-10-28 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
 and requests automated checks instead of mandatory owner hands-on testing. See
 the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
-progress; MP-2 now has inactive geometry/worker foundations, while MP-3–MP-4 have
+progress; MP-2 now has geometry/worker and recipe-persistence/recovery foundations, while MP-3–MP-4 have
 not started. The older hands-on-next-step wording below is
 historical. Native/platform properties still need evidence or an explicit support
 decision; mocks and cross-builds are not real-device passes. No activation or
@@ -189,7 +189,7 @@ import requires the [accepted decision's safety/qualification checkpoints](evide
 | UP-1 | Shared transfer progress plus accessible UI; truthful finalizing/error states, nested folders/Project membership, mixed file sizes, empty files, unknown progress and session failure. Unit/type/build plus browser transport/workflow checks | VERIFIED — [84 tests and three-engine results](evidence/gate-13/UPLOAD_PROGRESS_RESULTS.md); owner directed continuation on 2026-09-12 |
 | MP-0 | Final preset/recipe/import contracts, authority and migration/recovery decisions; existing manual-installer parity/macOS pairing repairs with failing-old-source regressions; fixture inventories for named slicer versions | ACCEPTED 2026-09-12 — [contracts/29 bridge tests/six cross-builds](evidence/gate-13/MAKE_PLATE_MP0_RESULTS.md); native device checks remain open |
 | MP-1 | Windows/Linux Bambu preset discovery/import/explicit refresh, inheritance/geometry/secret filtering and authorization negative controls; saved snapshots usable without relay. Then Orca and Prusa conformance recorded independently | IN PROGRESS — Mac-local import deferred by owner; Windows/Linux discovery/consent, native Windows/lifecycle and persistence/recovery remain open; browser planning scope unchanged |
-| MP-2 | STL instances, saved recipe lifecycle, deterministic conservative packing/manual editing, source preservation, boundary/height checks, cancellation and memory/time limits, tablet interaction | IN PROGRESS — inactive pure geometry/worker entry slice; no recipe/API/editor activation |
+| MP-2 | STL instances, saved recipe lifecycle, deterministic conservative packing/manual editing, source preservation, boundary/height checks, cancellation and memory/time limits, tablet interaction | IN PROGRESS — geometry/worker and schema-19 recipe recovery verified; source-selection/recipe API and editor not yet delivered |
 | MP-3 | Editable unsliced 3MF, scoped generated-artifact handoff and actual Bambu/Orca/Prusa round trips; no stale prepared data, silent scale changes or shell/default-opener fallback | NOT STARTED |
 | MP-4 | Migration/export/backup/restore/rollback, auth/audit/abuse checks, matched web/API/bridge evidence and updated release limitations; rejoin Gate 13C | NOT STARTED |
 
@@ -423,12 +423,51 @@ and [OS resource-limit semantics](https://docs.python.org/3.11/library/resource.
 The resource choices above are MakersVault implementation budgets, not claims
 that the formats or Python mandate those numbers.
 
-Next coherent persistence slice: immutable Project recipes with exact source and
-preset snapshots, nullable live links/tombstones, migration 19, portable v2
-`plate-recipes-v1`, Project export format 3 and raw recovery contract 8 together.
-Do not add a migration without its recovery/export counterpart. Then wire source
-selection/unit review, cancellation, the editor and saved-layout workflows. MP-3
-still owns editable unsliced 3MF and real consumer qualification.
+### MP-2 recipe persistence and recovery checkpoint
+
+Migration 19 now adds Project-owned recipe identities, immutable versions and
+separate nullable live source/target links. Embedded source identities/digests,
+units/transforms and complete preset/Machine snapshots survive deletion as
+tombstones. Database triggers protect immutable content and lifecycle cleanup
+with SQLite foreign-key checking both on and off; existing connection policy is
+unchanged. Active recipe names are unique per Project. No recipe byte cache exists.
+
+The coherent counterpart ships with the schema: portable v2 required feature
+`plate-recipes-v1` stages schema 19, Project export format 3 includes an explicit
+detached-source closure, and raw recovery contract 8 inventories/audits recipe
+history. Old v1, preset-only v2 and raw contracts 2–7 remain readable and are
+re-audited. Recipe geometry verdicts are recomputed independently during recovery;
+actual source availability and manufacturing safety are separate properties.
+Project ZIP exports hash referenced bytes actually written, refusing publication
+if they differ from the saved identity. Nested artifact-history format stays 2.
+
+All **597 API tests** pass, including 64 new recipe contract/persistence tests, with
+no skips. The standard-library verifier runs without site packages or application
+imports. The 35 Python and 28 Node harness tests and release contract pass. A fresh
+disposable HTTPS container lifecycle proves schema 4→19, two-version recipe
+preservation through raw/portable recovery, destroyed copied authority, clean new
+identity startup and exact stopped schema-4 rollback. The lifecycle recipe is
+explicitly seeded offline; this is not evidence of a public recipe creation API.
+
+The [source-bound recipe manifest](evidence/gate-13/make-plate-recipes-20261028.json)
+retains all attempts. In particular, the two-version container fixture caught a
+real importer collision: instance inventory keys lacked their version identity.
+The importer now shares the verifier's composite key, with a two-version roundtrip
+regression. Other retained failures were fixture/import-path or expected-report
+updates; no archive checks, TLS or database invariants were relaxed.
+
+Recipe metadata is capped at 1 MiB, 100 instances, 32 unique STL revisions,
+256 MiB aggregate source bytes and four million source triangles. Repeated
+instances count once toward source-analysis budgets. These are planning limits,
+not library upload/storage caps; the source-selection UI must explain them.
+
+**Next:** bounded authorized source analysis and unit/dimension review, cancelable
+arrangement/validation, optimistic-concurrency recipe API/lifecycle and tablet
+editor. MP-3 still owns editable unsliced 3MF and real consumer qualification.
+MP-1 native UI/profile/version/matched dispatch remains open and inactive. This
+checkpoint is not MP-2 acceptance, final release qualification or the requested
+end-of-work UI-review container. Owner documents and the contributor task remain
+untouched; no push or publication.
 
 ## Verification and release posture
 

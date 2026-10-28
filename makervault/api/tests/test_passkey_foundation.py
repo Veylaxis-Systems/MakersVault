@@ -107,7 +107,7 @@ def test_contract6_represents_schema17_authenticator_state(tmp_path: Path) -> No
         database_tar, storage_tar, archive, "v5.1.0", "gate11e-1a"
     )
 
-    assert manifest["recovery_contract_version"] == 7
+    assert manifest["recovery_contract_version"] == 8
     assert manifest["database"]["schema_version"] == 17
     assert manifest["database"]["row_counts"]["webauthncredential"] == 1
     assert manifest["database"]["row_counts"]["webauthnchallenge"] == 1

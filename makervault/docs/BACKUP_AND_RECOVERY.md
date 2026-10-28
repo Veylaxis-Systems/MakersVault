@@ -176,7 +176,7 @@ Checksums detect accidental corruption and incomplete copies. They are not a
 signature from the project; release artifact signing is a separate concern.
 
 The outer archive remains `makersvault-backup` format version 1. New backups use
-recovery contract 7. Current tools accept contracts 2–6 and legacy no-marker
+recovery contract 8. Current tools accept contracts 2–7 and legacy no-marker
 manifests, then perform the complete current compatibility re-audit rather than
 trusting the older report subset. The tools add a
 separate recovery-contract version for schema-aware reports. This compatibility does
@@ -192,10 +192,30 @@ to session and WebAuthn-challenge invalidation. A schema-17 binary cannot use th
 upgraded database; rollback requires the matched stopped pre-upgrade pair.
 
 Portable `.mvault` v2 instead excludes all import authority and identity state.
-It restores preset content into an empty schema-18 database and bootstraps a fresh
+Preset-only v2 restores content into an empty schema-18 database and bootstraps a fresh
 identity on startup. V1 archives remain readable through schema-12 staging and
 normal additive startup migration. See the v2 addendum in
 [the portable format contract](MVAULT_FORMAT_V1.md#v2-addendum--printer-presets).
+
+Schema 19 adds Project-owned plate recipes, immutable versions and nullable live
+source/target links. Contract 8 inventories all three tables and hashes their
+complete content, including tombstones. Recovery checks contiguous versions, exact
+instance membership, live-link identity, embedded preset/source digests and the
+recomputed geometry verdict. Raw restore preserves this history while retaining
+the same destruction of copied session/import authority. Schema-19 portable v2
+requires `plate-recipes-v1` and stages all recipe/preset content together at schema
+19; old v1 and preset-only v2 archives remain supported. See the
+[plate recipe addendum](MVAULT_FORMAT_V1.md#v2-addendum--plate-recipes).
+
+Project export format 3 includes recipe/version/live-link records and an explicit
+source closure. Referenced source artifacts detached from Project membership have
+their available history included without becoming members. Each recipe instance
+names its exact source revision/digest and availability; deleted sources remain
+tombstones. Referenced source bytes actually written to the ZIP are checked against
+the saved digest; a changed payload aborts publication and removes the temporary
+archive. Artifact-history manifests nested inside remain format 2. This is a
+descriptive recovery export, not an arranged 3MF or permission to regenerate from
+trashed/unavailable sources. No new source-byte cache is retained by recipes.
 
 ## Schema 8 revisions and Trash
 

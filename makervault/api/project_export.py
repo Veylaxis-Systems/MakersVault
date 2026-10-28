@@ -1,4 +1,5 @@
 import json
+import hashlib
 import os
 import tempfile
 from pathlib import Path
@@ -6,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from sqlalchemy import func
 from sqlmodel import Session, select
+from fastapi import HTTPException
 
 from db import LOCAL_CONTENT_STORE, engine
 from file_utils import sanitize_filename
@@ -15,7 +17,14 @@ from models import (
     AssetFile,
     ProjectMembership,
     ProjectRelationship,
+    PlateRecipe,
+    PlateRecipeVersion,
+    PlateRecipeInstance,
+    PrinterPreset,
+    PrinterPresetSnapshot,
+    MachineProfile,
 )
+from plate_records import check_instance_links, check_version_links, validate_record
 from project_service import project_mutation_lock, require_active_project
 from resource_limits import ensure_storage_reserve
 from revision_export import write_artifact_history
@@ -56,11 +65,47 @@ def _snapshot_project(project_id: str):
                 ProjectRelationship.id,
             )
         )]
+        plates = {"recipes": [], "versions": [], "instances": []}
+        source_assets = set()
+        def record(model):
+            row = model.model_dump()
+            if "content_json" in row:
+                row["content"] = json.loads(row.pop("content_json"))
+            return row
+        types = {"plate-recipes": PlateRecipe, "printer-presets": PrinterPreset,
+                 "printer-preset-snapshots": PrinterPresetSnapshot, "machines": MachineProfile,
+                 "artifacts": Asset, "revisions": ArtifactRevision}
+        def get(catalog, identifier):
+            model = session.get(types[catalog], identifier)
+            return record(model) if model else None
+        for recipe in batched(select(PlateRecipe).where(PlateRecipe.project_id == project_id).order_by(PlateRecipe.id)):
+            plates["recipes"].append(validate_record("plate-recipes", record(recipe)))
+            versions = 0
+            for version in batched(select(PlateRecipeVersion).where(PlateRecipeVersion.recipe_id == recipe.id).order_by(PlateRecipeVersion.version)):
+                versions += 1
+                row = validate_record("plate-recipe-versions", record(version))
+                check_version_links(row, get)
+                if version.version != versions:
+                    raise ValueError("Plate recipe history is incomplete")
+                plates["versions"].append(row)
+                identities = set()
+                for instance in session.exec(select(PlateRecipeInstance).where(PlateRecipeInstance.version_id == version.id).order_by(PlateRecipeInstance.instance_id)):
+                    link = validate_record("plate-recipe-instances", record(instance))
+                    check_instance_links(link, row, get)
+                    plates["instances"].append(link)
+                    identities.add(instance.instance_id)
+                    if instance.asset_id:
+                        source_assets.add(instance.asset_id)
+                if identities != {value["id"] for value in row["content"]["instances"]}:
+                    raise ValueError("Plate recipe instance index differs")
+            if versions != recipe.current_version:
+                raise ValueError("Plate recipe current version differs")
+        # Detached recipe sources are an explicit closure, not new memberships.
+        member_ids = sorted({membership.asset_id for membership in memberships} | source_assets)
         assets: dict[str, Asset | None] = {}
-        for membership in memberships:
-            asset = session.get(Asset, membership.asset_id)
-            assets[membership.asset_id] = asset.model_copy(deep=True) if asset else None
-        member_ids = [membership.asset_id for membership in memberships]
+        for asset_id in member_ids:
+            asset = session.get(Asset, asset_id)
+            assets[asset_id] = asset.model_copy(deep=True) if asset else None
         expected_bytes = 0
         for start in range(0, len(member_ids), 200):
             batch = member_ids[start:start + 200]
@@ -74,11 +119,11 @@ def _snapshot_project(project_id: str):
                     AssetFile.asset_id.in_(batch)
                 )
             ).one())
-    return project, memberships, relationships, assets, expected_bytes
+    return project, memberships, relationships, assets, expected_bytes, plates
 
 
 def _build_project_export(project_id: str) -> tuple[Path, str]:
-    project, memberships, relationships, assets, expected_bytes = _snapshot_project(
+    project, memberships, relationships, assets, expected_bytes, plates = _snapshot_project(
         project_id
     )
     export_dir = LOCAL_CONTENT_STORE.local_path(".exports")
@@ -94,7 +139,7 @@ def _build_project_export(project_id: str) -> tuple[Path, str]:
     export_path = Path(raw_path)
     manifest = {
         "format": "makersvault-project-export",
-        "version": 2,
+        "version": 3,
         "project": {
             "id": project.id,
             "name": project.name,
@@ -120,9 +165,12 @@ def _build_project_export(project_id: str) -> tuple[Path, str]:
         "machines": [],
         "unresolved_machine_ids": [],
         "artifacts": [],
+        "plate_recipes": plates,
+        "plate_sources": [],
     }
     machine_snapshots: dict[str, dict] = {}
     unresolved_machine_ids: set[str] = set()
+    revision_entries = {}
     try:
         with ZipFile(
             export_path,
@@ -144,9 +192,12 @@ def _build_project_export(project_id: str) -> tuple[Path, str]:
                     "created_at": membership.created_at,
                     "artifact_state": state,
                 })
+            member_ids = {membership.asset_id for membership in memberships}
+            for asset_id, asset in sorted(assets.items()):
+                state = "missing" if not asset else "trashed" if asset.deleted_at else "active"
                 if not asset:
                     manifest["artifacts"].append({
-                        "id": membership.asset_id,
+                        "id": asset_id,
                         "name": None,
                         "filename": None,
                         "state": state,
@@ -154,6 +205,7 @@ def _build_project_export(project_id: str) -> tuple[Path, str]:
                         "history_manifest_entry": None,
                         "machine_ids": [],
                         "unresolved_machine_ids": [],
+                        "inclusion": "membership" if asset_id in member_ids else "plate_source_closure",
                     })
                     continue
                 prefix = f"artifacts/{asset.id}"
@@ -163,6 +215,8 @@ def _build_project_export(project_id: str) -> tuple[Path, str]:
                     prefix=prefix,
                     include_trashed=True,
                 )
+                for revision in artifact_manifest["revisions"]:
+                    revision_entries[revision["id"]] = (asset.id, revision)
                 artifact_machine_ids = sorted({
                     machine_id
                     for machine_id in [
@@ -191,7 +245,42 @@ def _build_project_export(project_id: str) -> tuple[Path, str]:
                     "history_manifest_entry": f"{prefix}/manifest.json",
                     "machine_ids": artifact_machine_ids,
                     "unresolved_machine_ids": unresolved,
+                    "inclusion": "membership" if asset_id in member_ids else "plate_source_closure",
                 })
+            links = {(row["version_id"], row["instance_id"]): row for row in plates["instances"]}
+            checked_entries = set()
+            for version in plates["versions"]:
+                for instance in version["content"]["instances"]:
+                    link = links[(version["id"], instance["id"])]
+                    source = instance["source"]
+                    found = revision_entries.get(link["revision_id"])
+                    entry = None
+                    state = "deleted" if link["revision_id"] is None else "unavailable"
+                    if found:
+                        asset_id, revision = found
+                        if asset_id != source["asset_id"] or revision["sha256"] != source["sha256"] or revision["size"] != source["bytes"]:
+                            raise HTTPException(status_code=409, detail="A plate source revision changed during export")
+                        entry = revision["primary_entry"]
+                        state = "available" if entry else revision["content_state"]
+                        if not entry and state == "ready":
+                            state = "unavailable"
+                        if entry and entry not in checked_entries:
+                            # Verify bytes actually written to the archive, not a
+                            # prior pathname check which could race a file change.
+                            sha, size = hashlib.sha256(), 0
+                            with archive.open(entry) as payload:
+                                while chunk := payload.read(1024*1024):
+                                    sha.update(chunk); size += len(chunk)
+                            if sha.hexdigest() != source["sha256"] or size != source["bytes"]:
+                                raise HTTPException(status_code=409, detail="A plate source changed during export; no archive was published")
+                            checked_entries.add(entry)
+                    manifest["plate_sources"].append({
+                        "version_id": version["id"], "instance_id": instance["id"],
+                        "asset_id": source["asset_id"], "revision_id": source["revision_id"],
+                        "sha256": source["sha256"], "bytes": source["bytes"],
+                        "state": state, "entry": entry,
+                        "project_member": source["asset_id"] in member_ids,
+                    })
             manifest["machines"] = [
                 machine_snapshots[machine_id]
                 for machine_id in sorted(machine_snapshots)

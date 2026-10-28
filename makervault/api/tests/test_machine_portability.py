@@ -261,7 +261,7 @@ def test_project_format2_deduplicates_machines_and_keeps_trashed_context() -> No
                 f"/project/{project_id}/export", headers=headers
             ))
             assert first_manifest == second_manifest
-            assert first_manifest["version"] == 2
+            assert first_manifest["version"] == 3
             assert [row["id"] for row in first_manifest["machines"]] == sorted(
                 machine_ids
             )

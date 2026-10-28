@@ -4,6 +4,7 @@ from contextlib import ExitStack
 import hashlib
 import json
 import os
+import struct
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 import sys
@@ -39,7 +40,11 @@ def verify_upgrade(client, expected):
 
 
 def enrich(client, password):
-    client.upload("/asset/asset-managed/revisions", "revision-two.stl", b"solid revision two\nendsolid revision two\n")
+    # Authored full-geometry fixture; no manifold/printability assertion.
+    triangles = ((0, 0, 0, 10, 0, 0, 0, 10, 10), (10, 0, 0, 10, 10, 10, 0, 10, 10))
+    stl = b"Gate 13 plate recovery fixture".ljust(80, b" ") + struct.pack("<I", 2) + b"".join(
+        struct.pack("<12fH", 0, 0, 1, *vertices, 0) for vertices in triangles)
+    client.upload("/asset/asset-managed/revisions", "revision-two.stl", stl)
     project = client.request("/projects", method="POST", body={"name": "Recovery Project", "creator": "Fixture maker", "license": "CC0"}, expected=201)
     for asset in ("asset-managed", "asset-prepared"):
         client.request(f"/project/{project['id']}/items/{asset}", method="POST", expected=201)
@@ -188,7 +193,7 @@ def main():
         assert before["schema"] == 4
         pre_backup = root / "pre-upgrade.tar.gz"
         source.backup(pre_backup, revision)
-        print("Upgrading representative schema 4 to production schema 18 over HTTPS", flush=True)
+        print("Upgrading representative schema 4 to production schema 19 over HTTPS", flush=True)
         source.start()
         client = source.client()
         client.login(source.config["AUTH_USERNAME"], source.config["AUTH_PASSWORD"])
@@ -212,12 +217,16 @@ def main():
              node_image, "node", "/bench/session-client-smoke.mjs"], env=node_env)
         source.stop()
         source.offline("/app/tests/gate13_fixture.py", "seed-public-credential", "--confirm-disposable", "--user-id", member_id)
+        source.offline("/app/tests/gate13_fixture.py", "seed-plate-recipes", "--confirm-disposable")
         snapshot = source.snapshot()
         for table in ("project", "projectrelationship", "machineprofile", "artifactmachine", "webauthncredential", "webauthnchallenge", "auditevent", "printerpreset", "printerpresetsnapshot", "presetimportrequest"):
             assert snapshot["tables"][table], f"Missing representative {table}"
+        assert len(snapshot["tables"]["platerecipe"]) == 1
+        assert len(snapshot["tables"]["platerecipeversion"]) == 2
+        assert len(snapshot["tables"]["platerecipeinstance"]) == 2
         assert any(row["revoked_at"] is None for row in snapshot["tables"]["browsersession"])
         assert any(row["consumed_at"] is None for row in snapshot["tables"]["webauthnchallenge"])
-        archive = root / "schema18.tar.gz"
+        archive = root / "schema19.tar.gz"
         source.backup(archive, revision)
 
         print("Testing refusal, matched raw restore and pre-start credential/session state", flush=True)
@@ -244,7 +253,7 @@ def main():
         assert all(row["processed_at"] is not None for row in started["tables"]["recoverymarker"])
         assert len(started["tables"]["auditevent"]) > len(snapshot["tables"]["auditevent"])
 
-        print("Exporting portable v2/schema 18, importing empty schema 18, then bootstrapping a new identity", flush=True)
+        print("Exporting portable v2/schema 19, importing empty schema 19, then bootstrapping a new identity", flush=True)
         portable(source, root, "mvault_export", "--database", "/app/data/app.db", "--storage", "/app/storage",
                  "--output", "/evidence/source.mvault", "--confirm-stopped")
         run(["python3", APP / "api/mvault_verify.py", root / "source.mvault"])
@@ -258,10 +267,12 @@ def main():
                        "--storage", "/evidence/portable-target/storage", "--confirm-stopped-empty")
         portable(imported, root, "mvault_import", *import_args)
         clean = filesystem_snapshot(target / "database/app.db", target / "storage")
-        assert clean["schema"] == 18 and not clean["tables"]["useraccount"]
+        assert clean["schema"] == 19 and not clean["tables"]["useraccount"]
         assert not clean["tables"]["presetimportrequest"]
         assert clean["tables"]["printerpreset"] == snapshot["tables"]["printerpreset"]
         assert clean["tables"]["printerpresetsnapshot"] == snapshot["tables"]["printerpresetsnapshot"]
+        for table in ("platerecipe", "platerecipeversion", "platerecipeinstance"):
+            assert clean["tables"][table] == snapshot["tables"][table], f"Portable restore changed {table}"
         assert portable(imported, root, "mvault_import", *import_args, check=False).returncode != 0
         assert filesystem_snapshot(target / "database/app.db", target / "storage") == clean, "Portable nonempty refusal changed imported target"
         seed_empty_volumes(imported, target / "database", target / "storage")
@@ -297,9 +308,10 @@ def main():
         fresh_stack.start()
         smoke_result = smoke(fresh_stack, version, revision)
         report = {"status": "passed", "revision": revision, "dirty": dirty, "version": version, "images": images,
-                  "upgrade": "4-to-18", "raw_restore_contract": 7, "pre_start_revocation": True,
+                  "upgrade": "4-to-19", "raw_restore_contract": 8, "pre_start_revocation": True,
                   "preset_import_authority_destroyed": True, "preset_snapshot_history_preserved": True,
-                  "startup_audit": True, "portable_format": 2, "portable_import_schema": 18, "portable_startup_schema": SCHEMA,
+                  "plate_recipe_history_preserved": True, "plate_fixture_versions": 2,
+                  "startup_audit": True, "portable_format": 2, "portable_import_schema": 19, "portable_startup_schema": SCHEMA,
                   "fresh_identity_only": True, "portable_members_compared": len(left),
                   "portable_staged_pair_verified": True,
                   "offline_portable_graph_equal": True, "startup_preview_reconciliation": "legacy_3mf_pending",
