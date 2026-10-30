@@ -1,0 +1,1405 @@
+{
+  "schema_version": 1,
+  "status": "local_implementation_and_automation_complete_owner_ui_review_pending",
+  "date": "2026-10-30",
+  "candidate": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+  "source_tree": "6e6786fe2802aa57a1733cce42f3db4dd33cb7bd",
+  "publication_authorized": false,
+  "images": {
+    "api": {
+      "architecture": "amd64",
+      "id": "sha256:305efea5365daca9b0b1aa063cf57a2b7bb19bc90df0956b49ac58eb8b7953f1",
+      "labels": {
+        "org.opencontainers.image.created": "2026-10-30T17:04:37-04:00",
+        "org.opencontainers.image.revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+        "org.opencontainers.image.source": "https://github.com/GhostLabs-ent/MakersVault",
+        "org.opencontainers.image.version": "v5.1.0"
+      },
+      "normalized_config_sha256": "241441735cc25e4875b7402462d6352d13baa877b45032fd840e346f68cc4325",
+      "normalized_filesystem_sha256": "4aa531756675649d32f21158681cb90aba54f93f39ec30478b54595b107b8826",
+      "normalized_runtime_sha256": "1f5231bf22fa463daa478236d24718a60e13091fbacb9e2716c6d3a106fb76ef",
+      "os": "linux",
+      "repo_tags": [
+        "makersvault-api:v5.1.0-a96e9282efc9"
+      ]
+    },
+    "web": {
+      "architecture": "amd64",
+      "id": "sha256:85fe732a1bf2cde33602c35e1083ff27d710a81d19ba4a361baa6999a346fcbd",
+      "labels": {
+        "org.opencontainers.image.created": "2026-10-30T17:04:37-04:00",
+        "org.opencontainers.image.revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+        "org.opencontainers.image.source": "https://github.com/GhostLabs-ent/MakersVault",
+        "org.opencontainers.image.version": "v5.1.0"
+      },
+      "normalized_config_sha256": "22053c37c8aa67649cac141c53db6a5ed71cb0607e3179584ef4274bb570d364",
+      "normalized_filesystem_sha256": "7c3fd60c6d3136c28f0d78688c924ac50aea4cc588caacb550d4d7bfda6397ab",
+      "normalized_runtime_sha256": "0796ee073dd4bf60cf894e6a93b9ecd9c1a4b1ba562f59c3d4673eeed4f732ea",
+      "os": "linux",
+      "repo_tags": [
+        "makersvault-web:v5.1.0-a96e9282efc9"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "bytes": 4097,
+      "name": "api-image-inspect.json",
+      "sha256": "f90cf3d6535a3c55305f6510dcc3fecfefb840e42f322e8ccef504c60a81cc40"
+    },
+    {
+      "bytes": 2648422,
+      "name": "makersvault-api.spdx.json",
+      "sha256": "aabc0a3d7343262f0a4756f3352fa2f7e39a932b720337af91b189a8d20dc3cf"
+    },
+    {
+      "bytes": 9707632,
+      "name": "makersvault-bridge-darwin-amd64",
+      "sha256": "f85b114ab776afd70096323f1092029e348fa8817cd4468b0ee1268c8b7f4b4b"
+    },
+    {
+      "bytes": 3871,
+      "name": "makersvault-bridge-darwin-amd64.spdx.json",
+      "sha256": "429be77bed14eef84f8e47acebfc70801ffb0e7398e9e8b78d4db141091f4bc6"
+    },
+    {
+      "bytes": 9048306,
+      "name": "makersvault-bridge-darwin-arm64",
+      "sha256": "a3acd2ed44174a97ce483fa88f1a67afd5c49b62c823ea27edef611aa0aa432d"
+    },
+    {
+      "bytes": 3871,
+      "name": "makersvault-bridge-darwin-arm64.spdx.json",
+      "sha256": "63ce04973ecf2b2351cd68e93190f186cdd3293041de279454d538f15b48abb7"
+    },
+    {
+      "bytes": 9621630,
+      "name": "makersvault-bridge-linux-amd64",
+      "sha256": "d58f62088a14f22ffee773d69066035d4a3db07b96b20d1a1493371697316b54"
+    },
+    {
+      "bytes": 3858,
+      "name": "makersvault-bridge-linux-amd64.spdx.json",
+      "sha256": "e678f1414450bdc70a2379bc684724862ceea5f6e54a8557d5ead4ed5037f563"
+    },
+    {
+      "bytes": 8978558,
+      "name": "makersvault-bridge-linux-arm64",
+      "sha256": "eb113d3894ea2c2db7dd6fa99c00136962cbc5a91001e163bf28eb975828189a"
+    },
+    {
+      "bytes": 3858,
+      "name": "makersvault-bridge-linux-arm64.spdx.json",
+      "sha256": "af26b6ffe8996384b60fd878b79e6f23e915d5eb62ad3c36270e7cbdf12c7704"
+    },
+    {
+      "bytes": 9946624,
+      "name": "makersvault-bridge-windows-amd64.exe",
+      "sha256": "b5c5af5c66f142b8ffa8366754b819a67aa2c67d4d27f49c003c32714e25783f"
+    },
+    {
+      "bytes": 10855,
+      "name": "makersvault-bridge-windows-amd64.exe.spdx.json",
+      "sha256": "6a698b0987241d144cdeee4023c6457e3ebf4c5d7857970d4d47eebf53e11326"
+    },
+    {
+      "bytes": 9075200,
+      "name": "makersvault-bridge-windows-arm64.exe",
+      "sha256": "3182a4d1be66c0d74a7387c75ffb122be79f2971861200c14b1d95bf3aca2731"
+    },
+    {
+      "bytes": 10855,
+      "name": "makersvault-bridge-windows-arm64.exe.spdx.json",
+      "sha256": "a66cf4f25fd459d2b725c5acd4dd78fb5032540438e723e04ab30820828a4dbb"
+    },
+    {
+      "bytes": 371213,
+      "name": "makersvault-web.spdx.json",
+      "sha256": "89dd6940f0d711a8d74eca1724efd6f8546eef7bf1cb8f8987856b10a8d15cd1"
+    },
+    {
+      "bytes": 4089,
+      "name": "web-image-inspect.json",
+      "sha256": "ed09c6a3600af52fcb27d7a5f6fe84dd4ce7186da103c16502dbbd4a04c15b74"
+    }
+  ],
+  "release_manifest_sha256": "92583d95f21a9c3e8065ad3d908f9e6c75269d4f3150cb4c2875565c35ab508b",
+  "checksums_sha256": "ffb443b233b3c09f7be68d43c3e3d4105adbad7c583748d64de8b5c6a42c18c0",
+  "automated": {
+    "api_tests": 802,
+    "web_tests": 130,
+    "web_files": 25,
+    "web_typecheck_and_production_build": true,
+    "bridge_top_level_tests": 267,
+    "bridge_seeded_fuzz_targets": 16,
+    "bridge_skipped": 0,
+    "bridge_race_vet": true,
+    "bridge_platform_builds": 6,
+    "release_harness_python_tests": 42,
+    "node_harness_tests": 28,
+    "virtual_passkeys": true,
+    "consent_browser": {
+      "engines": 3,
+      "viewports": 2,
+      "scenarios": 103,
+      "stage_checks": 624,
+      "synthetic_backend": true
+    },
+    "production_preset_owner": {
+      "adapters": [
+        "bambu",
+        "orca",
+        "prusa"
+      ],
+      "real_file_workers_https_staging_commit": true,
+      "browser_launch_substituted_by_private_pipe": true
+    },
+    "plate_browser": {
+      "real_api_worker_database_workflows": 6,
+      "engines": 3,
+      "viewports": 2,
+      "source_bytes_unchanged": true,
+      "portable_history_equal": true
+    },
+    "final_image_browser_matrix": {
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "workflows": [
+        "ordering",
+        "folder-picker",
+        "mount"
+      ],
+      "cases": 9
+    },
+    "exact_image_lifecycle": {
+      "status": "passed",
+      "revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "version": "v5.1.0",
+      "images": {
+        "api": "sha256:305efea5365daca9b0b1aa063cf57a2b7bb19bc90df0956b49ac58eb8b7953f1",
+        "web": "sha256:85fe732a1bf2cde33602c35e1083ff27d710a81d19ba4a361baa6999a346fcbd"
+      },
+      "upgrade": "4-to-19",
+      "raw_restore_contract": 8,
+      "preset_authority_revoked": true,
+      "immutable_preset_and_plate_history": true,
+      "portable_members_equal": 22,
+      "fresh_identity_only": true,
+      "schema4_exact_rollback": true,
+      "smoke": {
+        "schema": 19,
+        "https_secure_cookie_csrf": true,
+        "restart_bytes": "1455ce259069704cf240787e3ba134426f9d6b04cdc49b7716a824ee905a65f6",
+        "logout_revocation": true,
+        "non_root_api_web": true,
+        "process_privileges": {
+          "api": {
+            "uid": 1000,
+            "capabilities": {
+              "CapInh": 0,
+              "CapPrm": 0,
+              "CapEff": 0,
+              "CapBnd": 0,
+              "CapAmb": 0
+            },
+            "no_new_privileges": true
+          },
+          "web": {
+            "uid": 101,
+            "capabilities": {
+              "CapInh": 0,
+              "CapPrm": 0,
+              "CapEff": 0,
+              "CapBnd": 0,
+              "CapAmb": 0
+            },
+            "no_new_privileges": true,
+            "workers": [
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              },
+              {
+                "uid": 101,
+                "capabilities": {
+                  "CapInh": 0,
+                  "CapPrm": 0,
+                  "CapEff": 0,
+                  "CapBnd": 0,
+                  "CapAmb": 0
+                },
+                "no_new_privileges": true
+              }
+            ]
+          }
+        },
+        "generated_preview_restart_sha256": "81fe920eb6e9803d394e68e306d37ed3a13d9ed5d89d1649c6719ba852a97920"
+      }
+    },
+    "local_review_browser": {
+      "status": "passed",
+      "real_review_login": true,
+      "sample_cards": 2,
+      "folder_tree_visible": true,
+      "page_errors": 0,
+      "tls_validation": true
+    }
+  },
+  "windows": {
+    "permission": "Isolated slicer qualification; no install/printer connection/slicing/existing-profile changes",
+    "non_elevated": true,
+    "desktop_session": 5,
+    "owned_job": true,
+    "task_removed": true,
+    "owned_slicer_processes_remaining": 0,
+    "versions": {
+      "bambu_file_version": "02.08.02.61",
+      "orca_release": "2.4.2",
+      "prusa_release": "2.9.6"
+    },
+    "native_cli": [
+      {
+        "adapter": "bambu",
+        "exit": 0,
+        "output_sha256": "0837fbaed20ee8b2d799494a25071d48ccc7469e348bcc1ce46b22be2ffe5e82",
+        "seconds": 5.8107019
+      },
+      {
+        "adapter": "orca",
+        "exit": 0,
+        "output_sha256": "0a403fb5312231578d69a196dc1cd6c45b219b06452d0ff919ee164d7e234940",
+        "seconds": 2.4710158
+      },
+      {
+        "adapter": "prusa",
+        "exit": 0,
+        "output_sha256": "40873aae00f45808a80551516fcb2115b2f3440b007696734d8373a38df115d0",
+        "seconds": 1.5933462
+      }
+    ],
+    "geometry": [
+      {
+        "adapter": "bambu",
+        "objects": 4,
+        "triangles": 16,
+        "sha256": "0837fbaed20ee8b2d799494a25071d48ccc7469e348bcc1ce46b22be2ffe5e82",
+        "world_geometry_tolerance_mm": 0.0001,
+        "maximum_coordinate_error_mm": 1.500000053056283e-7,
+        "independent_mesh_resources": true,
+        "contains_gcode": false
+      },
+      {
+        "adapter": "orca",
+        "objects": 4,
+        "triangles": 16,
+        "sha256": "0a403fb5312231578d69a196dc1cd6c45b219b06452d0ff919ee164d7e234940",
+        "world_geometry_tolerance_mm": 0.0001,
+        "maximum_coordinate_error_mm": 1.500000053056283e-7,
+        "independent_mesh_resources": true,
+        "contains_gcode": false
+      },
+      {
+        "adapter": "prusa",
+        "objects": 4,
+        "triangles": 16,
+        "sha256": "40873aae00f45808a80551516fcb2115b2f3440b007696734d8373a38df115d0",
+        "world_geometry_tolerance_mm": 0.0001,
+        "maximum_coordinate_error_mm": 0.000010944001559209937,
+        "independent_mesh_resources": true,
+        "contains_gcode": false
+      }
+    ],
+    "full_public_vendor_projection": {
+      "scope": "native-windows-private-worker-public-portable-bundles",
+      "binary_sha256": "e7ad3ff4a393d963deb8fe642b22ea5a2ff087deee440f5778f882c587733760",
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "adapters": [
+        {
+          "adapter": "orca",
+          "bundle": "BBL.json",
+          "outcome": "passed",
+          "projected": 48,
+          "geometry_complete": 24,
+          "needs_review": 24,
+          "projection_sha256": "26de54a76c07bf3b7395b2cd1b683633a0e0de135837d1345141b8ffb585fa91"
+        },
+        {
+          "adapter": "prusa",
+          "bundle": "PrusaResearch.ini",
+          "outcome": "passed",
+          "projected": 217,
+          "geometry_complete": 147,
+          "needs_review": 70,
+          "projection_sha256": "27670d428fdbd94723c6ddcbe932ff153a419cb41d5701b8f744585330257525"
+        }
+      ]
+    },
+    "exact_shipping_worker": {
+      "scope": "exact-shipping-native-windows-private-worker-public-fixtures",
+      "binary_sha256": "b5c5af5c66f142b8ffa8366754b819a67aa2c67d4d27f49c003c32714e25783f",
+      "version": "MakersVault Bridge v5.1.0 (a96e9282efc92897c0191cc483bb9d9d98a039d5)",
+      "adapters": [
+        {
+          "adapter": "orca",
+          "bundle": "BBL.json",
+          "outcome": "passed",
+          "projected": 48,
+          "geometry_complete": 24,
+          "needs_review": 24,
+          "projection_sha256": "26de54a76c07bf3b7395b2cd1b683633a0e0de135837d1345141b8ffb585fa91",
+          "identical_to_prior_windows_and_linux_projection": true
+        },
+        {
+          "adapter": "prusa",
+          "bundle": "PrusaResearch.ini",
+          "outcome": "passed",
+          "projected": 217,
+          "geometry_complete": 147,
+          "needs_review": 70,
+          "projection_sha256": "27670d428fdbd94723c6ddcbe932ff153a419cb41d5701b8f744585330257525",
+          "identical_to_prior_windows_and_linux_projection": true
+        }
+      ]
+    },
+    "linux_projection_identical": true,
+    "installed_bambu_prior_evidence": "make-plate-installed-windows-20261030.json"
+  },
+  "security": {
+    "language_audit": {
+      "go": {
+        "config": {
+          "db": "https://vuln.go.dev",
+          "db_last_modified": "2026-10-27T21:16:18Z",
+          "go_version": "go1.26.10",
+          "protocol_version": "v1.0.0",
+          "scan_level": "symbol",
+          "scan_mode": "source",
+          "scanner_name": "govulncheck",
+          "scanner_version": "v1.7.0"
+        },
+        "exit_code": 0,
+        "findings": []
+      },
+      "npm-organization": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "npm-preview": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "npm-production": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "npm-web": {
+        "exit_code": 0,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      },
+      "python-build": {
+        "advisories": 0,
+        "dependencies": 2,
+        "exit_code": 0,
+        "skipped": []
+      },
+      "python-development": {
+        "advisories": 0,
+        "dependencies": 43,
+        "exit_code": 0,
+        "skipped": []
+      },
+      "python-runtime": {
+        "advisories": 0,
+        "dependencies": 35,
+        "exit_code": 0,
+        "skipped": []
+      }
+    },
+    "acceptance": {
+      "decision": "Accept the documented time-limited residual risk",
+      "owner_reply_date": "2026-10-30",
+      "expires_at": "2026-11-13T00:00:00-05:00",
+      "scope": "Authenticated canonical Compose; non-root, empty runtime capability sets, no-new-privileges; trusted raw backups and host mounts.",
+      "invalidated_by": [
+        "relevant available fix",
+        "reachable exploit evidence",
+        "changed runtime/security boundary",
+        "changed package inventory"
+      ],
+      "after_contributor_changes": "Fresh final-candidate scan and comparison required; no automatic waiver transfer.",
+      "publication_authorized": false
+    },
+    "inventory": "release-security-residuals-20261030.json"
+  },
+  "boundaries": [
+    "No native GUI rendering or automatic printer/profile selection claim",
+    "No ARM-native execution claim; cross-builds only",
+    "New macOS preset import, CNC and desktop Gate 12 deferred",
+    "Physical security-key prompts not inferred from virtual authenticators",
+    "Performance tuning G13-01 remains owner-deferred",
+    "UI review is a separate localhost vault with generated samples; optional MFA unconfigured and local CA not installed",
+    "Earlier checkpoints retain source identities; test-harness-only follow-up changes do not imply their binaries were identical",
+    "Final friend PR/review changes require candidate rebuild/requalification; GitHub setup and publication are owner actions"
+  ],
+  "captures": {
+    "api-unprivileged1": {
+      "started_at": "2026-10-30T20:54:21.544Z",
+      "finished_at": "2026-10-30T20:58:46.634Z",
+      "exit_code": 0,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 1516,
+          "sha256": "6dded10f3166f7de303bbe3a3afef2df9f0de7149c52672903720fdd2de75cdb"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "assembly1": {
+      "started_at": "2026-10-30T20:51:10.635Z",
+      "finished_at": "2026-10-30T20:53:11.523Z",
+      "exit_code": 0,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 1606,
+          "sha256": "d912acb572273a4aa53b03449e8c787a495d883bde216a8ff9aa72bb20733af2"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 21865,
+          "sha256": "24beca5acf8873ed55e2683fc2a8b2857e07b63614b8098c766cf7bee812487f"
+        }
+      ]
+    },
+    "assembly2": {
+      "started_at": "2026-10-30T20:57:08.024Z",
+      "finished_at": "2026-10-30T20:59:04.906Z",
+      "exit_code": 0,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 1606,
+          "sha256": "f303abefb1f7de9fa2747ecd0e278269fe2698a6acc0eb92d11c3fbb60ba8986"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 21879,
+          "sha256": "2ab171bca98b15937d54528be785869db2312a13a4bfb5d3af77a9cadd5633b8"
+        }
+      ]
+    },
+    "assembly3": {
+      "started_at": "2026-10-30T21:04:50.068Z",
+      "finished_at": "2026-10-30T21:06:46.708Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 1606,
+          "sha256": "3ee275829f849d5d4f0e244fcc11f543ad21f4e712f7d47a75399f11a3e432e2"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 21479,
+          "sha256": "1f404630ca6bdb2021902adcc35b1433417d9616ba967f18136fab394fb969f3"
+        }
+      ]
+    },
+    "assets1": {
+      "started_at": "2026-10-30T20:36:43.780Z",
+      "finished_at": "2026-10-30T20:36:46.602Z",
+      "exit_code": 1,
+      "source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "end_source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 379,
+          "sha256": "b6e7fe5e563338598804cbae0f9f47f97c7021ba46974a16d23ec40fd787cae0"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 629,
+          "sha256": "52a53a86ee59e8ebd3a45211fb274f9e34a12041a6b52107ed77e7e98a3443a1"
+        }
+      ],
+      "retained_failure": "Asset-name selection did not match the pinned official ZIP; corrected selection and verified release digest in assets2."
+    },
+    "assets2": {
+      "started_at": "2026-10-30T20:37:37.502Z",
+      "finished_at": "2026-10-30T20:37:39.604Z",
+      "exit_code": 0,
+      "source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "end_source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 316,
+          "sha256": "3bc872e2e60b254e07c5bfc78b5a41c255104d4f3eb2f6750c011612dd2baf92"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "bridge1": {
+      "started_at": "2026-10-30T20:35:57.607Z",
+      "finished_at": "2026-10-30T20:39:43.337Z",
+      "exit_code": 0,
+      "source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "end_source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 77572,
+          "sha256": "3af4cbc550d50f9c948aa3fb7095937013574f53d76683bbdd1af3f763d619d9"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "bridge2": {
+      "started_at": "2026-10-30T21:05:53.867Z",
+      "finished_at": "2026-10-30T21:09:00.319Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 77662,
+          "sha256": "a13852a50e3096ffff23c694692f7956a2ddef57eed6e460c94da71b26ad04c6"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "browser-matrix1": {
+      "started_at": "2026-10-30T20:59:31.053Z",
+      "finished_at": "2026-10-30T21:01:12.412Z",
+      "exit_code": 0,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 2431,
+          "sha256": "6687136d27f73a2679e91582f3a2e788568fad79acc53d4e2bf77cd76b3f04ec"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "browser-matrix2": {
+      "started_at": "2026-10-30T21:07:51.185Z",
+      "finished_at": "2026-10-30T21:09:32.731Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 2431,
+          "sha256": "79f3c7de544f472d79539e07c7b4bbc308cde2389e23409b330d2533a8895332"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "consent-browser1": {
+      "started_at": "2026-10-30T20:50:33.478Z",
+      "finished_at": "2026-10-30T20:52:51.158Z",
+      "exit_code": 0,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 1080,
+          "sha256": "77f6d2a926ab825598681d0b2374379e0618a7f912dd230030bfd1e89bf73f07"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "exact-lifecycle1": {
+      "started_at": "2026-10-30T21:07:50.025Z",
+      "finished_at": "2026-10-30T21:08:52.875Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 3077,
+          "sha256": "75e3ae603f4d1cb3a3810fb53ef3875d8916421147f59b3b5a437919748b894c"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "exact-windows1": {
+      "started_at": "2026-10-30T21:08:43.865Z",
+      "finished_at": "2026-10-30T21:08:54.621Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 774,
+          "sha256": "95e75ed69dabf156133a9c05f04a91d6a1584ea081fad513f5e00c365faf91e2"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "full1": {
+      "started_at": "2026-10-30T20:49:27.997Z",
+      "finished_at": "2026-10-30T20:55:50.528Z",
+      "exit_code": 2,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 35525,
+          "sha256": "6503d87e818e1b4194a12aae32dbd7201fbce221e50668c5f63b2bae0a121172"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 24030,
+          "sha256": "fae0f43030092c967ceea24d6c626c5e98e923fced4dc8e5887146c7e6785843"
+        }
+      ],
+      "retained_failure": "Root API test process could read mode-000 files, masking permission refusal; recipe now runs UID 1000 with no capabilities. Also stale schema smoke expectation."
+    },
+    "full2": {
+      "started_at": "2026-10-30T20:56:30.867Z",
+      "finished_at": "2026-10-30T21:03:02.843Z",
+      "exit_code": 2,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 31984,
+          "sha256": "0948eb2b8c314f5d03af99728ac0a70f5bf9ae078c168f8974f632c05c77a50a"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 16390,
+          "sha256": "295edb82d410f81748ce461d3fcb2d36cae3de156e1bd6c4f690adb1d429c797"
+        }
+      ],
+      "retained_failure": "All 802 API tests and lifecycle passed; container smoke still expected schema 18. Exact schema-19 assertion and regression added; full3 passes."
+    },
+    "full3": {
+      "started_at": "2026-10-30T21:04:48.888Z",
+      "finished_at": "2026-10-30T21:11:11.357Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 32316,
+          "sha256": "59077306593d625861e42d609c22605b0c0c258136d411ec9b2e4425500c8db1"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 16329,
+          "sha256": "3f2f0f874d376d6d5731ed9674a2901d42f3c3ad00668f21989e858f5a10968d"
+        }
+      ]
+    },
+    "images1": {
+      "started_at": "2026-10-30T20:54:13.364Z",
+      "finished_at": "2026-10-30T20:56:41.045Z",
+      "exit_code": 0,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 7592,
+          "sha256": "490f9f0d1c379f1e4d8406a3757db445f418546932ea53c24e09b00efdc914ff"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "images2": {
+      "started_at": "2026-10-30T20:59:29.880Z",
+      "finished_at": "2026-10-30T21:01:58.486Z",
+      "exit_code": 0,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 7593,
+          "sha256": "e172896d283db2edfc217d09b305bd535fe72927e44964f82c55581a1b55c827"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "images3": {
+      "started_at": "2026-10-30T21:07:48.856Z",
+      "finished_at": "2026-10-30T21:10:19.938Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 7593,
+          "sha256": "be8f947c4a3a6d73bb17525252be6a0bbb3d808b9b342bb6eff190f2a4869131"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "languages1": {
+      "started_at": "2026-10-30T20:49:53.767Z",
+      "finished_at": "2026-10-30T20:50:18.878Z",
+      "exit_code": 0,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 2406,
+          "sha256": "52c2275cbb5282f1e874e417f40ee5e5c1ca2b68ed6cde9b36bbc32c83fed8fb"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "linux-presets1": {
+      "started_at": "2026-10-30T20:57:07.352Z",
+      "finished_at": "2026-10-30T20:57:07.737Z",
+      "exit_code": 0,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 444,
+          "sha256": "5b2387dbde14196dae8cc5626b32f5a2a60e7a8630fac69f67a3a5cddbd90c63"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "native-geometry1": {
+      "started_at": "2026-10-30T21:13:50.742Z",
+      "finished_at": "2026-10-30T21:13:50.808Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 4220,
+          "sha256": "45bdcab2c158cc249877fe91395d7bcd20fe8e3679af6cec3fdafe488d27768d"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "native1": {
+      "started_at": "2026-10-30T20:47:30.388Z",
+      "finished_at": "2026-10-30T20:48:05.866Z",
+      "exit_code": 0,
+      "source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "end_source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 760,
+          "sha256": "21ff00db87d6c2b98612b1fe1c07a6249b4d8e156b4c7cf1ce2198a7e3779d7e"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "owner-build1": {
+      "started_at": "2026-10-30T20:46:00.542Z",
+      "finished_at": "2026-10-30T20:47:19.365Z",
+      "exit_code": 0,
+      "source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "end_source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 10906,
+          "sha256": "59584a303adfeea8cc288bad4c421117cbf431e170532aaac76c714f9759ec59"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "owner-drill1": {
+      "started_at": "2026-10-30T20:47:29.222Z",
+      "finished_at": "2026-10-30T20:47:32.747Z",
+      "exit_code": 0,
+      "source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "end_source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 362,
+          "sha256": "a9be5c7ab4f026ddd31b82a1a941370a6b873d1945d3f6b5907d62613789a473"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "plate-browser1": {
+      "started_at": "2026-10-30T20:50:32.286Z",
+      "finished_at": "2026-10-30T20:50:34.432Z",
+      "exit_code": 125,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 373,
+          "sha256": "7f81668037fba2828bef844df6da3384a4225752664f916b9962edffebccf413"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 169,
+          "sha256": "51d7267dd7f6680d23a4050301312c9e43e17cab008802dc4a17f66d9b91b2ac"
+        }
+      ],
+      "retained_failure": "Old local API test image ID no longer existed; fixture did not reach UI. Rebound to current test image; plate-browser2 passes."
+    },
+    "plate-browser2": {
+      "started_at": "2026-10-30T20:52:06.510Z",
+      "finished_at": "2026-10-30T20:52:43.958Z",
+      "exit_code": 0,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 440,
+          "sha256": "399090956dc46290636b1a3fbb182e0df47fbe97b986728174a720cf2ddec74f"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "portable-presets1": {
+      "started_at": "2026-10-30T20:53:24.497Z",
+      "finished_at": "2026-10-30T20:53:36.175Z",
+      "exit_code": 0,
+      "source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "end_source_revision": "d33d0f931974f6a7ffc55967f707d4b7295f1ce9",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 637,
+          "sha256": "95b888ad2e9b3362c159e01443c35361bbfcc13d2c7e2288f1869ca4c53a50b5"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "prepare-windows1": {
+      "started_at": "2026-10-30T20:39:35.528Z",
+      "finished_at": "2026-10-30T20:42:44.874Z",
+      "exit_code": 0,
+      "source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "end_source_revision": "3f827888b1172971b26395af44b575651ca144dd",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 684,
+          "sha256": "ae4ff40e4c0c83ee9abf12f3bca53b352c1f667aa9e3d7c400c7279e71c91ddc"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "review-browser1": {
+      "started_at": "2026-10-30T21:16:53.983Z",
+      "finished_at": "2026-10-30T21:16:55.839Z",
+      "exit_code": 1,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 976,
+          "sha256": "a1d3b33b4a0e3fb3e09d8c7e56c1ed8e8d5e2f66eed38db7b68ccb3c38d66bad"
+        }
+      ],
+      "retained_failure": "Private review check referenced playwright rather than the installed playwright-core package; corrected dependency resolution. The retried real login/render check passes without TLS bypass."
+    },
+    "review-browser2": {
+      "started_at": "2026-10-30T21:17:46.950Z",
+      "finished_at": "2026-10-30T21:17:51.178Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 127,
+          "sha256": "10795dc2d05e176183ffc9478e4af768ecd82bb736b616aef35fd09f45f4ca40"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 97,
+          "sha256": "df58e2642da9f5653a952833aff2cb391f2b1210344d485f7275ab937cdd9f41"
+        }
+      ]
+    },
+    "security-runtime1": {
+      "started_at": "2026-10-30T21:00:21.836Z",
+      "finished_at": "2026-10-30T21:00:22.338Z",
+      "exit_code": 1,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 140,
+          "sha256": "6aec715da8e4df2a2e665b8a241d53941dde05197b766b1400f58068f9d5fb2c"
+        }
+      ],
+      "retained_failure": "Diagnostic probe assumed numpy/trimesh were installed; neither is an app dependency. Probe corrected to actual runtime dependencies; no installation."
+    },
+    "security-runtime2": {
+      "started_at": "2026-10-30T21:04:37.312Z",
+      "finished_at": "2026-10-30T21:04:37.815Z",
+      "exit_code": 0,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 657,
+          "sha256": "f81f6d5984f4a129391ac2c02861366c37ea9ec11342a905c10c81c3531ef99a"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "smoke3": {
+      "started_at": "2026-10-30T21:04:36.143Z",
+      "finished_at": "2026-10-30T21:04:44.043Z",
+      "exit_code": 0,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": false,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 6715,
+          "sha256": "837d2ebad6838127d2fbb88399aefb0bc150df2df0c130dbf4bc171e6bb594c7"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 1300,
+          "sha256": "68aaf0e347f8c4ef88fa145b809724131ad0c49c8c48a3bc297ef69fb1672bd2"
+        }
+      ]
+    },
+    "ui-review1": {
+      "started_at": "2026-10-30T21:10:19.738Z",
+      "finished_at": "2026-10-30T21:11:54.156Z",
+      "exit_code": 1,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 5052,
+          "sha256": "e3a5a289ef852282221bb3867959de49e467163510616d25bf2370862b5480f6"
+        }
+      ],
+      "retained_failure": "Production correctly refused localhost WebAuthn configuration. Owned failed stack removed; fresh localhost-only review leaves optional MFA unconfigured, with no guard or OS trust changes."
+    },
+    "ui-review2": {
+      "started_at": "2026-10-30T21:13:12.486Z",
+      "finished_at": "2026-10-30T21:13:17.969Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 756,
+          "sha256": "fa81bca70e3177ae36da4fde14525a501688f51ad4287d1d07b63ec8331ed23d"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "vendor1": {
+      "started_at": "2026-10-30T20:57:25.973Z",
+      "finished_at": "2026-10-30T20:57:29.373Z",
+      "exit_code": 0,
+      "source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "end_source_revision": "867fc35a62555e7c7ed9a4e5f61e0152dd3cea28",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 49,
+          "sha256": "a0120dd752800ca2f29253b0cf375c838c33e02577db50b86add6ec13329aa45"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "web2": {
+      "started_at": "2026-10-30T21:05:55.026Z",
+      "finished_at": "2026-10-30T21:06:04.896Z",
+      "exit_code": 0,
+      "source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "end_source_revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+      "verification_sources_clean": true,
+      "logs": [
+        {
+          "file": "stdout.log",
+          "bytes": 3872,
+          "sha256": "2c469699f4bb55e6f23c07056e2df7e3bf2a649c8c5d723fbd550a03ac449811"
+        },
+        {
+          "file": "stderr.log",
+          "bytes": 2561,
+          "sha256": "51140b785fec4438328e76887961942a0c4bedd49b0f52fee3ff11ccbde8ff30"
+        }
+      ]
+    }
+  }
+}

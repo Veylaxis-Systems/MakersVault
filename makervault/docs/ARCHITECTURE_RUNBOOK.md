@@ -2,15 +2,18 @@
 
 **Status:** Governing working document
 
-**Active checkpoint — 2026-10-28:** See the [release-readiness audit](RELEASE_READINESS_2026-10-28.md)
-for fresh results at `f7a5360`. Make Plate remains required and unfinished. The
-owner requests automated acceptance instead of a mandatory hands-on checklist;
-unobserved device behavior is not a pass. Fresh security findings, a WebKit menu
-failure and final artifact qualification remain open. The follow-up fixes the
-old-owner publishing guard and refreshes dependencies locally; native-image risk
-review is still open. September's exact-image exceptions have expired. The
-following baseline/evidence narrative is historical; no Gate 13 closeout or
-publication is implied by the new audit.
+**Active checkpoint — 2026-10-30:** Local candidate `a96e928` (schema 19) completes
+Make Plate MP-1–MP-4 implementation and automated qualification, including all
+three required preset adapters. See [current results, limits and remaining owner actions](RELEASE_READINESS_2026-10-28.md)
+and the [source/artifact manifest](evidence/gate-13/release-closeout-20261030.json).
+The full gate, 802 API / 130 web tests, bridge race/vet, exact-image recovery and
+three-engine interaction matrix pass. Native Windows CLI geometry and shipping
+worker checks are recorded separately from synthetic/browser evidence. The owner
+accepted current upstream image residuals until November 13; September exceptions
+were not reused. Final UI review, the reserved contributor PR, fresh qualification
+of the actual publishing revision and GitHub configuration remain. No push,
+publication or implicit Gate 13 owner acceptance occurred. The baseline narrative
+below is historical; unobserved physical/native UI properties remain unobserved.
 
 **Baseline date:** 2026-09-14
 

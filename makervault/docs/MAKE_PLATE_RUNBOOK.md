@@ -1,13 +1,29 @@
 # Upload progress and Make Plate — release-scope amendment
 
-**2026-10-30 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
-and requests automated checks instead of mandatory owner hands-on testing. See
-the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
-progress; MP-2 now has geometry/worker, recipe persistence/recovery, planning API and browser-editor integration checks. MP-3 has bounded unsliced 3MF export/download, exact generated-artifact bridge download checks and all three Linux CLI geometry round trips; native desktop consumer qualification remains open. MP-4 has
-not started. The older hands-on-next-step wording below is
-historical. Native/platform properties still need evidence or an explicit support
-decision; mocks and cross-builds are not real-device passes. No activation or
-security exception is granted by this testing-workflow change.
+**2026-10-30 local implementation/automation closeout:** candidate `a96e928`
+implements MP-1 through MP-4, including all three required Bambu/Orca/Prusa
+adapters. The production preset-import URI owner is active on Windows/Linux,
+separate from file-open authority; explicit consent and server save remain required.
+The [current readiness evidence](RELEASE_READINESS_2026-10-28.md) records the
+complete API suite, consent/browser/real-API drills, native Windows and Linux
+consumer checks, exact release-image recovery, six binary builds and image scans.
+The owner accepted documented upstream residuals until November 13; this is not
+a clean security scan or permission for the agent to publish.
+
+MP-1: real owner→workers→consent→HTTPS→save passes for all three adapters; Windows
+and Linux public vendor projections match. MP-2: planning/editor/source-integrity
+checks pass. MP-3: unsliced geometry/placement and exact-file grants pass; Windows
+CLI consumers include Bambu 02.08.02.61, Orca 2.4.2 and Prusa 2.9.6. MP-4: schema
+4→19, contract-8 raw restore, portable-v2 preset/plate history, authority revocation,
+new identity, fresh startup and exact stopped rollback pass on the selected images.
+Final owner UI review and publication remain pending. Native GUI appearance,
+automatic printer selection, physical keys/printers, ARM-native execution and new
+Mac import are not inferred from this automation. See Known Limitations.
+
+### Historical execution checkpoints
+
+The dated slices below retain their original incomplete/inactive statuses as
+history; the October 30 closeout above supersedes their next-step instructions.
 
 **Implementation continuation, October 28:** the owner reaffirmed that Bambu,
 Orca and Prusa preset-import adapters all remain required. MP-1c now has the
@@ -137,14 +153,15 @@ and ask the owner to trim support rather than silently promising or removing it.
 
 ### Platform scope after the Mac-import deferral
 
-This is the approved feature scope, **not a matrix of completed qualification**.
+Current supported feature scope; platform and version-specific evidence remains
+bounded by the October 30 checkpoint above.
 
 | Workflow | Windows/Linux | macOS |
 |---|---|---|
-| New workstation-local preset discovery/import/refresh | In scope; incomplete/inactive pending MP-1 | Deferred from v5.1; default reader refuses requests |
+| New workstation-local preset discovery/import/refresh | Implemented; explicit local read/send and server save | Deferred from v5.1; default reader refuses requests |
 | Existing model-file handoff/protocols | Unchanged; remaining native checks apply | Unchanged; actual app/signing/distribution checks still apply |
-| Planned browser use of stored presets, plate editing and recipes | In scope; not delivered | In scope; not delivered; no local profile scan implied |
-| Planned editable 3MF export and selected-slicer handoff | In scope; MP-3 proof required | In scope; MP-3/native proof required; import deferral does not qualify it |
+| Browser use of stored presets, plate editing and recipes | Implemented; three-engine automation | Browser feature implemented; no local profile scan implied |
+| Editable 3MF export and selected-slicer handoff | Implemented; versioned Linux/Windows CLI geometry evidence | Existing file-open path unchanged; no new Mac-native slicer certification |
 
 The deferral applies to the **bridge workstation**, not the browser or Docker host.
 Future capability/error handling must explain the unavailable local import action

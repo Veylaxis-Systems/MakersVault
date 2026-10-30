@@ -1,14 +1,11 @@
-# MakersVault Known Limitations — Current Development
+# MakersVault Known Limitations — v5.1 Local Review Candidate
 
-These describe the current local roadmap build through Gate 11E. The frozen Gate 5
-candidate at `f6ff55b` has the narrower [v5.1 scope](V5.1_SCOPE.md); local feature
-completion is not release qualification.
-
-Gate 13 is now auditing that distinction. Its
-[13B results](evidence/gate-13/SUBGATE_13B_RESULTS.md) qualify current cookie/CSRF
-harnesses and the production-HTTPS lifecycle on local development images.
-Browser/performance, advisory, real-platform and selected-release qualification
-remain 13C work. Gate 12 optional services remains deferred to desktop, not delivered.
+These describe schema-19 candidate `a96e928`; see the
+[October 30 qualification and residual-risk decision](RELEASE_READINESS_2026-10-28.md).
+Automated checks do not establish physical-security-key prompts, native GUI
+appearance or printer readiness. Gate 12 optional services remains deferred to
+desktop, not delivered. Historical Gate 5 performance numbers are not fresh
+benchmarks of this candidate; the owner-deferred latency tuning remains deferred.
 Docker portable import requires private renameable staging, then a verified copy
 into empty stopped volumes; it cannot publish directly over a storage mount point.
 
@@ -82,7 +79,7 @@ into empty stopped volumes; it cannot publish directly over a storage mount poin
 ## Backup and deployment
 
 - The raw recovery archive is an operator backup for the canonical Compose layout;
-  portable `.mvault` v1 is a separate secret-free logical export/clean-import format,
+  portable `.mvault` v2 is a separate secret-free logical export/clean-import format,
   not an in-place disaster-recovery replacement.
 - Raw server-backup archives contain `.env` secrets and are not encrypted. Mode
   `600`, off-host access controls, and encryption-at-rest are operator
@@ -102,14 +99,25 @@ into empty stopped volumes; it cannot publish directly over a storage mount poin
 - New macOS workstation printer-preset discovery/import/refresh is
   [owner-deferred from v5.1](evidence/gate-13/MAKE_PLATE_MACOS_DEFERRAL.md). The
   experimental reader remains disabled in normal builds. This does not remove
-  existing Mac file-open functionality or planned browser-based Make Plate scope,
-  and does not qualify outstanding native app/signing checks. Windows/Linux preset
-  import and browser planning still require implementation and release evidence;
+  existing Mac file-open functionality or browser-based Make Plate,
+  and does not qualify native app/signing checks. Windows/Linux preset
+  import and browser planning are implemented and have automated evidence;
   no manual preset or image-upload workaround is supplied by this deferral.
 - Release bridge binaries target Linux, Windows, and macOS on amd64/arm64, but actual
   slicer/engraver discovery and protocol registration vary by installed application
   and operating-system policy.
 - The bridge is workstation-local and must be upgraded with the server/web release.
+- Preset geometry completeness is not printer readiness. Portable public-bundle
+  qualification does not establish automatic installed-directory discovery for
+  every Orca/Prusa version. Unsupported/custom layouts require explicit folder
+  selection. Actual printer selection and safe settings remain the user's slicer task.
+- Make Plate accepts selected STL revisions, not general STEP/3MF input conversion.
+  Packing is conservative, not advanced nesting, automatic supports/orientation or
+  multi-plate splitting. A saved preset supports planning without the bridge;
+  import/refresh and local-app launch still need the workstation bridge.
+- Windows native CLI geometry checks cover Bambu 02.08.02.61, Orca 2.4.2 and Prusa
+  2.9.6. Native GUI rendering, physical printing, auto-selection of printer/settings,
+  signing/notarization and ARM-native execution were not established by those checks.
 - Automated desktop workflows cover Chromium, Firefox, and WebKit at a 1440 × 900
   viewport. v5.1 does not claim dedicated mobile/touch optimization or formal
   assistive-technology certification; the primary workshop experience remains a

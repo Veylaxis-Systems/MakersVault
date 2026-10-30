@@ -1,0 +1,1302 @@
+{
+  "schema_version": 1,
+  "candidate": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+  "images": {
+    "api": {
+      "architecture": "amd64",
+      "id": "sha256:305efea5365daca9b0b1aa063cf57a2b7bb19bc90df0956b49ac58eb8b7953f1",
+      "labels": {
+        "org.opencontainers.image.created": "2026-10-30T17:04:37-04:00",
+        "org.opencontainers.image.revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+        "org.opencontainers.image.source": "https://github.com/GhostLabs-ent/MakersVault",
+        "org.opencontainers.image.version": "v5.1.0"
+      },
+      "normalized_config_sha256": "241441735cc25e4875b7402462d6352d13baa877b45032fd840e346f68cc4325",
+      "normalized_filesystem_sha256": "4aa531756675649d32f21158681cb90aba54f93f39ec30478b54595b107b8826",
+      "normalized_runtime_sha256": "1f5231bf22fa463daa478236d24718a60e13091fbacb9e2716c6d3a106fb76ef",
+      "os": "linux",
+      "repo_tags": [
+        "makersvault-api:v5.1.0-a96e9282efc9"
+      ]
+    },
+    "web": {
+      "architecture": "amd64",
+      "id": "sha256:85fe732a1bf2cde33602c35e1083ff27d710a81d19ba4a361baa6999a346fcbd",
+      "labels": {
+        "org.opencontainers.image.created": "2026-10-30T17:04:37-04:00",
+        "org.opencontainers.image.revision": "a96e9282efc92897c0191cc483bb9d9d98a039d5",
+        "org.opencontainers.image.source": "https://github.com/GhostLabs-ent/MakersVault",
+        "org.opencontainers.image.version": "v5.1.0"
+      },
+      "normalized_config_sha256": "22053c37c8aa67649cac141c53db6a5ed71cb0607e3179584ef4274bb570d364",
+      "normalized_filesystem_sha256": "7c3fd60c6d3136c28f0d78688c924ac50aea4cc588caacb550d4d7bfda6397ab",
+      "normalized_runtime_sha256": "0796ee073dd4bf60cf894e6a93b9ecd9c1a4b1ba562f59c3d4673eeed4f732ea",
+      "os": "linux",
+      "repo_tags": [
+        "makersvault-web:v5.1.0-a96e9282efc9"
+      ]
+    }
+  },
+  "scanner": "Grype 0.118.0",
+  "database": {
+    "built": "2026-10-30T06:23:28Z",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-10-30T00:25:15Z_1793341408.tar.zst?checksum=sha256%3A1e1b9cf2cbfaf16b770e4d75d7beb4840dc4254ca2281682fe5ec3700a4251a8",
+    "path": "/cache/6/vulnerability.db",
+    "schemaVersion": "v6.1.10",
+    "valid": true
+  },
+  "counts": {
+    "api": {
+      "matches": 166,
+      "distinct_cves": 74,
+      "severity": {
+        "High": 55,
+        "Low": 10,
+        "Medium": 54,
+        "Negligible": 47
+      }
+    },
+    "web": {
+      "matches": 3,
+      "distinct_cves": 1,
+      "severity": {
+        "Medium": 3
+      }
+    }
+  },
+  "acceptance": {
+    "decision": "Accept the documented time-limited residual risk",
+    "owner_reply_date": "2026-10-30",
+    "expires_at": "2026-11-13T00:00:00-05:00",
+    "scope": "Authenticated canonical Compose; non-root, empty runtime capability sets, no-new-privileges; trusted raw backups and host mounts.",
+    "invalidated_by": [
+      "relevant available fix",
+      "reachable exploit evidence",
+      "changed runtime/security boundary",
+      "changed package inventory"
+    ],
+    "after_contributor_changes": "Fresh final-candidate scan and comparison required; no automatic waiver transfer.",
+    "publication_authorized": false
+  },
+  "findings": [
+    {
+      "id": "CVE-2005-2541",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:tar@1.35+dfsg-3.1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2005-2541",
+      "vendor_capture_sha256": "92b05fd03e6f2459e12010171d73780f5523c1c9f448540f33ce49d20600021a",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2007-5686",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:login.defs@1:4.17.4-2",
+        "api:passwd@1:4.17.4-2"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2007-5686",
+      "vendor_capture_sha256": "5c175dfa11c2dec93503e0d7e26a46004b39a21c8f714c0683b387d3a41defbb",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2010-4756",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2010-4756",
+      "vendor_capture_sha256": "1533aa64c5b15064840929759355263b7de877ee56a438ea7a38a115ecf9d9e3",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2011-3374",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:apt@3.0.3",
+        "api:libapt-pkg7.0@3.0.3"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2011-3374",
+      "vendor_capture_sha256": "8b856fee63fa6fe5d6f580cc402e24566b4a2a3da4a801de1e22521c14bb8063",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2011-4116",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:perl-base@5.40.1-6+deb13u1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2011-4116",
+      "vendor_capture_sha256": "ff6fd03ed28b5788deb54aff39bc54e27abe492ba8524375a39fa15eb6a7d5a8",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2013-4392",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libsystemd0@257.13-1~deb13u1",
+        "api:libudev1@257.13-1~deb13u1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2013-4392",
+      "vendor_capture_sha256": "2ecaabeb4bc38ca23499eda7e947c102a52641758e6813125757c94c476c5be3",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2017-18018",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:coreutils@9.7-3"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2017-18018",
+      "vendor_capture_sha256": "6f64bdf6f5a461bdde9e1320933672b6f976959e965fae090b6b6d35f99f60cf",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2018-20796",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2018-20796",
+      "vendor_capture_sha256": "e6432d5fc861355dacd40700ae7169b572f03a69c17791bf5bb70543511c76e9",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2019-1010022",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2019-1010022",
+      "vendor_capture_sha256": "cbef0ea746e9555c4d04761bf8ef09f236c787e9fc9033113695d351d480ab1d",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2019-1010023",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2019-1010023",
+      "vendor_capture_sha256": "316608e29cf6e9690c7cb3c8424fd54d9ac31173423d112c1bcbda4ca881faba",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2019-1010024",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2019-1010024",
+      "vendor_capture_sha256": "c59a28082119a9ded2f8562007694cd70e5357e727064de5eea447e49a75b4c0",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2019-1010025",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2019-1010025",
+      "vendor_capture_sha256": "48754f59ff21707ba10211ef7ade27c43c12dd422dbb1acab80155c321ae00a7",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2019-9192",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2019-9192",
+      "vendor_capture_sha256": "31d6c3fae656f6efab2173c5b95dfe8d843ebc6e37110cd9f5de3347fb957dc7",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2021-45346",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libsqlite3-0@3.46.1-7+deb13u2"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2021-45346",
+      "vendor_capture_sha256": "8013738ba497b0ef5fb0b774ac9323d5459eebb640ee33215c51cd065ca4cd95",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2022-0563",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:bsdutils@1:2.41.5-0+deb13u1",
+        "api:libblkid1@2.41.5-0+deb13u1",
+        "api:liblastlog2-2@2.41.5-0+deb13u1",
+        "api:libmount1@2.41.5-0+deb13u1",
+        "api:libsmartcols1@2.41.5-0+deb13u1",
+        "api:libuuid1@2.41.5-0+deb13u1",
+        "api:login@1:4.16.0-2+really2.41.5-0+deb13u1",
+        "api:mount@2.41.5-0+deb13u1",
+        "api:util-linux@2.41.5-0+deb13u1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2022-0563",
+      "vendor_capture_sha256": "00feb7f18e310259c9a494a0d52fc3a4586c39c59422ca0ea36279acfe0aa131",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2023-31437",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libsystemd0@257.13-1~deb13u1",
+        "api:libudev1@257.13-1~deb13u1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2023-31437",
+      "vendor_capture_sha256": "c861bf540930601d746a85735f94e4f68e2df6fb10a9261400632046dc192dce",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2023-31438",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libsystemd0@257.13-1~deb13u1",
+        "api:libudev1@257.13-1~deb13u1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2023-31438",
+      "vendor_capture_sha256": "6cd7c80c645a3e53190b4328ab060ecd038466ab8f8c1b6a416ddce2fcc219fa",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2023-31439",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libsystemd0@257.13-1~deb13u1",
+        "api:libudev1@257.13-1~deb13u1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2023-31439",
+      "vendor_capture_sha256": "8ff785fb257437ff4247c5db94bb27c788713bae049c120107e9d5cf571c24b4",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2024-56433",
+      "severities": [
+        "Low"
+      ],
+      "packages": [
+        "api:login.defs@1:4.17.4-2",
+        "api:passwd@1:4.17.4-2"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2024-56433",
+      "vendor_capture_sha256": "db7834737da3b01879d3f1742f1bb9350f9ecf1702862721839ccb744574218e",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-12781",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:python@3.11.18"
+      ],
+      "fix_states": [
+        "fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-12781",
+      "vendor_capture_sha256": "536e2957b7f35734321025156df72576c1559088c7be52f8c6ede6be43c4de3e",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-15366",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:python@3.11.18"
+      ],
+      "fix_states": [
+        "fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-15366",
+      "vendor_capture_sha256": "f6b8a5662d03a8aac38c65a2062b61d41cb26d0a2eeb0211d400815f88258cd1",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-15367",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:python@3.11.18"
+      ],
+      "fix_states": [
+        "fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-15367",
+      "vendor_capture_sha256": "f86b529f5048b11197939da6a81327aa1e32b04d0879b90a5c9345d16c54acd9",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-5278",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:coreutils@9.7-3"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-5278",
+      "vendor_capture_sha256": "290d335177e64a7516212603cbd5a35468a7547e2f7755075e835627d33ba430",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-60876",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "web:busybox@1.37.0-r31",
+        "web:busybox-binsh@1.37.0-r31",
+        "web:ssl_client@1.37.0-r31"
+      ],
+      "fix_states": [
+        ""
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-60876",
+      "vendor_capture_sha256": "ded118e34019ae37961523541d5ea82d4a7fa7687495f3d2c31da75905b81e1e",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-6141",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libncursesw6@6.5+20250216-2",
+        "api:libtinfo6@6.5+20250216-2",
+        "api:ncurses-base@6.5+20250216-2",
+        "api:ncurses-bin@6.5+20250216-2"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-6141",
+      "vendor_capture_sha256": "d44dc6cc2ebd927c3a56d0ccc9b98c5e6fe637c40e8bb862116d5713e05470d9",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-69720",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:libncursesw6@6.5+20250216-2",
+        "api:libtinfo6@6.5+20250216-2",
+        "api:ncurses-base@6.5+20250216-2",
+        "api:ncurses-bin@6.5+20250216-2"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+      "vendor_capture_sha256": "3542be519daaef8f60a0fd662f4a6129a238f59ef9b86155869d49cfd2b3af78",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2025-70873",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:libsqlite3-0@3.46.1-7+deb13u2"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2025-70873",
+      "vendor_capture_sha256": "a755476974ee116a8a2232053b19f46ef9a95b953bf62459b60ac16b5e87d002",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-102010",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:gcc-14-base@14.2.0-19",
+        "api:libgcc-s1@14.2.0-19",
+        "api:libstdc++6@14.2.0-19"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-102010",
+      "vendor_capture_sha256": "4dfe5f35a8a136a6101c66bf6b6231f8a7de500b77f8c50a08f25c6deeeb07ea",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-102473",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:dash@0.5.12-12"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-102473",
+      "vendor_capture_sha256": "013fdfc57a2ff122a56c38dfe1f456d772f7eaefc3969bc5847267e1f4edd4fb",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-102474",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:dash@0.5.12-12"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-102474",
+      "vendor_capture_sha256": "e4076cd8f7e5a6f02ef5850c7ccc0e77fce09ee208cb0f1002d1a0cf13d88133",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-12345",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:python@3.11.18"
+      ],
+      "fix_states": [
+        "fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-12345",
+      "vendor_capture_sha256": "4eade6c3d07127a78ece72dbf1501cc9363c95e8e4706a4be6c67f1daecda532",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-15059",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libsystemd0@257.13-1~deb13u1",
+        "api:libudev1@257.13-1~deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-15059",
+      "vendor_capture_sha256": "aa6e5c02cf1427d96d05a7b9a10da4e98505e28c19333e6d45504047225a04cc",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-15534",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:perl-base@5.40.1-6+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-15534",
+      "vendor_capture_sha256": "df6d9633b379c08701a64d541096100d47ad3c04141720f817ad811c023016e6",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-16742",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libsystemd0@257.13-1~deb13u1",
+        "api:libudev1@257.13-1~deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+      "vendor_capture_sha256": "9def8c0e8dc245c97190f018412a2f08fe7e72ec90ccf943c132ff756b7ef7b0",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-18374",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-18374",
+      "vendor_capture_sha256": "a00ae4be86617e03a5eca95bd14869a2baf5ea5ae196356c682f1de2c7117c9f",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-18477",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:tar@1.35+dfsg-3.1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-18477",
+      "vendor_capture_sha256": "d9511ac429cacff6ca7f8a25287c431a4e399e987bf7a251b96389f8275ccbbf",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-18508",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:tar@1.35+dfsg-3.1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-18508",
+      "vendor_capture_sha256": "1b2b7cbc84a09d9febc5149cea42edbba29cb720c1d07afa60f21bc92237c858",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-19499",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-19499",
+      "vendor_capture_sha256": "5ae203e2503db74b024563d3a6cbac974337438d5f3db69b93cbdd0ec38aecd7",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-19542",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-19542",
+      "vendor_capture_sha256": "dbcdf805c206777ed25f95e2fea9952a174b245e5dd69d212393e2f8f8a5af87",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-27171",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:zlib1g@1:1.3.dfsg+really1.3.1-1+b1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-27171",
+      "vendor_capture_sha256": "87a05d7b49fbe11c4ca4ba2c0b5749f76769fb2a956024492cd7efa377717412",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-3184",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:bsdutils@1:2.41.5-0+deb13u1",
+        "api:libblkid1@2.41.5-0+deb13u1",
+        "api:liblastlog2-2@2.41.5-0+deb13u1",
+        "api:libmount1@2.41.5-0+deb13u1",
+        "api:libsmartcols1@2.41.5-0+deb13u1",
+        "api:libuuid1@2.41.5-0+deb13u1",
+        "api:login@1:4.16.0-2+really2.41.5-0+deb13u1",
+        "api:mount@2.41.5-0+deb13u1",
+        "api:util-linux@2.41.5-0+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-3184",
+      "vendor_capture_sha256": "aedb732936701a73d66105ed0683774b54cf4c90d437dace4a7ac37a7674b0a0",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-3446",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:python@3.11.18"
+      ],
+      "fix_states": [
+        "fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-3446",
+      "vendor_capture_sha256": "99a71c830d0b2c4b5fa475f80d598fc292d0a956992fe95eb0b1eab5c5514557",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-3479",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:python@3.11.18"
+      ],
+      "fix_states": [
+        "fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-3479",
+      "vendor_capture_sha256": "0d3922273ba311b87cdf690dac0a7fe66a270242c28f6229d7d9f9e01df083da",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-40228",
+      "severities": [
+        "Low"
+      ],
+      "packages": [
+        "api:libsystemd0@257.13-1~deb13u1",
+        "api:libudev1@257.13-1~deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-40228",
+      "vendor_capture_sha256": "8a80284bc4f08f6f57f96c7a3461217aca86970d7a10f061a62c07675c449af1",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-42250",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libbz2-1.0@1.0.8-6"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-42250",
+      "vendor_capture_sha256": "498b572f4d30aaefd631fc9d4e313b45e223149d1a21b5ff9056771bb7c96fdb",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-50812",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libsqlite3-0@3.46.1-7+deb13u2"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-50812",
+      "vendor_capture_sha256": "cdb5b4675f45adfb8bf1de3ac0388ac052368ec2cf75ebed80a0f60413f10016",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-50813",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libsqlite3-0@3.46.1-7+deb13u2"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-50813",
+      "vendor_capture_sha256": "245ae024f8e37e95aa504643607253bc2b67f848abb05e829030c17df147f57c",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-53910",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:diffutils@1:3.10-4"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-53910",
+      "vendor_capture_sha256": "009545bf64b158c2248f736c6ea2fb67f566d09904891681f94a324012161425",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-5435",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-5435",
+      "vendor_capture_sha256": "2361f3d31bc16c0ed30e5f79e4398e73155b117f7c2097c4208f9d756cdd0959",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-54369",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:libacl1@2.3.2-2+b1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+      "vendor_capture_sha256": "4677cdb2b848eca7bc76f57dd54e5d01e309f438bba58d892550db432fbde5ca",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-54370",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:libacl1@2.3.2-2+b1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-54370",
+      "vendor_capture_sha256": "36c932e9051decbe74a402bbe4df1e60f52a17c39cab2785b83901467b36758e",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-54371",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libattr1@1:2.5.2-3"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-54371",
+      "vendor_capture_sha256": "8ef9888ae918a3a3ed6a43c64ad3b1cae6aea82c4bae6c7c6af873af17d8a265",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-54411",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libpam-modules@1.7.0-5",
+        "api:libpam-modules-bin@1.7.0-5",
+        "api:libpam-runtime@1.7.0-5",
+        "api:libpam0g@1.7.0-5"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-54411",
+      "vendor_capture_sha256": "aeb51ee7335304f014968bdb5440ba98503a24a34c93b6b67c890b9741cd11a2",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-56391",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:coreutils@9.7-3"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-56391",
+      "vendor_capture_sha256": "516021eef6e9e39f307873fe018e17fa86bf7de0fe8e024fc77887cbb0d597ed",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-56392",
+      "severities": [
+        "Negligible"
+      ],
+      "packages": [
+        "api:coreutils@9.7-3"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-56392",
+      "vendor_capture_sha256": "1abb8bbc5f21b9a73767f5e9ce48480e5411137296b541c99b24137e88a44eb0",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-5704",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:tar@1.35+dfsg-3.1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-5704",
+      "vendor_capture_sha256": "58218a9796f2944d793b565a861389664d19075d0c4a43060079f22b9759ab20",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-6019",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:python@3.11.18"
+      ],
+      "fix_states": [
+        "fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-6019",
+      "vendor_capture_sha256": "9b49716593bfb355a5ce003a87e3217b0a4cbeb82cd251c82d581c3a06bb7314",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-6238",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-6238",
+      "vendor_capture_sha256": "b2e9c31388df4262186d0645acff6fc7994b53511e4a04f4d4468e5bca7f6343",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-6368",
+      "severities": [
+        "Low"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-6368",
+      "vendor_capture_sha256": "a8c3722420dc1aefb9b9953e3be13e4784264c49b9bee8975739a0370c66b0dd",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-6791",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-6791",
+      "vendor_capture_sha256": "b90c441e5a74f8025eb132fbc1156d06771123f95cbc48cc5aaa1174cd34a096",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-76642",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:bsdutils@1:2.41.5-0+deb13u1",
+        "api:libblkid1@2.41.5-0+deb13u1",
+        "api:liblastlog2-2@2.41.5-0+deb13u1",
+        "api:libmount1@2.41.5-0+deb13u1",
+        "api:libsmartcols1@2.41.5-0+deb13u1",
+        "api:libuuid1@2.41.5-0+deb13u1",
+        "api:login@1:4.16.0-2+really2.41.5-0+deb13u1",
+        "api:mount@2.41.5-0+deb13u1",
+        "api:util-linux@2.41.5-0+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642",
+      "vendor_capture_sha256": "243d0dcce2b7e8a9446611151a404ced874c0c45f912bca021c03061334d197b",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-77117",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-77117",
+      "vendor_capture_sha256": "ed3ff25f7f5c15f2f957eb6beb981723cf305f53a86bdccff8a7d9cbe4a93004",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-78408",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:bsdutils@1:2.41.5-0+deb13u1",
+        "api:libblkid1@2.41.5-0+deb13u1",
+        "api:liblastlog2-2@2.41.5-0+deb13u1",
+        "api:libmount1@2.41.5-0+deb13u1",
+        "api:libsmartcols1@2.41.5-0+deb13u1",
+        "api:libuuid1@2.41.5-0+deb13u1",
+        "api:login@1:4.16.0-2+really2.41.5-0+deb13u1",
+        "api:mount@2.41.5-0+deb13u1",
+        "api:util-linux@2.41.5-0+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408",
+      "vendor_capture_sha256": "176ee66ad84e9fdad225f5e0a60fe5cd7bf8a5aa54bd0fd63d07beb795aba5d3",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-78409",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:bsdutils@1:2.41.5-0+deb13u1",
+        "api:libblkid1@2.41.5-0+deb13u1",
+        "api:liblastlog2-2@2.41.5-0+deb13u1",
+        "api:libmount1@2.41.5-0+deb13u1",
+        "api:libsmartcols1@2.41.5-0+deb13u1",
+        "api:libuuid1@2.41.5-0+deb13u1",
+        "api:login@1:4.16.0-2+really2.41.5-0+deb13u1",
+        "api:mount@2.41.5-0+deb13u1",
+        "api:util-linux@2.41.5-0+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409",
+      "vendor_capture_sha256": "55bb3527e79127500681d1309f174a4e010dd14b8de0e8c20dac634deb59f67b",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-78410",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:bsdutils@1:2.41.5-0+deb13u1",
+        "api:libblkid1@2.41.5-0+deb13u1",
+        "api:liblastlog2-2@2.41.5-0+deb13u1",
+        "api:libmount1@2.41.5-0+deb13u1",
+        "api:libsmartcols1@2.41.5-0+deb13u1",
+        "api:libuuid1@2.41.5-0+deb13u1",
+        "api:login@1:4.16.0-2+really2.41.5-0+deb13u1",
+        "api:mount@2.41.5-0+deb13u1",
+        "api:util-linux@2.41.5-0+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410",
+      "vendor_capture_sha256": "370b52136365d440004d915421bd2b2529393511c802bdc04f3e3a873241621b",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-80489",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-80489",
+      "vendor_capture_sha256": "c639e01a744829ce5bdb9a22e2eeebdbc33626ea2cb93c454b310626c9362032",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-82560",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:perl-base@5.40.1-6+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-82560",
+      "vendor_capture_sha256": "b143fb7f152ce34bbaa86ef1d0424b51f41422ec9664e1af3829c8bfb7daf953",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-85091",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:zlib1g@1:1.3.dfsg+really1.3.1-1+b1"
+      ],
+      "fix_states": [
+        "not-fixed"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-85091",
+      "vendor_capture_sha256": "8820eea887fbcad21905959c1002c39d34ec6c00aff80160a17710ed6443d2db",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-8674",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-8674",
+      "vendor_capture_sha256": "254763c444adc3aad987289503312aecd31d3e8ef8aa952e3f171a91cdac29d0",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-86805",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-86805",
+      "vendor_capture_sha256": "dc3e479b2edf14d97823b10c1012e791e1473d61fb0be659e16e868c773a2127",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-89092",
+      "severities": [
+        "Medium"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-89092",
+      "vendor_capture_sha256": "31eb3351ac16b6b226841b8faf481de52043d50e94d7d65db3aba87325d31099",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-9538",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:perl-base@5.40.1-6+deb13u1"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+      "vendor_capture_sha256": "7ef5d867262210dcfd0f600ea409fd1aa470b38d8d2464d6ba885ab275a7fd57",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-95619",
+      "severities": [
+        "High"
+      ],
+      "packages": [
+        "api:gcc-14-base@14.2.0-19",
+        "api:libgcc-s1@14.2.0-19",
+        "api:libstdc++6@14.2.0-19"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-95619",
+      "vendor_capture_sha256": "be3eefd613452857d18df16943fe435c8a7f6bcdcbaacae2bf702594d0fd99cb",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-95818",
+      "severities": [
+        "Low"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-95818",
+      "vendor_capture_sha256": "88a593e9a655640e719f6f7bf985252e4569ec85acab41e5150498fb6c52f271",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    },
+    {
+      "id": "CVE-2026-97399",
+      "severities": [
+        "Low"
+      ],
+      "packages": [
+        "api:libc-bin@2.41-12+deb13u4",
+        "api:libc6@2.41-12+deb13u4"
+      ],
+      "fix_states": [
+        "wont-fix"
+      ],
+      "primary_vendor_url": "https://security-tracker.debian.org/tracker/CVE-2026-97399",
+      "vendor_capture_sha256": "3fc856316476a66d6279a005beb47d499a7b486b870a6c072424b4a32b20a5b6",
+      "disposition": "Time-limited owner-accepted residual; not suppressed or asserted unreachable. See readiness family analysis."
+    }
+  ]
+}

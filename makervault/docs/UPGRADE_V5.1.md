@@ -1,14 +1,10 @@
 # Upgrade to MakersVault v5.1
 
-The original Gate 5 upgrade candidate remains frozen at `f6ff55b`. Account and
-passkey notes below describe later local development and must be requalified
-against its eventual release revision before rollout.
-
-Gate 13B replaces legacy JWT/schema-5 harness assumptions and exercises the joined
-schema-17 operator lifecycle on named local development images. Its
-[current evidence](evidence/gate-13/SUBGATE_13B_RESULTS.md) is not release clearance:
-13C still owns browser/platform/advisory and selected-release qualification. These
-instructions do not select or publish replacement artifacts.
+October 30 local candidate `a96e928` uses schema 19. Its exact API/web images pass
+schema 4 → 19 upgrade, raw restore, portable-v2 recovery, fresh startup and exact
+stopped rollback. See [current qualification and release decisions](RELEASE_READINESS_2026-10-28.md).
+This does not publish an image/tag; rebuild and verify the selected publishing
+revision after final review/contributor changes. Gate 5 at `f6ff55b` is historical.
 
 This procedure upgrades a production Compose installation. Read
 [Backup and Recovery](BACKUP_AND_RECOVERY.md) first. v5.1 migrations are additive,
@@ -24,6 +20,10 @@ but rollback is a matched snapshot restore—not a reverse database migration.
 - Update the repository or copy the v5.1 scripts without starting new images.
 - Read the v5.1 release notes and known limitations.
 - Have the previous API/web tags available locally or in the registry.
+- Upgrade the workstation bridge with the matched API/web release. New preset
+  import requires explicit workstation/browser approvals; it never imports
+  automatically during server migration. Saved presets remain usable for planning
+  while the bridge is offline.
 
 ## 1. Validate configuration
 

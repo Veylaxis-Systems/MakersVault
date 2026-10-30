@@ -1,9 +1,11 @@
 # MakersVault v5.1 release readiness
 
-**Status: not ready to publish.** The repository-identity fix and dependency
-refresh are implemented locally. Make Plate is still unfinished, native-image
-findings need disposition, and final
-release artifacts are not qualified. These are remaining work, not additional scope.
+**Status: local review candidate; publication is not authorized.** Make Plate and
+the Bambu/Orca/Prusa preset-import owner are implemented. October 30 automated
+qualification and matched artifact checks pass. The owner explicitly accepted
+the documented upstream residual risk through November 13; the expired
+September exception was not reused. Final UI review, contributor changes and
+GitHub publishing configuration remain with the owner.
 
 This checkpoint supersedes older “next: owner hands-on testing” instructions.
 The owner requested automated checks instead and explicitly kept Make Plate
@@ -26,34 +28,107 @@ connection, installation or existing-profile changes were requested. Limited
 desktop execution and cleanup are observed; native GUI rendering, handler
 registration and printer selection are not inferred from a CLI round trip.
 
-Final matched checks, current security disposition and release artifacts are
-still outstanding. The status above remains **not ready to publish**.
+Final candidate checks use `a96e9282efc92897c0191cc483bb9d9d98a039d5`.
+No public release, tag, push, registry upload or workflow dispatch has occurred.
 
-## What remains
+[Source/artifact/checkpoint manifest](evidence/gate-13/release-closeout-20261030.json)
+and [complete unsuppressed residual inventory](evidence/gate-13/release-security-residuals-20261030.json)
+bind the results, retained failures, image IDs and all six bridge hashes.
 
-| Work | Done when |
+| Final automated check | Result and scope |
 | --- | --- |
-| Qualify printer-preset import (MP-1) | The bridge owner and all three adapters are now integrated with explicit consent, scoped claim/review/commit and immutable preset storage. Finish matched Windows/Linux qualification, roles/revocation, offline saved presets and migration/recovery checks. |
-| Build Make Plate (MP-2) | Project STL instances and quantities, a saved printer preset, deterministic packing, manual editing, bed/exclusion/height checks and immutable recipes work end to end. Preserve source bytes and scale. |
-| Deliver export and handoff (MP-3) | Editable, unsliced multi-object 3MF and exact-file slicer handoff pass automated geometry/placement/scale checks, including version-specific consumer evidence. No slicing, G-code generation or printer control. |
-| Complete feature recovery and integration (MP-4) | Fresh install, upgrade, failed/repeated migration, portable export/import, raw restore, rollback, authorization and source deletion/trash behavior pass against the finished feature. |
-| Refresh security qualification | Remediate supported dependency/base-image findings, rescan exact images and document remaining applicability and risks. Any residual acceptance is a new explicit decision, not reuse of expired exceptions. |
-| WebKit interaction repair | Fixed locally at `6445ac6`: flyouts no longer cover sibling action triggers. Strict Chromium/Firefox/WebKit picker matrix passed; rerun against the final feature candidate. |
-| Assemble the release | Repository identity and regression checks are fixed locally. Qualify one matched API/web/bridge candidate with checksums, SBOMs, recovery evidence and accurate release notes. The owner publishes it. |
+| `make -k verify` | Passed at unchanged committed candidate: 802 API tests, bridge tests/build, Compose/smoke/containment/virtual passkeys, release contract, 42 Python and 28 Node harness tests, complete HTTPS lifecycle. |
+| Uncached web verification | 130 tests in 25 files, typecheck and production build passed. |
+| Tagged Linux bridge race/vet | 267 top-level tests and 16 seeded fuzz targets passed, no skips; permission and same-device bind-mount negatives enabled. Six cross-builds passed; this is not ARM-native execution. |
+| Local import/browser integration | 103 consent scenarios and 624 real HTTP stage assertions across three engines/two widths; synthetic dependencies clearly separated from the actual owner/file-worker/HTTPS/API save drill for all three adapters. |
+| Actual plate editor/API | Six browser/worker/database workflows passed across three engines/two widths; original bytes and portable recipe history preserved. |
+| Exact candidate image browser matrix | Nine ordering/folder-picker/mount workflows passed across Chromium/Firefox/WebKit; no forced-click or browser exclusion. |
+| Native Windows | Limited desktop CLI import/re-export preserved four independent meshes and geometry for all three slicers. Temporary desktop task removed and owned processes exited. Exact shipping Windows bridge version/private-worker execution passed. Orca 48 and Prusa 217 public preset projections exactly matched Linux results. |
+| Exact candidate image recovery | Schema 4→19, contract-8 raw restore and revocation, portable-v2 preset/plate history, fresh identity, byte-exact stopped schema-4 rollback, secure cookies/CSRF/logout, preview persistence and privilege boundaries passed. |
+| Assembly | Clean detached source produced matched amd64 API/web images, six bridge binaries, SPDX SBOMs, manifest and verified SHA256SUMS. No remote attestations were generated. |
+
+The retained failed runs are not successes: initial root API execution masked a
+mode-000 refusal; unprivileged execution fixed the harness. A stale schema-18
+smoke expectation was changed to exact schema 19 with a regression test. A stale
+test-image reference, diagnostic dependency assumption and portable asset-name
+selection were corrected without changing application behavior. The first local
+review configuration correctly failed production's localhost WebAuthn guard;
+the separate localhost review now leaves optional MFA unconfigured. No production
+guard, TLS verification or OS trust policy was weakened.
+
+### October 30 residual security decision — owner accepted
+
+Fresh language audits report zero npm, Python dependency or Go findings. This
+does **not** cover the OS packages or CPython interpreter. Grype 0.118.0 with its
+valid October 30 database reports **166 API-image package/advisory matches**
+(55 high, 54 medium, 10 low, 47 negligible; 74 distinct CVEs) and **three medium
+web-image matches** (one BusyBox CVE). There are no critical matches. No findings
+were suppressed. Counts are not counts of demonstrated exploitable app bugs.
+The exact final `a96e928` images were rescanned independently and returned the
+same counts and package/advisory inventory as the earlier `867fc35` scan.
+
+| Finding family | Observed boundary and remaining uncertainty |
+| --- | --- |
+| util-linux mount/nsenter; ACL/attr; privileged loader/account tools | The API application and Nginx master/workers run non-root with **all capability sets empty** and `no_new_privileges`. Startup account/volume initialization is a distinct privileged phase; do not expose writable startup scripts, hostile host mounts, Docker socket or host credentials. These mitigations do not make the libraries universally safe. |
+| ncurses `infocmp`, Perl POD/Archive::Tar/regex, diff/coreutils tools, systemd services, PAM authentication | These are not the HTTP/model-processing pipeline. The application uses Python archive readers, Argon2/browser sessions and a bounded Python geometry worker, not shell commands chosen by uploads. Package presence alone does not establish invocation; no blanket false-positive suppression is justified. |
+| glibc, libstdc++, SQLite and zlib | Some affected functions require specific inputs/APIs not found in direct application code. SQLite session and load-extension support are compiled in; the application does not expose those APIs. A limited dependency-load probe did not load libstdc++, **not proof that every transitive path is unreachable**. Memory-corruption/availability risk remains unproven rather than cleared. |
+| CPython 3.11.18 | Seven records remain. Passkey/recovery base64 parsing requires canonical validated encodings; the permissive audit cursor is authorized pagination, not authentication. No direct IMAP/POP or inline-cookie-JavaScript feature exists. `TemporaryDirectory` cleanup is used and remains a relevant local race risk: mode-0700 owned roots, bounded regular-file-only archive extraction and Linux symlink-resistant deletion reduce exposure but do not constitute a fix. |
+| BusyBox wget | The web image serves/proxies through Nginx; it does not pass user URLs to wget. The vulnerable outbound request-target handling remains in the installed package. |
+
+Trusted offline raw restore is separate: it does invoke GNU tar after archive
+auditing and opens SQLite bytes. Use only protected operator-controlled backups,
+not archives or databases from untrusted parties; checksums do not authenticate
+their author. See [Backup and Recovery](BACKUP_AND_RECOVERY.md).
+
+Primary vendor evidence was captured for all 75 distinct CVEs. Examples:
+[CPython cleanup race](https://security-tracker.debian.org/tracker/CVE-2026-12345),
+[libstdc++ priority-queue use-after-free](https://security-tracker.debian.org/tracker/CVE-2026-102010),
+[glibc monetary formatting](https://security-tracker.debian.org/tracker/CVE-2026-19499),
+[SQLite changesets](https://security-tracker.debian.org/tracker/CVE-2026-50812), and
+[BusyBox wget](https://security.alpinelinux.org/vuln/CVE-2025-60876).
+Debian's current stable records retain unfixed/postponed/wont-fix entries; CPython
+records listing a fix on another maintained branch do not imply an available
+3.11 patch. The zlib version-range discrepancy is retained, not silently excluded.
+
+**Owner decision, October 30:** “Accept the documented time-limited residual risk.”
+This explicitly accepts the documented residuals for the v5.1 release review.
+The acceptance expires November 13, 2026, 00:00 America/New_York, or sooner
+on a relevant fix, reachable exploit evidence, changed runtime/security boundary,
+or changed package inventory. It is limited to the authenticated canonical
+Compose deployment and its non-root/no-capability runtime. It does not approve
+running untrusted host code, hostile shared writable volumes, privileged runtime,
+anonymous Internet exposure, arbitrary extensions, or publication by the agent.
+Re-scan the actual publishing candidate after the contributor PR; changes require
+fresh comparison, not automatic waiver transfer. This is risk acceptance, not a
+clean-scan claim, warranty of non-exploitability or permission for the agent to publish.
+
+### GitHub publishing configuration — owner action
+
+Read-only inspection found no repository environments and no repository-level
+Actions secrets. Organization-secret availability was not established. The owner
+confirmed on October 30: **“I’ll configure them in GitHub before publishing.”**
+Create/protect the `release` environment and configure `DOCKERHUB_USERNAME` and
+`DOCKERHUB_TOKEN` for the release job. Recheck access and release/tag controls
+before publishing. Never paste secret values into evidence or chat. No remote
+settings were changed by the agent.
+
+## Owner handoff and what remains
+
+| Work | Current disposition |
+| --- | --- |
+| MP-1 through MP-4 | Implementation and automated evidence complete for documented Windows/Linux and version-specific support boundaries; final owner UI review pending. |
+| Security | Dependency refresh and exact-image scan complete; October 30 time-limited residual acceptance recorded above. |
+| WebKit interaction repair | Passed again in the exact candidate's three-engine matrix. |
+| Local UI review | Separate loopback-only HTTPS stack, fresh volumes and generated sample meshes/folders. No existing vault or installed slicer profiles changed. Optional passkeys are unconfigured on localhost; certificate trust is not installed on the host. Private access/stop details are in the local review evidence directory, not Git. |
+| Friend's PR | [Folder-search keyboard/clear task](CONTRIBUTOR_STARTER_TASK.md) remains reserved and untouched. |
+| Final publishing candidate | After UI feedback and the contributor PR, rebuild/recheck the actual source revision, compare image inventory to the accepted residuals, and refresh checksums/SBOMs. Do not relabel today's local artifacts as built from later code. |
+| GitHub and publication | Owner configures release environment/secrets, approves final source and publishes. Agent has not pushed, tagged, published or deployed production. |
 
 The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
-and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). MP-1 is in progress;
-MP-2 has verified geometry/worker, recipe-persistence/recovery, planning/lifecycle
-API and browser-editor integration slices. The editor passes 103 web tests and 21
-browser workflows, including six using the complete real API/workers/database and
-portable recovery of browser-created versions; see [the evidence](evidence/gate-13/make-plate-editor-20261028.json).
-This does not qualify native preset import or close owner acceptance. MP-3 now has
-bounded unsliced 3MF export/download, Linux CLI geometry round trips in all three
-slicers and exact generated-artifact bridge download checks. Native desktop
-handler/slicer/printer-selection behavior remains unqualified. MP-4's final
-matched-candidate integration has not started.
-A successful bridge/parser test is not a completed
-user-facing feature. New Mac preset import, desktop Gate 12 and CNC remain
+and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). Native GUI rendering,
+automatic printer/settings selection, signing/notarization and physical-key prompts
+remain unobserved, not extra mandatory owner chores or inferred passes. Support
+is bounded by [Known Limitations](KNOWN_LIMITATIONS.md). New Mac preset import, desktop Gate 12 and CNC remain
 deferred. The owner's G13-01 performance-tuning deferral is unchanged.
 
 ## Initial audit checks

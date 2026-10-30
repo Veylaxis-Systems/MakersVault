@@ -1,13 +1,10 @@
 # MakersVault v5.1.0
 
-**October 28 readiness:** [Current checklist](RELEASE_READINESS_2026-10-28.md).
-Make Plate remains required but unfinished. Repository identity and dependency
-updates are verified locally; native security review, the WebKit interaction fix
-and final artifact qualification remain. This draft is not a release approval.
-
-**Working draft:** The highlights below include later local roadmap work through
-Gate 13C security hardening. The qualified Gate 5 source remains `f6ff55b` at schema 5. These edits do
-not replace that frozen candidate or establish a new release artifact.
+**October 30 local review candidate:** `a96e928` (schema 19), with matched API/web
+images, six bridge binaries, checksums and SBOMs. Automated integration, recovery
+and three-engine browser checks pass. See the [current checklist](RELEASE_READINESS_2026-10-28.md)
+for evidence, native-platform limits and the owner's time-limited upstream-risk
+acceptance. This is a draft for final UI review, not a published release.
 
 MakersVault v5.1.0 is a confidence release: faster library browsing, clearer
 organization, safer self-hosting, and richer workshop context without turning the
@@ -24,6 +21,16 @@ vault into a slicer, printer controller, or multi-user cloud service.
   keep useful context with each model.
 - Prepared toolpaths remain hidden behind summary and slicer handoff. MakersVault does
   not slice files or send jobs to a printer.
+- Uploads display byte-weighted transfer progress, saved/failed counts and a
+  separate finalizing state; large batches do not require extra thumbnail work.
+- Windows/Linux printer-preset import supports Bambu Studio, OrcaSlicer and
+  PrusaSlicer through the workstation bridge. Explicit connection, matching-code,
+  read, selection, preview/send and server-save approvals keep local files and
+  account secrets out of the vault. Presets have immutable, reviewable snapshots.
+- Project Make Plate places selected STL revisions and quantities on a saved
+  printer bed, checks boundaries/exclusions/height, supports manual placement and
+  rotation, and saves versioned recipes. Export produces editable, unsliced
+  multi-object 3MF with source scale preserved and exact-file slicer handoff.
 - Mounted-library scans are deliberate, restartable, observable, and explicit about
   managed-copy versus externally owned index-in-place content.
 - Production auth, browser/host boundaries, remote import, archives/uploads/images,
@@ -48,17 +55,11 @@ vault into a slicer, printer controller, or multi-user cloud service.
   changing its password.
 - Ordered additive migrations, stopped matched backups, clean recovery, and exact
   rollback are source-owned and tested.
-- Current local remote-import hardening uses strict IDNA2008 hostname validation
-  and one canonical destination across DNS, HTTP Host, TLS and redirects. Vitest
-  and HTTPX2 development dependencies receive targeted security updates; native
-  container findings still require explicit dispositions before release clearance.
-- The API test/runtime base now pins six Debian stable security updates for gzip,
-  libc, PCRE2, SQLite and Perl. This keeps Python, schema and user workflows
-  unchanged; it is not a distribution migration or blanket security clearance.
-  See the [local native-update checkpoint](evidence/gate-13/SECURITY_NATIVE_UPDATE_RESULTS.md)
-  and [vendor/byte reconciliation](evidence/gate-13/SECURITY_RECONCILIATION_RESULTS.md):
-  26 fixes are verified in the installed packages, while remaining native decisions
-  and raw scanner findings stay explicit.
+- Remote-import hardening uses strict IDNA2008 hostname validation and one
+  canonical destination across DNS, HTTP Host, TLS and redirects. Locked language
+  dependencies, Go and stable native packages have been refreshed. Language audits
+  report no findings; upstream image residuals remain explicitly recorded and
+  time-limited, not hidden by a clean-scan claim.
 
 ## Upgrade requirements
 
@@ -74,7 +75,7 @@ pulling images, follow the tested
 and create an off-host verified archive using
 [Backup and Recovery](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/makervault/docs/BACKUP_AND_RECOVERY.md).
 
-The current development schema is version 17. Existing model bytes are not rewritten merely by
+The candidate schema is version 19. Existing model bytes are not rewritten merely by
 applying its additive migrations. Production deployments must provide a unique
 administrator password and a distinct random signing secret. Changing the signing
 secret invalidates old browser sessions and pending authentication ceremonies but
@@ -93,12 +94,15 @@ punycode hosts remain supported; stored URLs and original model bytes are unchan
 - `SHA256SUMS`, per-artifact SPDX JSON SBOMs, and `release-manifest.json`
 - GitHub/Sigstore provenance for checksummed files and image digest/SBOM attestations
 
+These are the intended published artifacts; local assembly does not create remote
+attestations or registry tags. Publishing follows owner review and GitHub setup.
+
 Verify downloaded files with `sha256sum --check SHA256SUMS`. Image and file
 attestations can be verified with the GitHub CLI against this repository.
 
 ## Recorded release-candidate performance
 
-The repeatable 20-file preview corpus totals 66,037,534 bytes and covers small,
+The historical Gate 5 repeatable 20-file preview corpus totals 66,037,534 bytes and covers small,
 medium, large, multipart, multiplate, image-heavy, malformed, STL, OBJ, 3MF, and
 STEP inputs. In the headless Chromium release-image run, cold cards appeared in
 361 ms and settled in 5.16 s with at most one original-file request active. The warm
@@ -117,9 +121,11 @@ benchmark. See [Gate 5 evidence](evidence/gate-5/RESULTS.md) for the full matrix
 
 New macOS workstation printer-preset discovery, import and refresh are deferred
 from v5.1 by [owner decision](evidence/gate-13/MAKE_PLATE_MACOS_DEFERRAL.md). Existing
-Mac model-file opening remains unchanged. Planned browser-based Make Plate and
-Windows/Linux preset import remain in scope, not delivered by this decision; their
-implementation and native/release checks are still required.
+Mac model-file opening remains unchanged. Browser Make Plate and Windows/Linux
+preset import are implemented. Native Windows CLI round trips preserve geometry
+in installed Bambu 02.08.02.61, portable Orca 2.4.2 and Prusa 2.9.6; Linux consumer
+checks are separately recorded. This does not certify native GUI rendering,
+automatic printer selection, ARM-native execution or every slicer version.
 
 v5.1 does not add manual thumbnail uploads, account self-registration, private
 libraries or per-object ACLs, passwordless/TOTP authentication, recovery codes, API
