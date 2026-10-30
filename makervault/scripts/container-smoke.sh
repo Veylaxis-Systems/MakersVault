@@ -67,7 +67,7 @@ done
 
 schema_output=$(compose exec -T api python -m migrations)
 case "$schema_output" in
-  *"schema version: 18"*) ;;
+  "MakersVault schema version: 19") ;;
   *)
     echo "Smoke test failed: unexpected schema output: $schema_output" >&2
     exit 1
@@ -144,4 +144,4 @@ curl --fail --silent --show-error \
   --cookie "$proxy_cookie_jar" \
   "http://localhost:$web_port/api/session" >/dev/null
 
-echo "Container smoke test passed (direct and same-origin cookie sessions, logout revocation, security headers, 512 MiB file policy, API UID $api_uid, web UID $web_uid, schema 18)."
+echo "Container smoke test passed (direct and same-origin cookie sessions, logout revocation, security headers, 512 MiB file policy, API UID $api_uid, web UID $web_uid, schema 19)."
