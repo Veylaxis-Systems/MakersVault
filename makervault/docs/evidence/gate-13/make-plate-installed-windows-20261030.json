@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-30",
+  "status": "bambu_standard_system_reader_verified_desktop_and_release_open",
+  "source": {
+    "base_revision": "faf9d180fa06bd75c86df729bca767c4ee9ba97e",
+    "uncommitted_during_checks": true,
+    "applies_to": ["build3", "device3"],
+    "scope": "All tracked and untracked non-Markdown files under makervault/slicer-bridge, deduplicated git ls-files -co --exclude-standard, default JavaScript path sort",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(array of {file,sha256}); each inner hash covers exact file bytes",
+    "files": 144,
+    "sha256": "f807505123edc994a0ec82a5d1795eaceb4ce816e26fadc67f9da0be97e7fbc1",
+    "timing": "After build3/device3, before any subsequent non-Markdown changes; private source-final.json retained",
+    "owner_edits_excluded": "ROADMAP.md and MakersVault_Desktop_Architecture.md remain untouched; not a wholly clean worktree claim"
+  },
+  "authority": {
+    "owner_approved": "Scoped Windows browser/dialog and read-only installed version/printer-preset checks",
+    "not_authorized": ["slicer launch", "installation", "profile or settings changes", "security-policy changes", "publication"],
+    "desktop_task": "Separately requested temporary non-elevated interactive task; no answer yet and no task created",
+    "performed": "Read-only version resources, session facts, synthetic tests and stable standard system-printer reads only"
+  },
+  "windows": {
+    "connection": "Owner-supplied Tailscale endpoint, existing SSH key; endpoint/account/path omitted",
+    "cmd_ver": "10.0.26200.9711",
+    "environment_os_version": "10.0.26200.0",
+    "architecture": "amd64",
+    "administrator_enabled_token": true,
+    "ssh_process_session": 0,
+    "active_console_session": 4,
+    "non_admin_qualified": false,
+    "native_ui_qualified": false,
+    "slicer_launched": false,
+    "user_presets_or_account_settings_read": false,
+    "installation_profile_or_policy_changes": false,
+    "synthetic_native_top_level_passes": 9,
+    "skips": 0,
+    "bambu_file_version_resource": "02.08.02.61",
+    "bambu_product_version_resource": "",
+    "version_limit": "Fixed standard executable path, not an About-dialog observation or proof of the previously owner-reported 2.8.0.6",
+    "bambu": {
+      "outcome": "system_presets_projected",
+      "completed_bundles": 1,
+      "projected": 56,
+      "geometry_complete": 20,
+      "needs_review": 36,
+      "projection_sha256": "9448595aea2bcf8ed9990f0a7c1a10a3650bacaa0e7e1b4e560b18e0a1e59b23"
+    },
+    "orca": "Standard executable path and standard system source unavailable; no broad/custom/portable scan or installation",
+    "prusa": "Standard executable path and standard system source unavailable; no broad/custom/portable scan or installation",
+    "gate_qualified": false
+  },
+  "regression": {
+    "observed_before_fix": "The actual Bambu read returned invalid_machine_identity. The full public AppImage bundle reproduced the same failure; two authored regressions also failed before the fix.",
+    "fix": "Add only wrapping_detection_gcode to the existing exact-name script-template exclusion set, before file reads. No machine-header relaxation, arbitrary-include support, geometry inheritance from scripts or script execution.",
+    "public_index_reference": "https://raw.githubusercontent.com/bambulab/BambuStudio/926a7192574bcb9b3a732e1ec59a46d79cb45466/resources/profiles/BBL.json",
+    "public_fixture_origin": "Previously hash-recorded Bambu Studio 2.8.2.61 Linux AppImage, extracted resources/profiles; system index and listed machine files only, not redistributed",
+    "public_index_sha256": "45388356d3ce39367177919082736f678f3d05e91233dac900a0f0e5add5f473",
+    "public_fixture_files": 149,
+    "public_fixture_bytes": 1167103,
+    "public_fixture_inventory_sha256": "2046b36b1c369f8598fe30770da7ba8a13282c5d4adf7dabf9cafaebd0d27775",
+    "public_bundle_result": {"selectable":56,"hidden":3,"excluded_scripts":89,"geometry_complete":20,"needs_review":36},
+    "classification_limit": "Complete means supported projected geometry, not ownership, selected printer, physical clearance or print-readiness. Incomplete candidates remain review-required."
+  },
+  "verification": {
+    "go": "All nine packages with race detector and vet; native-qualification and pinned-profile tags enabled, no network, non-root container, bind-mount negative fixtures supplied",
+    "top_level_pass_entries_including_seeded_fuzz_targets": 275,
+    "skips": 0,
+    "mutation_fuzzing": false,
+    "bridge_cross_builds": "Linux, Windows and macOS, each amd64 and arm64; not native execution claims",
+    "production_import_dispatch": "Unchanged and inactive",
+    "api_and_web": "Unchanged; not rerun in this checkpoint, final matched-candidate qualification remains open"
+  },
+  "binaries": [
+    {"file":"preset-installed.exe","sha256":"c1439ab6faa425c3ab06f451900be04ec56d5e76474b53ae1f7a6e93a2b12d48","bytes":4315136,"remote_hash_matched":true},
+    {"file":"preset-installed-tests.exe","sha256":"cb1aea80d056d335325c32ad21d7dcbb64e78f5835de840412d96d7180a10712","bytes":5010944,"remote_hash_matched":true},
+    {"file":"printerpreset-tests.exe","sha256":"16ff2c5a06119dd3020abfa707ba9f722a49ee52083caa909e528c5ac047a4cd","bytes":6303232,"remote_hash_matched":true},
+    {"file":"presetfiles-tests.exe","sha256":"c0325b68af8027c0c4f62e022801c032f638193b5c780d5cdd471c63f758e437","bytes":6485504,"remote_hash_matched":true},
+    {"file":"bridge-linux-amd64","sha256":"28384328c8c3434ac18cf9caf376b0a29db1d1a7faff4d6b2da55e2f53a8b2c7","bytes":9917084},
+    {"file":"bridge-linux-arm64","sha256":"ae83a9f61fe6eacc94b4d1b938deb2fb7dbb48e048747c7140060b6ccd4d9798","bytes":9248617},
+    {"file":"bridge-windows-amd64","sha256":"12599facf0cb3d6bd6a1044b8bb705113f09bf3c8ca7f5c86d523452cea7c357","bytes":10043392},
+    {"file":"bridge-windows-arm64","sha256":"6a4e869b2d8ae1d4a267dcd6087be0a600ebc1c21350f6410bfb248c1b11798c","bytes":9195008},
+    {"file":"bridge-darwin-amd64","sha256":"055e8c155f2dacb9294836285b89679437e29f9d7afbd43b850fd2b97c42bcf6","bytes":10122416},
+    {"file":"bridge-darwin-arm64","sha256":"32498d1a3bc88a7ad09f179c9cdfe1d09b11f3f0ec294a10a376a552ec0ce26d","bytes":9485474}
+  ],
+  "captures": [
+    {"name":"containment-windows-installed-20261030-version1","exit_code":0,"stdout_sha256":"3b1e2e7e4d7de4c1dea2f16a225493148c78fd0d148dbb66bc079f126acdfebf"},
+    {"name":"containment-windows-installed-20261030-session1","exit_code":1,"stdout_sha256":"5d738460d081fd57d99a899cbc640a05bc76c946dfd09b99299a5aba1ac37109","note":"Session query produced observations but exited nonzero; retained as such, not a passing test."},
+    {"name":"containment-windows-installed-20261030-build1","exit_code":0,"stdout_sha256":"6c7c4e6fae2a4ea85fbd04a8f35ce00e3b71efbb1fe3468ce643c45d1d0cd031"},
+    {"name":"containment-windows-installed-20261030-device1","exit_code":0,"stdout_sha256":"7cb36b008e7dcfaf1d8dcceb9280be3ac9d8fffda0c4e63bcff96b32543adeea","note":"Receipt emitted, Bambu reader refused. Process success was not a reader pass."},
+    {"name":"containment-windows-installed-20261030-build2","exit_code":0,"stdout_sha256":"a1c350fa82ba95f5971d206e43d21ff4a0a00a93602cac6284b782c6a2704e39"},
+    {"name":"containment-windows-installed-20261030-device2","exit_code":0,"stdout_sha256":"7c5b1310a917c6cb23ca22b01845f8935090f7b61ab75cc45478c16207d8c7b9","note":"Fixed-code diagnostic identified invalid_machine_identity; still not a reader pass."},
+    {"name":"containment-windows-installed-20261030-reproduce1","exit_code":1,"stdout_sha256":"39d798ccc833ee5b0881189b680f36a6fe29f3daedbe32167c81fc68fcc8c448","note":"Three expected pre-fix regression failures retained."},
+    {"name":"containment-windows-installed-20261030-build3","exit_code":0,"stdout_sha256":"778ce53e08610e7a22b869bd47ad594b719ae18ad8b3df39d1b859143925f1e5"},
+    {"name":"containment-windows-installed-20261030-device3","exit_code":0,"stdout_sha256":"8740af60187f8b3a17550e958b2898e089d7221e8ab083731198eb4deec8537c"}
+  ],
+  "capture_stderr": {"all_empty":true,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+  "remaining": [
+    "Non-admin native browser/dialog and desktop consumer evidence; no interactive task created pending its separate approval.",
+    "Orca/Prusa installed-profile conformance on a suitably authorized environment; not inferred from Bambu or public fixtures.",
+    "Matched production import activation and final MP-4 integration/recovery.",
+    "Current image-security disposition, exact release artifacts and final owner UI-review container.",
+    "No push, tag, release, deployment or implementation of the reserved contributor task."
+  ]
+}

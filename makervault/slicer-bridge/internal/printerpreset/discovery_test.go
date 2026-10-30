@@ -56,6 +56,30 @@ func TestSelectionsValidateHiddenParentChains(t *testing.T) {
 	}
 }
 
+func TestWrappingScriptIsOnlyAnExcludedInclude(t *testing.T) {
+	const name = "Printer template wrapping_detection_gcode"
+	if !IsBambuScriptTemplate(name) || !scriptIncludesOnly([]any{name}) {
+		t.Fatal("known wrapping script was treated as a machine or geometry include")
+	}
+	for _, unknown := range []string{"wrapping_detection_gcode", "Printer template arbitrary_gcode", name + " extra", "../" + name, "Printer/template wrapping_detection_gcode"} {
+		if IsBambuScriptTemplate(unknown) || scriptIncludesOnly([]any{unknown}) {
+			t.Fatal("unrecognized include accepted")
+		}
+	}
+	// Exclusion never grants layout inheritance or makes a script a machine.
+	c := NewBambu(context.Background())
+	if err := c.Add(system, strings.NewReader(`{"name":"Printer template wrapping_detection_gcode","instantiation":"false"}`)); err != Code("invalid_machine_identity") {
+		t.Fatal("headerless script accepted as machine", err)
+	}
+	c = NewBambu(context.Background())
+	if err := c.Add(system, strings.NewReader(`{"type":"machine","name":"Printer","instantiation":true,"inherits":"Printer template wrapping_detection_gcode"}`)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Selections(system.Namespace); err != Code("missing_parent") {
+		t.Fatal("excluded script supplied geometry inheritance", err)
+	}
+}
+
 func TestInstantiationMalformedIsNotSilentlyHidden(t *testing.T) {
 	for _, value := range []string{`null`, `1`, `"TRUE"`, `[]`, `""`} {
 		c := NewBambu(context.Background())

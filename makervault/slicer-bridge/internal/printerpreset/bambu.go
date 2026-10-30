@@ -365,7 +365,7 @@ func IsBambuScriptTemplate(name string) bool {
 	if !label(name, false) || strings.ContainsAny(name, `/\`) {
 		return false
 	}
-	for _, suffix := range []string{"machine_start_gcode", "machine_end_gcode", "time_lapse_gcode", "change_filament_gcode", "layer_change_gcode"} {
+	for _, suffix := range []string{"machine_start_gcode", "machine_end_gcode", "time_lapse_gcode", "change_filament_gcode", "layer_change_gcode", "wrapping_detection_gcode"} {
 		if strings.HasSuffix(name, " template "+suffix) {
 			return true
 		}

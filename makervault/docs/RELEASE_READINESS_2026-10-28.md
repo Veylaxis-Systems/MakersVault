@@ -490,3 +490,47 @@ and artifact qualification. Scoped native UI/profile-read permission was request
 separately and is not assumed. No manual-test chores are assigned in its place.
 The final UI-review container is not started, nothing is pushed/published, and the
 friend's folder-search task remains untouched.
+
+### October 30: Tailscale reconnection and installed-profile regression
+
+The owner explicitly approved scoped browser/dialog and read-only installed
+version/printer-preset checks, retaining the prohibition on slicer launch,
+installation, profile/settings changes and security-policy changes. SSH works over
+the owner-supplied Tailscale endpoint. It remains an administrator-enabled service
+session, separate from the active user desktop; this is not non-admin/UI evidence.
+A temporary non-elevated interactive test task was requested separately and has
+not been created. The existing synthetic UI runner and production import dispatch
+remain unchanged.
+
+Read-only version-resource inspection of Bambu Studio's standard executable reports
+`02.08.02.61` (not an observed About dialog). Orca/Prusa executables and system data
+were unavailable at the narrowly inspected standard locations; this is not a claim
+that no portable/custom installation exists. No installation or broad scan followed.
+
+The separately tagged installed-system diagnostic reproduced
+`invalid_machine_identity` on the actual Bambu system data. The same error was
+reproduced using the complete public 2.8.2.61 AppImage machine bundle, independently
+of the tablet. Its machine index includes the known
+[`wrapping_detection_gcode` template](https://raw.githubusercontent.com/bambulab/BambuStudio/926a7192574bcb9b3a732e1ec59a46d79cb45466/resources/profiles/BBL.json),
+which was missing from the existing script-exclusion list. The one-name fix
+excludes that script before reading, just like the other known templates; it does
+not relax machine headers, allow arbitrary includes or obtain geometry from scripts.
+
+Both synthetic regression tests and the complete public-bundle test failed before
+the fix and pass afterward. The public bundle produces 56 selectable presets,
+three hidden machine templates and 89 excluded scripts; 20 candidates have complete
+supported geometry and 36 require review. No geometry or support is invented for
+the latter. Existing normalized golden projections remain unchanged. Full tagged
+Go race/vet and all six bridge cross-builds pass (275 top-level pass entries,
+including seeded fuzz targets, zero skips). Nine native Windows regression tests
+also pass. The hash-matched installed-tablet rerun successfully projects 56 Bambu
+system presets: 20 geometry-complete and 36 review-required. It does not read user
+presets or prove UI behavior. The
+[source-bound evidence](evidence/gate-13/make-plate-installed-windows-20261030.json)
+retains both reader refusals, the failing pre-fix reproduction and the successful
+reruns. Orca/Prusa installed-profile qualification remains open.
+
+This remains a local development checkpoint, not MP-1 closeout or release clearance.
+Desktop qualification, matched import activation, final integration/security and
+release artifacts remain open. The final UI-review container and the friend's task
+remain untouched; nothing is pushed or published.

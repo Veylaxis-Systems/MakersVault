@@ -1,9 +1,9 @@
 # Upload progress and Make Plate — release-scope amendment
 
-**2026-10-28 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
+**2026-10-30 checkpoint:** The owner explicitly keeps Make Plate required for v5.1
 and requests automated checks instead of mandatory owner hands-on testing. See
 the [release-readiness checklist](RELEASE_READINESS_2026-10-28.md). MP-1 remains in
-progress; MP-2 now has geometry/worker, recipe persistence/recovery, planning API and browser-editor integration checks. MP-3 has bounded unsliced 3MF export/download checks; exact bridge handoff and real consumer qualification remain open. MP-4 has
+progress; MP-2 now has geometry/worker, recipe persistence/recovery, planning API and browser-editor integration checks. MP-3 has bounded unsliced 3MF export/download, exact generated-artifact bridge download checks and all three Linux CLI geometry round trips; native desktop consumer qualification remains open. MP-4 has
 not started. The older hands-on-next-step wording below is
 historical. Native/platform properties still need evidence or an explicit support
 decision; mocks and cross-builds are not real-device passes. No activation or
@@ -702,6 +702,35 @@ candidate recovery/integration, current image-security disposition and release
 artifacts. The owner was asked separately for scoped native UI/profile-read
 permission; absent an explicit reply, the no-UI/no-profile boundary still applies.
 No push, tag, release or final owner UI-review container follows from this checkpoint.
+
+### October 30: resumed Windows read-only qualification over Tailscale
+
+The owner approved scoped native browser/dialog and read-only installed
+version/printer-preset checks, without slicer launch, installation, profile/settings
+changes or security-policy changes. The newly supplied Tailscale endpoint works.
+SSH is administrator-enabled in service session 0, separate from the active console
+in session 4. Native desktop tests remain unrun; a temporary non-elevated desktop
+test task needs the separately requested approval. No such task was created.
+
+A separate, explicitly tagged installed-system diagnostic uses the existing
+bounded reader on stable, standard locations only. It excludes all user accounts,
+user presets, settings and custom/portable locations. Its receipt contains fixed
+outcomes, counts and a projection digest, never raw paths/profiles/account names;
+`gate_qualified` remains false. Production import dispatch is unchanged. The
+[native packet](MAKE_PLATE_NATIVE_QUALIFICATION.md) records the expanded authority
+and remaining desktop boundary; the original synthetic UI runner is unchanged.
+
+The actual Bambu read first failed with `invalid_machine_identity`. An independent
+full public-bundle reproduction exposed a missing `wrapping_detection_gcode`
+script-template exclusion. The narrow fix skips that known script before reading
+and preserves strict machine identities, unknown-include refusal and geometry
+boundaries. Three new regressions fail before and pass after the fix. Full Go
+race/vet (275 top-level entries, including seeded fuzz targets; zero skips), six
+bridge cross-builds and nine native Windows regression tests pass. The installed
+tablet rerun projects 56 system presets, 20 geometry-complete and 36 review-required.
+Orca/Prusa standard sources are unavailable, not qualified. See the
+[source-bound checkpoint](evidence/gate-13/make-plate-installed-windows-20261030.json).
+MP-1 activation, desktop evidence and final release/security work remain open.
 
 ## References and known format constraints
 

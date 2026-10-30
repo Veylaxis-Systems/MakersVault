@@ -116,6 +116,22 @@ func TestDiscoveryFailsAtomicallyOnIdentityAndGraphErrors(t *testing.T) {
 	}
 }
 
+func TestDiscoveryExcludesWrappingScriptWithoutOpeningIt(t *testing.T) {
+	root := discoveryFixture(t)
+	writeDiscoveryFixture(t, root, "system/BBL.json", strings.ReplaceAll(discoveryManifest, "machine_start_gcode", "wrapping_detection_gcode"))
+	writeDiscoveryFixture(t, root, "system/BBL/machine/not-the-name.json", strings.ReplaceAll(discoveryChild, "machine_start_gcode", "wrapping_detection_gcode"))
+	// The listed include-trap file is deliberately malformed. Success proves its
+	// contents are not parsed; no executable script is needed in this regression.
+	discovery, err := DiscoverBambu(context.Background(), root, "")
+	if err != nil || discovery == nil || len(discovery.Selections) != 1 || discovery.ExcludedScripts != 1 {
+		t.Fatal("wrapping script was opened or offered", err)
+	}
+	candidates, err := SelectBambu(context.Background(), root, "", discovery.Selections)
+	if err != nil || len(candidates) != 1 || !candidates[0].Complete() {
+		t.Fatal("script exclusion changed layout projection", err)
+	}
+}
+
 func TestDiscoverySelectionLimitsAndIncompleteGeometry(t *testing.T) {
 	root := discoveryFixture(t)
 	for _, picks := range [][]printerpreset.Selection{nil, {{Kind: printerpreset.System, Name: "Printer"}, {Kind: printerpreset.System, Name: "Printer"}}, make([]printerpreset.Selection, MaxSelected+1)} {

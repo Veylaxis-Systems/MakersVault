@@ -6,6 +6,32 @@ and this checklist. MP-1b-9b-4b performs explicitly approved workstation UI chec
 Matched native hints/readers, real profiles and observed versions remain required
 after those UI checks; a successful synthetic preview cannot close MP-1b or MP-1.
 
+**October 30 continuation:** the owner explicitly approved scoped native
+browser/dialog checks and read-only installed version/printer-preset inspection.
+No slicer launch, installation, profile/settings changes or policy changes are
+authorized. The tablet is reachable over the owner-supplied Tailscale address.
+SSH runs with an administrator-enabled token in service session 0; the owner's
+console is active in session 4. This is not a normal-user desktop qualification.
+No UI was launched over SSH, and no interactive scheduled task has been created.
+A temporary non-elevated desktop test task was requested separately; it is not
+implied by the approval to read files.
+
+The separately tagged
+[installed-system reader](../slicer-bridge/qualification/preset-installed/README.md)
+can perform the authorized read-only check without waiting for desktop access.
+It is distinct from the synthetic UI runner described below and does not change
+that runner's exact local confirmation or the shipping bridge's inactive dispatch.
+The executable version resource at Bambu Studio's standard installed path reports
+`02.08.02.61`; this is not an observed About dialog or a qualification of the
+previously owner-reported `2.8.0.6`. Native desktop/normal-user evidence remains open.
+
+The read-only Bambu rerun now projects 56 real standard-system presets (20 with
+complete supported geometry, 36 needing review), after fixing an omitted script
+template exclusion reproduced from the public bundle. Nine native regression tests
+pass. Orca/Prusa standard sources were unavailable; user/custom profiles remain
+unread. These are reader observations, not UI or end-to-end import qualification.
+See [the retained failures and final evidence](evidence/gate-13/make-plate-installed-windows-20261030.json).
+
 ## Authority and safety boundary
 
 - Do not deploy, publish, register handlers, change default apps, install dependencies
