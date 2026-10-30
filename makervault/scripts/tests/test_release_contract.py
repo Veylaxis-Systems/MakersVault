@@ -69,6 +69,16 @@ class ReleaseRepositoryTests(unittest.TestCase):
             with self.subTest(mismatch=mismatch), self.assertRaises(RuntimeError):
                 contract.verify_go_toolchain({**sources, "release": mismatch})
 
+    def test_api_verification_preserves_permission_denials(self):
+        # Permission/refusal tests must not run with root's DAC override; this is
+        # the command used by local verification and the release workflow.
+        source = (SCRIPTS.parents[1] / "Makefile").read_text()
+        recipe = source.split("verify-api:\n", 1)[1].split("\nverify-web:", 1)[0]
+        runs = [line for line in recipe.splitlines() if line.startswith("\tdocker run ")]
+        self.assertEqual(len(runs), 1)
+        for required in ("--user 1000:1000", "--cap-drop ALL", "--security-opt no-new-privileges", "--network none"):
+            self.assertIn(required, runs[0])
+
     def test_metadata_accepts_canonical_image_and_refuses_old_owner(self):
         labels = {"org.opencontainers.image.version": "v5.1.0",
                   "org.opencontainers.image.revision": "fixture-revision",
