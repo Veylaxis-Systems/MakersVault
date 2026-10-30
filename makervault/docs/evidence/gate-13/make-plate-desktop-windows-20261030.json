@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-30",
+  "status": "non_elevated_windows_desktop_smoke_passed_full_native_import_open",
+  "source": {
+    "base_revision": "6e2c3f6610636b08305f904e2301bcdca6640921",
+    "uncommitted_during_checks": true,
+    "applies_to": ["build3", "device2"],
+    "scope": "All tracked and untracked non-Markdown files under makervault/slicer-bridge, deduplicated git ls-files -co --exclude-standard, default JavaScript path sort",
+    "fingerprint_algorithm": "SHA-256 of JSON.stringify(array of {file,sha256}); each inner hash covers exact file bytes",
+    "files": 148,
+    "sha256": "4ba4c8d78fe2f7bfed2cc58fc7806205d65f9bde2e1a697982405b5d2304e294",
+    "timing": "After build3/device2, before any subsequent non-Markdown changes; private source-final.json retained",
+    "owner_edits_excluded": "ROADMAP.md and MakersVault_Desktop_Architecture.md untouched; not a wholly clean worktree claim"
+  },
+  "authority": {
+    "owner_approved": "Yes, temporary desktop test task only: approved browser/dialog checks in the logged-in session, non-elevated, removed afterward",
+    "not_authorized_or_performed": ["slicer launch", "installation", "profile/settings writes", "handler registration", "security-policy changes or bypass", "publication"],
+    "implementation": "Separate makersvault_native_qualification-only preset-desktop command. Original manual preset-native terminal/confirmation guard and production dispatch unchanged.",
+    "data": "Synthetic in-memory metadata only; no installed/profile reader or file-worker dispatch"
+  },
+  "desktop_task": {
+    "logon_type": "Interactive",
+    "run_level": "Limited",
+    "trigger_count": 0,
+    "execution_time_limit_seconds": 100,
+    "runner_context_seconds": 75,
+    "credentials_supplied": false,
+    "policy_override": false,
+    "last_task_result": 0,
+    "temporary_task_removed": true,
+    "preflight_note": "Separate no-UI preflight ran in session 4 without an administrator-enabled token and was removed. Its initial @($null).Count formatter printed trigger_count=1; this is not evidence of a configured trigger. The final desktop run filtered null values, verified zero triggers before start, and recorded zero."
+  },
+  "receipt": {
+    "schema_version": 1,
+    "scope": "approved-synthetic-desktop-smoke-only",
+    "source_revision": "6e2c3f6610636b08305f904e2301bcdca6640921+desktop-diagnostic-20261030",
+    "outcome": "smoke_passed",
+    "session_id": 4,
+    "non_elevated": true,
+    "input_desktop": true,
+    "browser_accepted": true,
+    "browser_document_delivered": true,
+    "browser_title_visible": true,
+    "dialog_visible": true,
+    "dialog_cancelled": true,
+    "context_dialog_visible": true,
+    "context_cancellation_returned": true,
+    "owned_dialogs_gone": true,
+    "gate_qualified": false
+  },
+  "cleanup_readback": {
+    "preflight_task_absent": true,
+    "desktop_task_absent": true,
+    "owned_test_processes": 0,
+    "shared_browser": "Not closed or killed; a synthetic test tab may remain, with its loopback server already closed",
+    "fixture_files": "Owned temporary qualification executables and receipts retained; no installed application or persistent task"
+  },
+  "verification": {
+    "go": "67 top-level pass entries, zero skips: race tests of qualification/preset-desktop, internal/presetui and internal/presetconsent; diagnostic vet on Linux amd64 and Windows amd64; two Windows amd64 diagnostic artifacts built",
+    "native_unit_tests": "Three diagnostic contract tests passed over SSH with no UI; distinct from the subsequent non-elevated desktop smoke",
+    "production_changes": "None in this checkpoint; new command excluded without explicit qualification tag",
+    "api_web_full_bridge_matrix": "Not rerun in this narrowly scoped diagnostic checkpoint"
+  },
+  "binaries": [
+    {"file":"preset-desktop.exe","sha256":"c44f81f522296cac0f1a8c0a3f749242222491930e05c4fe979d12c750e7bb06","bytes":12829184,"remote_hash_matched":true},
+    {"file":"preset-desktop-tests.exe","sha256":"a1df6a6fd3fe3a9326030104a8beb242236e3676677500c7829359d0b3bd1eb1","bytes":7944192,"remote_hash_matched":true}
+  ],
+  "captures": [
+    {"name":"containment-windows-desktop-20261030-preflight1","exit_code":0,"stdout_sha256":"6272e9b5ad6334c1ad318cb6721fa88b1fcc872aaf5cd29faed68a74b28d5945"},
+    {"name":"containment-windows-desktop-20261030-build1","exit_code":0,"stdout_sha256":"d9f19b2feb3f9b6450317596044a783cac9616b7436b308c444d61bf1979e08f","note":"Early build, not final source or native evidence."},
+    {"name":"containment-windows-desktop-20261030-build2","exit_code":0,"stdout_sha256":"3b792fe79eb52c42fcd7fb44e9ae7b139998773b455898bd3d35ab5dc78adb55","note":"Added the cancellation-contract test; superseded by fail-closed observation handling in build3."},
+    {"name":"containment-windows-desktop-20261030-build3","exit_code":0,"stdout_sha256":"70415e3094af222c2cc1e8473279f1320732085d9a58819b472b60296c0e53fb"},
+    {"name":"containment-windows-desktop-20261030-device1","exit_code":1,"stdout_sha256":"ac9fd9946f7bef9a8a9cb5a219f2cf046a9eb08c6d5245c998dbde23ca1e4aec","stderr_sha256":"6819a2ff7b413c8c61a609c4b6bd18d71b96c26ea40deb407d8482b062cf89ca","note":"Unquoted PowerShell -test.v became an invalid -test argument. No UI task created. Retained invocation failure, not an OS-policy refusal; quoted argument on rerun with the same re-hashed binaries."},
+    {"name":"containment-windows-desktop-20261030-device2","exit_code":0,"stdout_sha256":"6c1204d788064921e0bec0724dbaca3800196b8f51d2a6c1836d8cc8462f9e0d"},
+    {"name":"containment-windows-desktop-20261030-cleanup1","exit_code":0,"stdout_sha256":"b491d8e7bd4b3dc7fc0e4773a05e5832209498a58ffb45fad6a5bd455bacc407"}
+  ],
+  "capture_stderr": {"empty_except_device1":true,"empty_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+  "limits_and_remaining": [
+    "Actual browser document GET through the unchanged production handler/CSP and a matching visible window title, not proof of paint, focus, tablet layout, accessibility or native consent approval. A matching previously open tab is not excluded. Test-only HTTP hosting is not production LocalServer lifecycle qualification.",
+    "Owned native dialog close and context cancellation, not folder selection, native deadline/expiry, keyboard Ctrl+C delivery or shared provider-process cleanup. No filesystem navigation or global keystrokes used.",
+    "Installed Orca/Prusa profile conformance remains open; their standard locations were unavailable. Bambu reader evidence is separate and was collected through administrator-enabled SSH.",
+    "Full native import/consumer qualification, matched production activation, MP-4 recovery/integration, current image-security disposition and exact release artifacts remain open.",
+    "No final owner UI-review container yet; no push/tag/release/deployment; contributor starter task untouched."
+  ]
+}

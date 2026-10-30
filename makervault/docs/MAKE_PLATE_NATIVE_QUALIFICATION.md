@@ -10,11 +10,12 @@ after those UI checks; a successful synthetic preview cannot close MP-1b or MP-1
 browser/dialog checks and read-only installed version/printer-preset inspection.
 No slicer launch, installation, profile/settings changes or policy changes are
 authorized. The tablet is reachable over the owner-supplied Tailscale address.
-SSH runs with an administrator-enabled token in service session 0; the owner's
-console is active in session 4. This is not a normal-user desktop qualification.
-No UI was launched over SSH, and no interactive scheduled task has been created.
-A temporary non-elevated desktop test task was requested separately; it is not
-implied by the approval to read files.
+SSH runs with an administrator-enabled token in service session 0; that is not
+normal-user desktop evidence. The owner subsequently **explicitly approved** a
+temporary, non-elevated desktop test task. A demand-only preflight ran in console
+session 4 with no administrator-enabled token, then its task was removed. It did
+not open UI. The subsequent desktop task verified zero triggers before starting.
+No policy override or password was used.
 
 The separately tagged
 [installed-system reader](../slicer-bridge/qualification/preset-installed/README.md)
@@ -23,7 +24,7 @@ It is distinct from the synthetic UI runner described below and does not change
 that runner's exact local confirmation or the shipping bridge's inactive dispatch.
 The executable version resource at Bambu Studio's standard installed path reports
 `02.08.02.61`; this is not an observed About dialog or a qualification of the
-previously owner-reported `2.8.0.6`. Native desktop/normal-user evidence remains open.
+previously owner-reported `2.8.0.6`. Full native desktop qualification remains open.
 
 The read-only Bambu rerun now projects 56 real standard-system presets (20 with
 complete supported geometry, 36 needing review), after fixing an omitted script
@@ -31,6 +32,26 @@ template exclusion reproduced from the public bundle. Nine native regression tes
 pass. Orca/Prusa standard sources were unavailable; user/custom profiles remain
 unread. These are reader observations, not UI or end-to-end import qualification.
 See [the retained failures and final evidence](evidence/gate-13/make-plate-installed-windows-20261030.json).
+
+The separately tagged [automated desktop smoke diagnostic](../slicer-bridge/qualification/preset-desktop/README.md)
+uses the new explicit desktop-task permission. It does not weaken the manual
+runner's terminal/confirmation guard or activate shipping dispatch. Its preflight
+refuses elevated, service-session or non-input desktops. Scope is native browser
+document delivery and owned-dialog cancellation, not full rendering, folder
+selection, preset approval, real-profile import or release acceptance.
+
+**Desktop smoke result:** the hash-matched Windows amd64 diagnostic passed in
+session 4, with a non-elevated token and the input desktop. The real default browser
+fetched the synthetic page and a matching title window was observed. Native dialog
+close and owner-context cancellation both returned `ui_cancelled`; owned helper
+processes/dialogs disappeared. Both temporary tasks were removed, with a separate
+readback confirming no owned test processes. The shared browser was left alone;
+its synthetic tab may remain after the loopback server closes. Three native
+contract tests and 67 targeted Linux race-test entries pass. See
+[the source-bound result and retained invocation failure](evidence/gate-13/make-plate-desktop-windows-20261030.json).
+These are partial observations for NQ-01/03/05 below, **not** completion of those
+full operator cases or MP-1 acceptance. Selection/approval, paint/focus/layout,
+native deadlines, real adapter conformance and matched activation remain open.
 
 ## Authority and safety boundary
 

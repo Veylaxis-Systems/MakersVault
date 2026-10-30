@@ -534,3 +534,31 @@ This remains a local development checkpoint, not MP-1 closeout or release cleara
 Desktop qualification, matched import activation, final integration/security and
 release artifacts remain open. The final UI-review container and the friend's task
 remain untouched; nothing is pushed or published.
+
+### October 30: approved non-elevated desktop smoke
+
+The owner subsequently approved a temporary desktop test task, explicitly retaining
+all no-slicer/no-installation/no-profile-write/no-policy-change boundaries. A
+separate tagged diagnostic ran successfully in the tablet's logged-in session 4,
+with a non-elevated token and an input-receiving desktop. It used the production
+native helpers and unchanged consent handler/HTML/CSP with synthetic metadata.
+The browser fetched the page and a matching window title was observed. Native
+folder-dialog close and owning-context cancellation both returned `ui_cancelled`,
+with no owned helper left. These are smoke observations, not full paint, focus,
+layout, selection/approval, native timeout or production-host lifecycle proof.
+
+Both demand-only tasks (preflight and desktop smoke) were removed. A separate
+readback confirms their absence and zero owned test processes. No shared browser
+was killed or manipulated; a synthetic test tab may remain after its server closes.
+The diagnostic preserves the original manual runner's confirmation/terminal guard;
+production import dispatch is still inactive. Targeted Linux race tests pass with
+67 top-level entries and zero skips, diagnostic vet passes for Linux/Windows,
+and three native Windows contract tests pass. An initial PowerShell test-argument
+quoting failure occurred before any UI task and is retained in the
+[source-bound evidence](evidence/gate-13/make-plate-desktop-windows-20261030.json).
+
+This resolves the service-session obstacle for bounded desktop checks, not MP-1
+closeout. Full native import/consumer behavior, Orca/Prusa installed conformance,
+matched activation and final integration/security/release checks remain open.
+The final UI-review container is not started; the friend's task is untouched.
+No push, tag, release or deployment occurred.

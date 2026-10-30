@@ -732,6 +732,29 @@ Orca/Prusa standard sources are unavailable, not qualified. See the
 [source-bound checkpoint](evidence/gate-13/make-plate-installed-windows-20261030.json).
 MP-1 activation, desktop evidence and final release/security work remain open.
 
+### October 30 — approved interactive desktop smoke continuation
+
+The owner then explicitly approved a temporary non-elevated desktop test task.
+A separate qualification-only diagnostic passed in active Windows session 4 with
+an input-receiving desktop: the native opener delivered the synthetic consent page
+to the default browser, a matching title window was observed, and native dialog
+close/context-cancellation returned and cleaned up owned helpers. Task metadata
+verified Interactive/Limited/zero triggers; both temporary tasks were removed and
+a separate readback confirmed zero owned test processes. No slicer launch,
+installation, profile/settings write or security-policy change occurred. Shared
+browser processes/tabs were not controlled; the synthetic tab may remain open.
+
+See [the evidence](evidence/gate-13/make-plate-desktop-windows-20261030.json):
+67 targeted Linux race-test entries, diagnostic Linux/Windows vet, three native
+Windows contract tests, the successful desktop receipt and a retained earlier
+argument-quoting failure before UI. The original manual confirmation guard and
+production dispatch remain unchanged. This is not full rendering/interaction,
+folder selection/approval, native deadline or production-host lifecycle proof.
+MP-1 stays open: finish native import/consumer qualification and installed adapter
+conformance before matched activation; final integration/security and the owner
+UI-review container remain outstanding. Nothing was pushed or published, and the
+reserved contributor task remains untouched.
+
 ## References and known format constraints
 
 - [Existing local adapter contract](adr/0012-versioned-local-application-adapters.md).
