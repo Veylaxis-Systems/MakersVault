@@ -13,7 +13,7 @@ import (
 )
 
 // LocalServer owns one session and one ephemeral numeric-loopback listener.
-// It is inactive in production: no main/protocol caller dispatches the UI helper.
+// The preset-import entrypoint owns its lifetime and dispatches private helpers.
 // URL is a private local bearer URL, never a log field or remote import authority.
 type LocalServer struct {
 	ctx           context.Context

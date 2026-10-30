@@ -16,7 +16,7 @@ import (
 	"makersvault/slicer-bridge/internal/printerpreset"
 )
 
-// Only this test executable dispatches the worker today; bridge main is unchanged.
+// Exercise the same private worker as main, with additional test-only fault modes.
 func TestMain(m *testing.M) {
 	if len(os.Args) == 2 && os.Args[1] == Argument {
 		if os.Getenv("MAKERSVAULT_PARENT_SECRET") != "" {
