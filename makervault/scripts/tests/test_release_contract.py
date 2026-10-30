@@ -79,6 +79,12 @@ class ReleaseRepositoryTests(unittest.TestCase):
         for required in ("--user 1000:1000", "--cap-drop ALL", "--security-opt no-new-privileges", "--network none"):
             self.assertIn(required, runs[0])
 
+    def test_smoke_requires_exact_current_schema(self):
+        source = (SCRIPTS / "container-smoke.sh").read_text()
+        self.assertIn('  "MakersVault schema version: 19") ;;', source)
+        self.assertNotIn('schema version: 18', source)
+        self.assertNotIn('*"schema version:', source)
+
     def test_metadata_accepts_canonical_image_and_refuses_old_owner(self):
         labels = {"org.opencontainers.image.version": "v5.1.0",
                   "org.opencontainers.image.revision": "fixture-revision",
