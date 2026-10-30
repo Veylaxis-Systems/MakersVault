@@ -5,12 +5,12 @@ stopped snapshot. Never back up or restore only one side. A database can point t
 files that are absent from a mismatched storage snapshot, while storage alone
 cannot reconstruct names, folders, metadata, or relationships.
 
-**Qualification scope (2026-09-05):** The frozen Gate 5 candidate has its named
-production recovery drill. Gate 13B supplies a separate current schema-17
-production-HTTPS upgrade, restore, stopped rollback and portable-startup harness.
-Its [results](evidence/gate-13/SUBGATE_13B_RESULTS.md) distinguish verified local
-development images from release qualification. Historical Gate 5 commands/evidence
-remain reproducible at `f6ff55b`; their results do not qualify later deployments.
+**Qualification scope (2026-10-30):** Schema-19 local candidate `a96e928` has both
+the source-owned production-HTTPS lifecycle drill and an exact release-image
+upgrade/restore/portable-startup/rollback run. See the
+[current evidence and residual-risk acceptance](RELEASE_READINESS_2026-10-28.md).
+Historical Gate 5 evidence remains reproducible at `f6ff55b`; it does not qualify
+later deployments. Final reviewed/contributor changes require matched artifacts.
 
 The supported production procedure uses `docker-compose.deploy.yml`, the exact
 Compose project name used by the installation, and these canonical mounts:
@@ -38,12 +38,11 @@ The stopped format-1 server backup in this document remains the supported disast
 recovery and rollback mechanism. It contains exact SQLite, storage, deployment
 configuration, and recovery journals.
 
-Gates 10B–10C supply a secret-free logical `.mvault` v1 exporter, independent
-verifier, and clean-instance importer. The exporter accepts schema 12, Gate 11A
-  schema 13, Gate 11B schema 14, Gate 11C schema 15, Gate 11D-1 schema 16,
-  and Gate 11E-1a schema 17
-sources; the importer deliberately reconstructs the frozen schema 12 content
-contract. This portable workflow is not a replacement for the raw server backup:
+The secret-free logical `.mvault` exporter, independent verifier and clean-instance
+importer now preserve printer presets and plate recipes using format v2. Current
+plate-enabled exports restore into schema 19; preset-only v2 restores into schema
+18, while legacy v1 retains its frozen schema-12 content contract. Startup applies
+remaining migrations. This portable workflow is not a replacement for the raw server backup:
 it deliberately excludes deployment configuration, secrets, operational journals,
 quarantine, and external no-copy bytes, and it does not support rollback,
 replacement, or merge restore.
@@ -56,7 +55,7 @@ structure. Schema 17 adds the account MFA flag, public passkey credential state,
 digest-only one-time ceremonies, and the enforcement-policy row. It must be protected
 accordingly. `.mvault` never contains users, roles, password hashes, session records,
 audit/recovery state, passkey credentials, challenges, or policy. Starting an API
-against a clean `.mvault` restore applies migrations 13–17 and bootstraps a new local administrator from that
+against a clean `.mvault` restore applies remaining migrations through 19 and bootstraps a new local administrator from that
 installation's validated environment.
 
 Schema-17 raw restore automatically revokes every copied browser session and consumes
@@ -343,7 +342,7 @@ recovered Administrator can sign in and re-enroll. It revokes every browser sess
 and queues an Administrator-recovery audit marker. The temporary password must be
 changed after sign-in.
 
-The recovery-purpose backup still contains the complete contract-6 report. It may
+The recovery-purpose backup contains the current contract-8 report. It may
 narrowly preserve a database whose sole readiness failure is the absence of an
 enabled Administrator, which is the condition this ceremony repairs. Any content,
 session, audit, marker, schema, or additional identity inconsistency still prevents
@@ -375,15 +374,15 @@ The source-owned `scripts/gate13-lifecycle-drill.py` (also invoked by the histor
 unique disposable production-Compose projects. A clean committed revision must:
 
 1. create and verify a stopped schema-4 backup;
-2. upgrade schema 4 to 17 with nested folders, renamed content, old thumbnails, supporting/prepared
+2. upgrade schema 4 to 19 with nested folders, renamed content, old thumbnails, supporting/prepared
    files, prepared summaries, external records, and interrupted preview state;
 3. validate IDs, metadata, and bytes through production HTTPS cookie/CSRF APIs;
-4. add revision/Trash/Project/Machine and identity/security state, back up and
+4. add revision/Trash/Project/Machine, preset/plate history and identity/security state, back up and
    restore into an independent empty project with external no-copy bytes absent;
-5. prove exact raw content/graph preservation and pre-start session/challenge
+5. prove exact raw content/graph preservation and pre-start session/challenge/preset-import authority
    invalidation, then verify recovery auditing and fresh sign-in;
-6. export/independently verify/import portable content into private schema-12
-   staging, compare the copied pair, start schema 17 with new identity only, and
+6. export/independently verify/import portable v2 content into private schema-19
+   staging, compare the copied pair, start schema 19 with new identity only, and
    re-export with narrowly asserted external/derived-state transitions;
 7. reject corrupt/raw-nonempty/portable-nonempty targets without changing them;
 8. restore the original project byte-for-byte to its stopped schema-4 snapshot,
