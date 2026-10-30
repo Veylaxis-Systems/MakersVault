@@ -4,7 +4,7 @@ verify: verify-api verify-web verify-bridge verify-compose verify-smoke verify-c
 
 verify-api:
 	docker build --target test -t makersvault-api-gate0-test makervault/api
-	docker run --rm makersvault-api-gate0-test
+	docker run --rm --network none --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges makersvault-api-gate0-test
 
 verify-web:
 	docker build --target test -t makersvault-web-gate0-test makervault/web

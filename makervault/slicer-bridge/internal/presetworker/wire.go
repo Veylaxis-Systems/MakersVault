@@ -1,5 +1,5 @@
-// Package presetworker supervises a fixed, single-use self worker. It is not yet
-// wired into the bridge executable and introduces no remote/CLI authority.
+// Package presetworker supervises a fixed, single-use self worker dispatched by
+// the bridge. Its private stdin frames introduce no remote protocol authority.
 package presetworker
 
 import (
