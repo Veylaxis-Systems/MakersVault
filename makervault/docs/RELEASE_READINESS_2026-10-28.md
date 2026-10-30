@@ -9,11 +9,31 @@ This checkpoint supersedes older “next: owner hands-on testing” instructions
 The owner requested automated checks instead and explicitly kept Make Plate
 required for v5.1. The agent does not publish; the owner will submit the release.
 
+## October 30 continuation
+
+Preset import is now wired into the local bridge candidate for Windows/Linux,
+separate from file-open authority. The complete production owner/file-worker/HTML
+consent/HTTPS API/save drill passes for Bambu, Orca and Prusa; browser launch alone
+is substituted by a private test pipe. No profile is preselected, transmitted or
+saved before its corresponding explicit approval. Inputs are unchanged and local
+listeners close after cancellation.
+
+Under the owner's expanded isolated-slicer permission, Windows native CLI
+import/re-export also passes for installed Bambu 02.08.02.61 and official portable
+Orca 2.4.2 / Prusa 2.9.6. Four independent objects and all world-space geometry are
+preserved within the stated 0.0001-mm consumer tolerance. No G-code, printer
+connection, installation or existing-profile changes were requested. Limited
+desktop execution and cleanup are observed; native GUI rendering, handler
+registration and printer selection are not inferred from a CLI round trip.
+
+Final matched checks, current security disposition and release artifacts are
+still outstanding. The status above remains **not ready to publish**.
+
 ## What remains
 
 | Work | Done when |
 | --- | --- |
-| Finish printer-preset import (MP-1) | The existing inactive bridge foundations are integrated with explicit consent, scoped claim/review/commit, immutable preset storage, roles/revocation and offline saved presets. Add the migration and portable/raw recovery together. Prove Windows/Linux behavior with automated evidence; qualify Bambu, Orca and Prusa separately. |
+| Qualify printer-preset import (MP-1) | The bridge owner and all three adapters are now integrated with explicit consent, scoped claim/review/commit and immutable preset storage. Finish matched Windows/Linux qualification, roles/revocation, offline saved presets and migration/recovery checks. |
 | Build Make Plate (MP-2) | Project STL instances and quantities, a saved printer preset, deterministic packing, manual editing, bed/exclusion/height checks and immutable recipes work end to end. Preserve source bytes and scale. |
 | Deliver export and handoff (MP-3) | Editable, unsliced multi-object 3MF and exact-file slicer handoff pass automated geometry/placement/scale checks, including version-specific consumer evidence. No slicing, G-code generation or printer control. |
 | Complete feature recovery and integration (MP-4) | Fresh install, upgrade, failed/repeated migration, portable export/import, raw restore, rollback, authorization and source deletion/trash behavior pass against the finished feature. |

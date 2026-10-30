@@ -15,6 +15,12 @@ import (
 // Isolated test executable only: never added to production main/CLI dispatch.
 // Authority and the temporary CA arrive over stdin, not argv/logs/config files.
 func TestMain(m *testing.M) {
+	if handled, code := dispatchPresetHelper(os.Args[1:], os.Stdin, os.Stdout); handled {
+		os.Exit(code)
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--preset-owner-fixture" {
+		os.Exit(presetOwnerFixture())
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--plate-api-fixture" {
 		os.Exit(plateWireFixture())
 	}

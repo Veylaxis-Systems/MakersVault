@@ -1,4 +1,4 @@
-// Package presetui contains inactive, private, single-use native UI helpers.
+// Package presetui contains private, single-use native UI helpers.
 // It is not a protocol endpoint, general opener or filesystem service.
 package presetui
 

@@ -1,5 +1,5 @@
-// Package presetconsent is an inactive local preview/consent foundation. It has
-// no remote import, persistence or production-main integration.
+// Package presetconsent owns explicit local reading and reviewed metadata transfer.
+// It can stage an approved import, but never commits saved presets in the vault.
 package presetconsent
 
 import (

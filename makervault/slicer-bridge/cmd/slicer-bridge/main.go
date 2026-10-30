@@ -1,12 +1,14 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"log"
 	"net/url"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
 	"strings"
 )
@@ -39,6 +41,11 @@ var (
 )
 
 func main() {
+	// Private self-workers must not read config, create logs, install handlers, or
+	// interpret their bounded stdin frame as a protocol URL.
+	if handled, code := dispatchPresetHelper(os.Args[1:], os.Stdin, os.Stdout); handled {
+		os.Exit(code)
+	}
 	if len(os.Args) < 2 {
 		target, err := installSelf()
 		if err != nil {
@@ -75,6 +82,22 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Printf("Uninstalled MakerVault Bridge from %s\n", target)
+		return
+	}
+
+	if presetImportAction(os.Args[1]) {
+		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
+		defer cancel()
+		if len(os.Args) != 2 {
+			fmt.Fprintln(os.Stderr, "preset_import_arguments_invalid")
+			os.Exit(1)
+		}
+		if err := runPresetImport(ctx, os.Args[1], newPresetImportOwner); err != nil {
+			// Only fixed public codes: never the URL/capability, path, matching
+			// code, HTTP response, or native backend diagnostic.
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 		return
 	}
 
@@ -135,6 +158,7 @@ func printUsage() {
 	fmt.Println("  slicer-bridge <makersvault-slicer://open?...>")
 	fmt.Println("  slicer-bridge <makersvault-engrave://open?...>")
 	fmt.Println("  slicer-bridge <makersvault-open://open?...>")
+	fmt.Println("  slicer-bridge <makersvault-open://import-presets?...> (Windows/Linux; explicit local consent)")
 }
 
 func handleProtocol(raw string, cfg Config) error {

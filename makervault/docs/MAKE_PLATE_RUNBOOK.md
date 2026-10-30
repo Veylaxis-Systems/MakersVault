@@ -755,6 +755,36 @@ conformance before matched activation; final integration/security and the owner
 UI-review container remain outstanding. Nothing was pushed or published, and the
 reserved contributor task remains untouched.
 
+### October 30 — production owner integration and approved native consumers
+
+The owner approved isolated slicer execution, including portable builds, with no
+installation, printer connection, slicing or changes to existing profiles. Bambu
+Studio 02.08.02.61, OrcaSlicer 2.4.2 and PrusaSlicer 2.9.6 completed real Windows
+CLI import/re-export from fresh temporary data directories under a limited token
+in the active desktop. The demand-only scheduled task was removed; independent
+readback found no remaining test harness or slicer processes. A private Windows
+job bounded descendants. All four independent meshes, 16 triangles, units,
+rotations and placement survived within 0.0001 mm; no G-code was generated.
+
+The production bridge now routes the separate `import-presets` action before
+legacy config/logging, validates the strict URI, owns the five-minute consent host
+and dispatches its bounded private workers. No download-trust entry grants preset
+access. Linux/Windows import is implemented; macOS rejects it explicitly without
+affecting existing file-opening support. Nothing is committed by the local page.
+
+The new real-TLS integration drill exercises the production owner, unchanged
+local HTML/CSRF/revision handling, actual reexecuted file workers and all three
+readers through API claim, matching-code approval, local read/review/send and
+separate saved-preset commit. It verifies no claim on GET, no preselected profiles,
+origin/CSRF refusal, no early transmission or save, unchanged synthetic sources
+and closed listeners. Only native browser launch is replaced with a private pipe;
+this is not a native UI, handler-registration or automatic printer-selection claim.
+
+These are implementation/qualification advances, **not release clearance**. Final
+matched regression/recovery, image-security disposition and artifact assembly are
+still required. Current checkpoints do not renew expired security acceptance.
+The owner's roadmap/desktop notes and the contributor starter task remain untouched.
+
 ## References and known format constraints
 
 - [Existing local adapter contract](adr/0012-versioned-local-application-adapters.md).
