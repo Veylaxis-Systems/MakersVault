@@ -67,6 +67,15 @@ profiles. Public vendor fixtures stay outside the repository; authored fixtures
 are used by ordinary and native Windows tests. These checks establish source-format
 projection, not installed-slicer conformance or the owner's application version.
 
+The tagged reader test `TestPinnedPublicBambuFullBundle` additionally requires
+`MAKERSVAULT_PUBLIC_BAMBU_LOCATION`: an explicitly staged public 2.8.2.61 AppImage
+index and its machine files in `system/BBL.json` and `system/BBL/machine/`. Its exact
+index hash is checked before discovery. It exposed the missing known
+`wrapping_detection_gcode` template exclusion; adding that name skips script reads
+without relaxing machine identity, inheritance or unknown-include rules. Existing
+normalized golden projections and parser identities are unchanged. Full-bundle
+discovery is not a claim that every candidate has supported complete geometry.
+
 ## Supported projection and limits
 
 - Exact namespace/name inheritance; system profiles cannot inherit user profiles.
