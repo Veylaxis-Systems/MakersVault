@@ -13,7 +13,7 @@ usage() {
 Usage: ./scripts/build-release.sh [options]
 
 Options:
-  --version VERSION  Release identity (default: v5.1.0)
+  --version VERSION  Stable or numbered beta identity (default: v5.1.0)
   --output-dir PATH  New empty artifact directory
   --allow-dirty      Development only; output is not release evidence
 
@@ -32,11 +32,8 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-case "$version" in
-  v[0-9]*.[0-9]*.[0-9]*) ;;
-  *) echo "Version must use the vMAJOR.MINOR.PATCH form" >&2; exit 2 ;;
-esac
-numeric_version=${version#v}
+python3 "$script_dir/validate-release-version.py" \
+  --version "$version" --package-json "$app_dir/web/package.json"
 revision=$(git -C "$repo_dir" rev-parse HEAD)
 tree=$(git -C "$repo_dir" rev-parse HEAD^{tree})
 created=$(git -C "$repo_dir" show -s --format=%cI HEAD)
@@ -56,10 +53,6 @@ if [ -e "$output_dir" ] && [ -n "$(ls -A "$output_dir" 2>/dev/null)" ]; then
 fi
 mkdir -p "$output_dir"
 output_dir=$(CDPATH= cd -- "$output_dir" && pwd)
-
-python3 -c \
-  'import json,sys; value=json.load(open(sys.argv[1], encoding="utf-8")); assert value["version"] == sys.argv[2]' \
-  "$app_dir/web/package.json" "$numeric_version"
 
 api_image="makersvault-api:${version}-${short_revision}"
 web_image="makersvault-web:${version}-${short_revision}"

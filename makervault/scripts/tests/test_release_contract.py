@@ -18,9 +18,28 @@ def load_script(name):
 
 contract = load_script("verify-release-contract")
 metadata = load_script("release-metadata")
+versioning = load_script("validate-release-version")
 
 
 class ReleaseRepositoryTests(unittest.TestCase):
+    def test_stable_and_numbered_beta_match_package_base(self):
+        for version in ('v5.1.0', 'v5.1.0-beta.1', 'v5.1.0-beta.12'):
+            with self.subTest(version=version):
+                versioning.validate(version, '5.1.0')
+
+    def test_version_refuses_unmatched_base_and_loose_tags(self):
+        for version in ('latest','beta','5.1.0','v5.1.1','v5.1.1-beta.1','v5.1.0-beta',
+                        'v5.1.0-beta.0','v5.1.0-beta.01','v05.1.0','v5.1.0-rc.1','v5.1.0\n',
+                        'v5.1.0-beta.1;echo bad','v5.1.0-beta.1+untracked'):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                versioning.validate(version, '5.1.0')
+
+    def test_local_builder_validates_before_build_and_never_pushes(self):
+        source = (SCRIPTS / 'build-release.sh').read_text()
+        self.assertLess(source.index('validate-release-version.py'), source.index('docker build '))
+        self.assertNotIn('docker push', source)
+        self.assertNotIn('--push', source)
+
     def setUp(self):
         self.guard = "    if: github.repository == 'GhostLabs-ent/MakersVault'\n"
         self.workflow = "jobs:\n  verify:\n    runs-on: ubuntu-latest\n  publish:\n" + self.guard + "    needs: verify\n"
