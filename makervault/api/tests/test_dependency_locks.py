@@ -27,3 +27,16 @@ def test_test_direct_dependencies_match_lock() -> None:
     direct = exact_pins(API_ROOT / "requirements-dev.txt")
     locked = exact_pins(API_ROOT / "requirements-dev.lock")
     assert {name: locked.get(name) for name in direct} == direct
+
+
+def test_runtime_pins_are_identical_in_test_environment() -> None:
+    runtime = exact_pins(API_ROOT / "requirements.lock")
+    development = exact_pins(API_ROOT / "requirements-dev.lock")
+    assert {name: development.get(name) for name in runtime} == runtime
+
+
+def test_asn1_decoder_security_floor() -> None:
+    # 0.6.5 fixes four distinct quadratic-decoding denial-of-service paths.
+    for filename in ("requirements.lock", "requirements-dev.lock"):
+        version = exact_pins(API_ROOT / filename)["pyasn1"]
+        assert tuple(int(part) for part in version.split(".")) >= (0, 6, 5)
