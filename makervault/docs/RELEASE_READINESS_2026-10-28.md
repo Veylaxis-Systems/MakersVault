@@ -1,12 +1,12 @@
 # MakersVault v5.1 release readiness
 
-**Status: numbered beta published; home cutover rolled back pending login
-qualification.** The owner accepted the local UI review and authorized a
+**Status: `v5.1.0-beta.2` published and deployed; owner home beta review pending.**
+The owner accepted the local UI review and authorized a
 numbered Docker Hub beta and home-server deployment on October 31. This does
 not authorize `latest`, a stable release, a Git push or a GitHub release.
 The owner explicitly accepted today's two additional upstream CVEs for the beta
-under the November 13 expiry. The current home vault
-remains on its original images. Contributor changes and final release approval
+under the November 13 expiry. The home vault runs digest-pinned beta.2 images on
+verified cloned data; the original unmigrated volumes are retained. Contributor changes and final release approval
 remain with the owner.
 
 This checkpoint supersedes older “next: owner hands-on testing” instructions.
@@ -14,7 +14,59 @@ The owner requested automated checks instead and explicitly kept Make Plate
 required for v5.1. Stable publication remains with the owner; the October 31 beta
 authorization is a separate, limited exception.
 
-## October 31 beta preparation
+## October 31 home beta.2 — deployed
+
+The active amd64 API/web beta is built from
+`6f4c61a8a00b773d2b4bb5fd74de1b646282182a`. Only numbered Docker Hub tags were
+published; beta.1 tags, `latest`, Git remotes and GitHub releases are unchanged.
+The [deployment evidence](evidence/gate-13/home-beta2-20261031.json) binds the
+source, registry/config digests, tests, security comparison and protected backup.
+
+Home qualification exposed a real restart defect: already-current cached
+previews were rewritten into Asset/Revision rows every startup. On the
+I/O-constrained HDD-backed server, these unnecessary commits contended with
+login and background work. Reconciliation now repairs stale/missing state
+without rewriting current cached previews. Seven regression cases failed before
+the fix; all 13 new cases pass afterward. No authentication, audit, TLS,
+capability, SQLite durability or timeout boundary was weakened.
+
+The clean-source full verification passes with **817 API tests**. A separate
+uncached web execution passes **130 tests in 25 files**, typecheck and build.
+Exact-image HTTPS smoke, real-backup schema 0→19/restart, full recovery lifecycle,
+six bridge cross-builds, SPDX SBOMs and artifact checksums pass. Eight native-home
+login/session/logout cycles, including restart, pass on the **unmodified** beta.2
+image; an earlier source-overlay prototype is recorded separately.
+
+Initial preview/metadata/hash work was completed sequentially on isolated copies
+before promotion. Immediately before switching, a fresh stopped snapshot proved
+the original database, catalog and file hashes had not changed since the copy
+was qualified. The live beta preserves **601 models, 24 folders and all 629
+original stored-file SHA-256 values**, with schema-19 integrity/consistency and
+restart checks passing. API UID 1000 and web UID 101 retain empty capability sets
+and no-new-privileges. The matched pre-beta archive and private configurations
+are retained on-server and off-server; both archive copies verify.
+
+The existing HTTPS proxy passes certificate/hostname, login, secure-cookie,
+CSRF/logout and repeat post-cutover checks. Existing credentials work, but the
+legacy account must choose a stronger password before catalog access. Its 403
+restriction was verified, not bypassed; authenticated catalog browsing/downloads
+remain for owner review after that change. Data preservation was checked offline.
+No DNS, reverse-proxy, firewall or certificate-trust setting changed.
+
+The new exact-image scan has the **same dependency versions and all the same
+169 API / three web advisory matches** as the explicitly accepted October 31
+inventory; language audits remain at zero. Container identity changes were
+checked separately from dependencies. The November 13 expiry and earlier
+fix/reachability/boundary-change conditions still apply.
+
+This qualifies the prepared home upgrade and subsequent restarts, not general
+large-library cold-start responsiveness on contended disks. Broader performance
+tuning remains deferred. The owner beta review, reserved contributor PR and fresh
+final-candidate checks still precede stable/latest approval. Private rollback
+instructions restore the original matched pair and retain beta data; they do
+**not** merge beta-period uploads or edits into the old library.
+
+## October 31 beta.1 preparation and retained failures
 
 The published beta identity is `v5.1.0-beta.1`, built for the owner's amd64
 Compose server from `265237ac55794363037d8eef90aefb07b8cc26a8`. Only the numbered
@@ -53,9 +105,10 @@ The original volumes were never migrated. The first attempt's read-only audit
 raced startup writes; a quiesced audit on the second attempt passed all 601 model
 IDs, 24 folders and 629 original file hashes, including schema-19 integrity and
 consistency. After restart, HTTPS login returned 500, triggering rollback.
-An isolated retained beta copy reproduces SQLite locking in login and startup
-processing. These are failed deployment attempts, not successful home qualification;
-diagnosis continues without interrupting the restored vault.
+An isolated retained beta copy reproduced SQLite locking in login and startup
+processing, including after initial backfill. These remain failed deployment
+attempts, not successful home qualification. The beta.2 repair and successful
+promotion are recorded above.
 The configured hostname passed certificate verification through the existing
 home reverse proxy when explicitly resolved to the server; server-side public
 DNS did not reach that proxy. No DNS, proxy or certificate trust settings changed.
@@ -94,8 +147,8 @@ approval of stable publication. See
 [beta evidence](evidence/gate-13/beta-preparation-20261031.json).
 
 Artifact rechecks, numbered publication, digest-pinned pulls and fresh matched
-snapshots are complete. Resolve and requalify home HTTPS login before another
-cutover; retain a matched pre-upgrade rollback. Never run an old image on a migrated
+snapshots preceded the later qualified beta.2 promotion. A matched pre-upgrade
+rollback is retained. Never run an old image on a migrated
 database. Home beta acceptance, the reserved contributor PR and final-candidate
 checks precede any `latest`/stable release action.
 
@@ -205,12 +258,13 @@ settings were changed by the agent.
 | Work | Current disposition |
 | --- | --- |
 | MP-1 through MP-4 | Implementation and automated evidence complete for documented Windows/Linux and version-specific support boundaries; local owner UI review accepted October 31, home beta review pending. |
-| Security | October 31 dependency fixes and exact-image scan complete; owner explicitly accepted the two additional upstream CVEs for the beta under the November 13 expiry. |
+| Security | October 31 dependency fixes and exact-image scans complete; beta.2 preserves the explicitly accepted inventory and November 13 expiry. |
 | WebKit interaction repair | Passed again in the exact candidate's three-engine matrix. |
 | Local UI review | Accepted by the owner October 31. Separate loopback-only HTTPS stack used fresh volumes and generated samples; no existing vault or installed slicer profiles changed. Private access/stop details remain outside Git. |
 | Friend's PR | [Folder-search keyboard/clear task](CONTRIBUTOR_STARTER_TASK.md) remains reserved and untouched. |
 | Final publishing candidate | After UI feedback and the contributor PR, rebuild/recheck the actual source revision, compare image inventory to the accepted residuals, and refresh checksums/SBOMs. Do not relabel today's local artifacts as built from later code. |
-| GitHub and publication | Owner configures release environment/secrets and approves final stable publication. Numbered API/web beta tags are published; two failed home cutovers restored the original vault. Login qualification remains open. No Git push, stable/latest update or GitHub release occurred. |
+| Home beta | Digest-pinned beta.2 is deployed on verified cloned data; original volumes and verified on/off-server rollback backup retained. Owner review pending; existing login requires password replacement before catalog access. |
+| GitHub and publication | Owner configures release environment/secrets and approves final stable publication. Numbered API/web beta.2 tags are published; beta.1 and latest are unchanged. No Git push, stable/latest update or GitHub release occurred. |
 
 The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
 and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). Native GUI rendering,

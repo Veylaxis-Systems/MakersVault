@@ -1,13 +1,20 @@
-# MakersVault Known Limitations — v5.1 Local Review Candidate
+# MakersVault Known Limitations — v5.1 Home Beta
 
-These describe schema-19 candidate `a96e928`; see the
-[October 30 qualification and residual-risk decision](RELEASE_READINESS_2026-10-28.md).
+These describe schema-19 beta `v5.1.0-beta.2` / `6f4c61a`; see the
+[current qualification and residual-risk decision](RELEASE_READINESS_2026-10-28.md).
 Automated checks do not establish physical-security-key prompts, native GUI
 appearance or printer readiness. Gate 12 optional services remains deferred to
 desktop, not delivered. Historical Gate 5 performance numbers are not fresh
 benchmarks of this candidate; the owner-deferred latency tuning remains deferred.
 Docker portable import requires private renameable staging, then a verified copy
 into empty stopped volumes; it cannot publish directly over a storage mount point.
+
+The home beta used sequential offline initialization of verified cloned data on
+an I/O-constrained HDD-backed server. Beta.2 fixes unnecessary cached-preview
+writes on restart, and prepared-library login/restart checks pass. Initial
+hash/metadata backfill on a large, unprepared library can still contend for
+SQLite writes on slow storage; those checks are not a cold-start responsiveness
+or general throughput guarantee. Keep a matched stopped backup before upgrading.
 
 ## Identity and access
 

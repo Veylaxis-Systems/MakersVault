@@ -1,10 +1,11 @@
 # MakersVault v5.1.0
 
-**October 30 local review candidate:** `a96e928` (schema 19), with matched API/web
-images, six bridge binaries, checksums and SBOMs. Automated integration, recovery
-and three-engine browser checks pass. See the [current checklist](RELEASE_READINESS_2026-10-28.md)
+**October 31 home beta:** `v5.1.0-beta.2` / `6f4c61a` (schema 19), with matched
+amd64 API/web images, six bridge cross-builds, checksums and SBOMs. The numbered
+Docker beta is deployed for owner review; `latest` is unchanged.
+See the [current checklist](RELEASE_READINESS_2026-10-28.md)
 for evidence, native-platform limits and the owner's time-limited upstream-risk
-acceptance. This is a draft for final UI review, not a published release.
+acceptance. These stable-release notes remain a draft; no stable release is published.
 
 MakersVault v5.1.0 is a confidence release: faster library browsing, clearer
 organization, safer self-hosting, and richer workshop context without turning the
@@ -14,6 +15,8 @@ vault into a slicer, printer controller, or multi-user cloud service.
 
 - Bounded persistent model/LightBurn previews use static thumbnails on repeat visits
   and show durable fallback/retry states instead of freezing the library.
+- Startup reconciliation no longer rewrites already-current cached previews,
+  avoiding unnecessary database-write contention during login on slower storage.
 - Nested folders, breadcrumbs, incremental loading, folder-path search, and visible
   bulk move/tag/download workflows scale to larger libraries.
 - Human-readable folder-scoped model names, creator/collection/tags/notes,

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-31",
+  "status": "published_and_deployed_owner_beta_review_pending",
+  "candidate": {
+    "version": "v5.1.0-beta.2",
+    "source_revision": "6f4c61a8a00b773d2b4bb5fd74de1b646282182a",
+    "platform": "linux/amd64",
+    "clean_detached_assembly": true,
+    "api_manifest_digest": "sha256:48657b8660077bbc8a0be481eebbe2ff4f85f65e464011065b0a3663a68c67f0",
+    "web_manifest_digest": "sha256:b7694b2d0b0ed4b51fd10ee1ddada110e760e8477d898d1daa9e0b1026940264",
+    "home_api_config_digest": "sha256:e1b8567e6c5de9b021f511e1ae9447eebee1da4b71680e13eb0629a2dc764674",
+    "home_web_config_digest": "sha256:73480dafaf2c1b12c3802b37215a7d5e142a443600c2c604f070011fe7e03b5a",
+    "release_manifest_sha256": "f4387457f61e238e99fa694fe90489bbff66d6eee5553d0d98412542e629b4fc",
+    "sha256sums_sha256": "bc956fc00bc12bc3704efa02ac405015b243d1f11548101c3274c4e68dc706a1",
+    "bridge_cross_builds": 6,
+    "spdx_sboms_and_checksums_verified": true,
+    "numbered_api_and_web_tags_published": true,
+    "beta1_tags_preserved": true,
+    "latest_tags_changed": false,
+    "git_push_or_github_release": false,
+    "remote_attestations": false
+  },
+  "startup_repair": {
+    "cause_observed": "Redundant cached-preview Asset/Revision writes on every restart contended with login and content-hash work on an I/O-constrained HDD-backed server",
+    "change": "Reconcile stale or missing preview state, but do not write already-current cached previews",
+    "before_regression": "7 failed, 6 passed after correcting the fixture's detached revision ID access",
+    "after_regression": "13 passed; full suite 817 passed",
+    "authentication_audit_tls_and_privilege_boundaries_weakened": false,
+    "sqlite_journal_timeout_or_durability_settings_changed": false,
+    "retained_failures": [
+      "beta.1 cutover 1: live read-only integrity check raced startup writes; original deployment automatically restored",
+      "beta.1 cutover 2: quiesced integrity check passed but HTTPS login returned 500; original deployment automatically restored",
+      "isolated beta.1: repeated SQLite lock failures, including after sequential backfill completed",
+      "first warmed check: login/session/logout passed but a separate two-second read probe timed out; not counted as a pass",
+      "eight-cycle prototype used a read-only source overlay and is separate from subsequent unmodified beta.2 qualification"
+    ]
+  },
+  "verification": {
+    "full_make_verify": "passed_exit_0_clean_source",
+    "api_tests": 817,
+    "web_tests_uncached_execution": 130,
+    "web_test_files": 25,
+    "web_typecheck_and_build": "passed",
+    "exact_images_production_https_smoke": "passed",
+    "real_backup_exact_beta2_rehearsal": "schema 0-to-19 and restart passed; 601 models, 24 folders and all 629 original file hashes preserved",
+    "full_lifecycle": "schema 4-to-19, raw contract 8, portable history, fresh identity, revocation and exact rollback passed",
+    "native_home_unmodified_beta2": "8 login/session/logout cycles, including restart, passed on the prepared isolated data copy",
+    "native_home_result_sha256": "fce2f66b618d78c930c891e0b0597993f053471f430940fffa5ec3421908821b",
+    "new_native_gui_arm_or_printer_claims": false,
+    "capture_result_sha256": {
+      "build1": "7ad424f64a72b66590e6f0ecfc93253e02df35d458970b2699023ca959181a21",
+      "verify1": "43a2f22c134833d897efe0627bb8566a85cc1c2e41a69840805444b3178c1b0e",
+      "web1": "a406ef5852ed20e2c6cac1b9b9d7a0dc99dbe3195d571f9ae428269af419429a",
+      "smoke1": "85c39d4e2437de9fde0b4d7ea1d24a21c43814088e791ce1b3df93e725cb272a",
+      "audit1": "7b011a4b4c5ec7e643b95def9b48be269f0b74d2a8142f53d28a563715b8eaae",
+      "rehearsal1": "3c9a1c387e4a91975e67404d1a31018aad1b802b35c24400a02ce28e8294cc26",
+      "publish1": "095f3b4539d75a4c2bd3a4ee004599d43c9c7a2171d21e95f1420029fdd73d60"
+    }
+  },
+  "security": {
+    "language_dependency_findings": 0,
+    "api_matches": 169,
+    "api_severity": {"High": 57, "Medium": 54, "Low": 11, "Negligible": 47, "Critical": 0},
+    "web_matches": 3,
+    "web_severity": {"Medium": 3, "Critical": 0},
+    "package_and_advisory_pairs_equal_to_explicitly_accepted_october31_beta_inventory": true,
+    "sbom_dependency_names_and_versions_equal": true,
+    "expected_container_identity_change_verified_separately": true,
+    "owner_additional_residual_decision": "Accept the two additional residuals for the beta",
+    "acceptance_expiry": "2026-11-13T00:00:00-05:00",
+    "scope": "authenticated canonical non-root/no-capability beta; earlier fix/reachability/boundary-change conditions still apply",
+    "raw_scan_sha256": {
+      "api": "0203e9d57addd2bb26d1a7b7bee4cd7d7d07795569f8259e27724b0d1bf833c7",
+      "web": "8296e0ef0224ffb3bb8ec4cbb52f5a9dcb642d582f618feb5ffc9808853b154f"
+    }
+  },
+  "home_deployment": {
+    "finished_at": "2026-10-31T14:22:37.383940Z",
+    "private_state_sha256": "2db7c04b9f05dd621939295120f10f43a91e3d32864162b418943cc4b55e291d",
+    "digest_pinned_compose": true,
+    "original_volumes_unmigrated_and_retained": true,
+    "beta_uses_separate_cloned_volumes": true,
+    "fresh_stopped_original_database_catalog_and_file_hashes_equal_to_qualified_copy_baseline": true,
+    "schema": 19,
+    "models": 601,
+    "folders": 24,
+    "original_storage_hashes_equal": 629,
+    "model_folder_ids_and_content_metadata_preserved": true,
+    "integrity_and_consistency": "ok",
+    "restart": "passed",
+    "api_uid": 1000,
+    "web_uid": 101,
+    "all_capability_sets_empty_and_no_new_privileges": true,
+    "https_login_cookie_csrf_logout": "passed; repeated after cutover",
+    "existing_login_credentials_preserved": true,
+    "owner_password_change_required": true,
+    "authenticated_catalog_http_check": "403 as required until owner changes legacy password; catalog/file preservation verified offline, not claimed as an authenticated browsing pass",
+    "tls_certificate_and_hostname_verified": true,
+    "explicit_existing_proxy_resolution_required_from_server": true,
+    "dns_proxy_firewall_or_certificate_trust_changed": false,
+    "post_cutover_database_locked_log_count_at_check": 0,
+    "initial_backfill": "Completed sequentially offline on isolated copies before promotion; not a large cold-start responsiveness qualification",
+    "private_operator_rollback_instructions_provided": true
+  },
+  "matched_pre_beta_backup": {
+    "schema": 0,
+    "archive_bytes": 279281640,
+    "archive_sha256": "e6a9e7adfa1e6f3a9055f9c9f6c5fde543624cbdf2d226ef62a17af7d93bc3db",
+    "verified_on_server_and_off_server": true,
+    "configuration_copies_private": true,
+    "rollback_preserves_beta_volumes_but_does_not_merge_beta_period_changes": true
+  },
+  "remaining": [
+    "Owner home beta review and any resulting fixes",
+    "Reserved contributor folder-search keyboard/clear PR",
+    "Fresh final-candidate checks, security comparison and explicit stable/latest publication approval"
+  ]
+}

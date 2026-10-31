@@ -2,6 +2,7 @@
   "schema_version": 1,
   "date": "2026-10-31",
   "status": "beta_published_home_cutover_rolled_back_login_qualification_pending",
+  "historical_checkpoint_superseded_by": "home-beta2-20261031.json",
   "authority": {
     "owner_local_ui_review": "accepted",
     "numbered_docker_beta_and_home_compose_deployment": "authorized",
