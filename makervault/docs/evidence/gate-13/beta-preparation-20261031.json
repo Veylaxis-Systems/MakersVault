@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "date": "2026-10-31",
-  "status": "staged_not_published_security_decision_pending",
+  "status": "beta_published_home_cutover_rolled_back_login_qualification_pending",
   "authority": {
     "owner_local_ui_review": "accepted",
-    "numbered_docker_beta_and_home_compose_deployment": "authorized_subject_to_security_hold",
+    "numbered_docker_beta_and_home_compose_deployment": "authorized",
     "latest_or_stable_publication": "not_authorized",
     "git_push_or_github_release": "not_authorized",
     "friend_task": "CONTRIBUTOR_STARTER_TASK.md remains reserved and untouched"
@@ -21,7 +21,11 @@
     "checksums_verified": true,
     "release_manifest_sha256": "b1966e3ce3290c2f97c30e96bdf154787650c86d4ffee4f85ea5ece1047af7e8",
     "sha256sums_sha256": "21d8e37786f42ec1bd5b2e3afee646f5fbf2e6730b5e82a184b61c76dbe732d3",
-    "registry_upload": false,
+    "registry_upload": true,
+    "published_images": {
+      "api": "docker.io/shotgunwilly555/makersvault-api:v5.1.0-beta.1@sha256:7e02c8954ea81e0b3e0ac10572d00660aca9c1c1b0e3f8cc689b781440b3da59",
+      "web": "docker.io/shotgunwilly555/makersvault-web:v5.1.0-beta.1@sha256:9b43982994a987e33a182c01afb655dc134a472df268f8d9968cf415e0bb06a5"
+    },
     "remote_attestations": false,
     "new_native_gui_arm_or_printer_execution_claims": false
   },
@@ -95,7 +99,10 @@
       {"id": "CVE-2026-84243", "package": "api:libc-bin@2.41-12+deb13u4", "severity": "High"},
       {"id": "CVE-2026-103995", "package": "api:python@3.11.18", "severity": "Low"}
     ],
-    "new_residual_owner_decision": "pending",
+    "new_residual_owner_decision": "accepted_for_beta",
+    "owner_decision_date": "2026-10-31",
+    "owner_decision_quote": "Accept the two additional residuals for the beta",
+    "acceptance_scope": "Authenticated canonical non-root/no-capability home beta; no stable publication approval",
     "requested_expiry": "2026-11-13T00:00:00-05:00",
     "earlier_acceptance_automatically_extended": false,
     "findings_suppressed": false,
@@ -111,10 +118,14 @@
   },
   "home_state": {
     "original_images_running": true,
-    "live_migration_performed": false,
-    "candidate_configuration_prepared_not_applied": true,
+    "original_live_volumes_migrated": false,
+    "home_beta_clone_migration_performed": true,
+    "failed_cutovers_restored_original_images_credentials_and_volumes": 2,
+    "quiesced_native_home_audit": "passed: schema 19; 601 models; 24 folders; all 629 original storage hashes equal; integrity and consistency ok",
+    "https_login_qualification": "failed HTTP 500; SQLite locking reproduced on isolated retained beta copies",
+    "candidate_configuration_currently_applied": false,
     "old_signing_secret_fails_production_validation": true,
-    "new_random_signing_secret_staged_not_applied": true,
+    "new_random_signing_secret_applied_then_rolled_back": true,
     "username_and_password_preserved_in_candidate": true,
     "existing_https_proxy_certificate_valid_with_explicit_server_resolution": true,
     "dns_proxy_or_trust_settings_changed": false
