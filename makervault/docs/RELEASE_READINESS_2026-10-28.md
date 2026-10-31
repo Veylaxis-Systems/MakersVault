@@ -1,15 +1,95 @@
 # MakersVault v5.1 release readiness
 
-**Status: local review candidate; publication is not authorized.** Make Plate and
-the Bambu/Orca/Prusa preset-import owner are implemented. October 30 automated
-qualification and matched artifact checks pass. The owner explicitly accepted
-the documented upstream residual risk through November 13; the expired
-September exception was not reused. Final UI review, contributor changes and
-GitHub publishing configuration remain with the owner.
+**Status: beta candidate staged; publishing/deployment held for a refreshed
+security decision.** The owner accepted the local UI review and authorized a
+numbered Docker Hub beta and home-server deployment on October 31. This does
+not authorize `latest`, a stable release, a Git push or a GitHub release.
+Today's scan adds two upstream CVEs beyond the October 30 accepted inventory;
+the earlier acceptance has not been silently extended. The current home vault
+remains on its original images. Contributor changes and final release approval
+remain with the owner.
 
 This checkpoint supersedes older “next: owner hands-on testing” instructions.
 The owner requested automated checks instead and explicitly kept Make Plate
-required for v5.1. The agent does not publish; the owner will submit the release.
+required for v5.1. Stable publication remains with the owner; the October 31 beta
+authorization is a separate, limited exception, subject to the security hold.
+
+## October 31 beta preparation
+
+The intended beta identity is `v5.1.0-beta.1`, built for the owner's amd64
+Compose server from `265237ac55794363037d8eef90aefb07b8cc26a8`. No beta tag has
+been pushed and no live migration has run. The release builder now accepts
+strict numbered beta identities without changing the stable package version
+or stable-only release workflow. All commits remain local.
+
+The stopped, matched home backup passed recovery-contract-8 verification:
+601 models, 24 folders, 629 stored files, schema 0 and SQLite integrity `ok`.
+Both original containers were restarted immediately after capture. Protected
+configuration snapshots and the verified backup exist on the server and in
+private off-server state; no credentials, model filenames or model bytes are
+stored in Git.
+
+An isolated copy of that real backup passed the exact beta API's schema 0→19
+startup, restart and consistency checks. Every original asset/folder ID and
+legacy content field was retained; all 629 original file SHA-256 values matched
+before and after restart. Titles are initialized to the canonical model names
+as designed. The application ran as UID 1000 with all capability sets empty and
+`no_new_privileges`. Startup thumbnail backfill legitimately changes four
+derived preview fields; the rehearsal records those separately and compares
+every other catalog field exactly. The first two over-strict restart assertions
+are retained as failed runs, not counted as successes.
+
+The exact patched API/web images passed production HTTPS smoke checks and
+assembled six cross-platform bridge binaries, SPDX SBOMs and verified checksums.
+The full clean-source `make -k verify` rerun passed: 804 API tests, 130 web tests
+with typecheck/build, bridge tests/build, Compose and runtime containment checks,
+virtual passkeys, release contracts and the complete HTTPS recovery lifecycle.
+This does not add native ARM/GUI/printer claims to the October 30 qualification.
+Private deployment configuration preserves the existing username/password,
+ports and volume identities and proposes a new random signing secret because
+the old one fails production validation. That configuration is **not applied**.
+The configured hostname passed certificate verification through the existing
+home reverse proxy when explicitly resolved to the server; server-side public
+DNS did not reach that proxy. No DNS, proxy or certificate trust settings changed.
+
+### Refreshed security decision required
+
+The initial October 31 scan found four pyasn1 advisories plus build-only
+glob/minimatch findings. Updating pyasn1 0.6.4→0.6.5 and Sucrase 3.35.0→3.35.1
+removed those findings; Sucrase's patch removes the affected transitive glob
+dependency. Fresh npm, Python dependency and Go audits now report zero findings.
+The new lock regression tests require matching runtime/test pins and the patched
+ASN.1 decoder floor. This is not a clean OS/interpreter scan claim.
+
+Grype 0.118.0 with its valid October 31 database reports **169 API matches**
+(57 high, 54 medium, 11 low, 47 negligible) and **three medium web matches**,
+with no critical matches. The prior accepted package/advisory pairs are all
+still present. Exactly three pairs, representing two CVEs, are added:
+
+- **CVE-2026-84243** — high, glibc in `libc6` and `libc-bin`. Exploitation needs
+  attacker-controlled locale environment and a readable malicious translation
+  catalog. The canonical app does not accept request-controlled process locale
+  settings, and the runtime remains non-root/no-capability; this is a boundary,
+  not a universal unreachability claim. Debian still lists the pinned version as
+  vulnerable. [Debian advisory](https://security-tracker.debian.org/tracker/CVE-2026-84243).
+- **CVE-2026-103995** — low, CPython 3.11.18 HTTP response framing. MakersVault's
+  URL import uses `http.client`, so relevance cannot be dismissed. Authentication,
+  destination checks, timeouts and file limits do not repair the parser. An
+  upstream 3.11 backport exists as a linked PR, but a fixed installed base image
+  has not been established. [Upstream issue](https://github.com/python/cpython/issues/150751).
+
+An explicit owner decision was requested for these additional residuals under
+the same November 13, 2026, 00:00 America/New_York expiry and authenticated,
+non-root deployment restrictions. **Decision pending.** Publication and live
+cutover remain held; the owner's earlier acceptance is not a waiver for new
+findings. See [beta evidence](evidence/gate-13/beta-preparation-20261031.json).
+
+After approval: recheck exact artifacts and remote beta-tag absence, publish
+only the two numbered beta tags, pin their verified digests, take a fresh matched
+snapshot before cutover, qualify HTTPS login/catalog/file preservation, and
+retain a matched pre-upgrade rollback. Never run an old image on a migrated
+database. Home beta acceptance, the reserved contributor PR and final-candidate
+checks precede any `latest`/stable release action.
 
 ## October 30 continuation
 
@@ -116,13 +196,13 @@ settings were changed by the agent.
 
 | Work | Current disposition |
 | --- | --- |
-| MP-1 through MP-4 | Implementation and automated evidence complete for documented Windows/Linux and version-specific support boundaries; final owner UI review pending. |
-| Security | Dependency refresh and exact-image scan complete; October 30 time-limited residual acceptance recorded above. |
+| MP-1 through MP-4 | Implementation and automated evidence complete for documented Windows/Linux and version-specific support boundaries; local owner UI review accepted October 31, home beta review pending. |
+| Security | October 31 dependency fixes and exact-image scan complete; explicit acceptance of two additional upstream CVEs remains pending. |
 | WebKit interaction repair | Passed again in the exact candidate's three-engine matrix. |
-| Local UI review | Separate loopback-only HTTPS stack, fresh volumes and generated sample meshes/folders. No existing vault or installed slicer profiles changed. Optional passkeys are unconfigured on localhost; certificate trust is not installed on the host. Private access/stop details are in the local review evidence directory, not Git. |
+| Local UI review | Accepted by the owner October 31. Separate loopback-only HTTPS stack used fresh volumes and generated samples; no existing vault or installed slicer profiles changed. Private access/stop details remain outside Git. |
 | Friend's PR | [Folder-search keyboard/clear task](CONTRIBUTOR_STARTER_TASK.md) remains reserved and untouched. |
 | Final publishing candidate | After UI feedback and the contributor PR, rebuild/recheck the actual source revision, compare image inventory to the accepted residuals, and refresh checksums/SBOMs. Do not relabel today's local artifacts as built from later code. |
-| GitHub and publication | Owner configures release environment/secrets, approves final source and publishes. Agent has not pushed, tagged, published or deployed production. |
+| GitHub and publication | Owner configures release environment/secrets and approves final stable publication. Numbered home beta is separately authorized but held for the October 31 security decision. No Git push, registry upload or live beta deployment has occurred. |
 
 The accepted design remains [ADR 0020](adr/0020-printer-presets-and-plate-recipes.md)
 and the [Make Plate runbook](MAKE_PLATE_RUNBOOK.md). Native GUI rendering,

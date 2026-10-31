@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-31",
+  "status": "staged_not_published_security_decision_pending",
+  "authority": {
+    "owner_local_ui_review": "accepted",
+    "numbered_docker_beta_and_home_compose_deployment": "authorized_subject_to_security_hold",
+    "latest_or_stable_publication": "not_authorized",
+    "git_push_or_github_release": "not_authorized",
+    "friend_task": "CONTRIBUTOR_STARTER_TASK.md remains reserved and untouched"
+  },
+  "candidate": {
+    "version": "v5.1.0-beta.1",
+    "source_revision": "265237ac55794363037d8eef90aefb07b8cc26a8",
+    "clean_detached_assembly": true,
+    "platform": "linux/amd64",
+    "api_image_id": "sha256:7e02c8954ea81e0b3e0ac10572d00660aca9c1c1b0e3f8cc689b781440b3da59",
+    "web_image_id": "sha256:9b43982994a987e33a182c01afb655dc134a472df268f8d9968cf415e0bb06a5",
+    "bridge_cross_builds": 6,
+    "spdx_sboms": true,
+    "checksums_verified": true,
+    "release_manifest_sha256": "b1966e3ce3290c2f97c30e96bdf154787650c86d4ffee4f85ea5ece1047af7e8",
+    "sha256sums_sha256": "21d8e37786f42ec1bd5b2e3afee646f5fbf2e6730b5e82a184b61c76dbe732d3",
+    "registry_upload": false,
+    "remote_attestations": false,
+    "new_native_gui_arm_or_printer_execution_claims": false
+  },
+  "verified_backup": {
+    "consistency": "ok",
+    "sqlite_integrity": "ok",
+    "schema_version": 0,
+    "models": 601,
+    "folders": 24,
+    "storage_files": 629,
+    "archive_bytes": 279281667,
+    "archive_sha256": "d322af3345610d9dda5e75acd9222ef2c325ba1230526df06667e48dc5d1e415",
+    "matched_stopped_snapshot": true,
+    "original_containers_restarted_after_capture": true,
+    "private_on_server_and_off_server_copies": true,
+    "configuration_snapshots_private": true,
+    "user_filenames_or_credentials_in_this_evidence": false
+  },
+  "real_library_rehearsal": {
+    "status": "passed",
+    "live_volumes_used": false,
+    "schema_upgrade": "0-to-19",
+    "all_asset_and_folder_ids_preserved": true,
+    "legacy_content_metadata_preserved": true,
+    "titles_initialized_to_canonical_model_names": true,
+    "all_629_original_storage_hashes_equal_before_and_after_restart": true,
+    "restart_nonderived_catalog_unchanged": true,
+    "derived_startup_preview_changes": {
+      "preview_updated_at": 122,
+      "preview_status": 95,
+      "preview_source": 25,
+      "preview_reason": 70
+    },
+    "post_restart_consistency": "ok",
+    "runtime_uid": 1000,
+    "all_capability_sets_empty": true,
+    "no_new_privileges": true,
+    "result_sha256": "760821f1808eb573bb44e90d3b723c07fb27eb86f7e9cde39ce003792259709e"
+  },
+  "verification": {
+    "exact_patched_images_production_https_smoke": "passed",
+    "dependency_lock_regressions": "4 passed",
+    "api_tests": "804 passed",
+    "full_make_verify": "passed_exit_0_clean_source",
+    "web_verification": "130 tests in 25 files, typecheck and production build passed",
+    "lifecycle": "schema 4-to-19, raw restore/revocation, portable history, fresh identity and exact rollback passed",
+    "retained_capture_result_sha256": {
+      "containment-beta-20261031-build3": "606d1e3b427525a6c25aa8ecdec125550a1e6252a499bee4cde274559a46f920",
+      "containment-beta-20261031-smoke2": "6913f370015e6c397043765c6c8fc97823b2f483a494a407b4627e2a97ed961a",
+      "containment-beta-20261031-rehearsal3": "ca0f5d6a6882d246585a8ccfb3bce5f7bf4d71c06adb970b7a42ddc977ecda51",
+      "containment-beta-20261031-audit2": "073ac51b8c3a68d566a1efff3c821a985b6824ec028791fed6cd1a3835731bd0",
+      "containment-beta-20261031-verify2": "53274b796e9ec74bfe4e831991c74778ddc4244712b917ea323a40398b12644b"
+    },
+    "failed_runs_retained": [
+      "build1 interrupted with SIGTERM; build2 completed before dependency refresh",
+      "rehearsal1 and rehearsal2 rejected asynchronous derived preview changes; no live data changed",
+      "audit1 completed but reported new advisories; not a clean scan"
+    ]
+  },
+  "security": {
+    "scanner": "Grype 0.118.0",
+    "database_built": "2026-10-31T06:18:17Z",
+    "database_valid": true,
+    "language_dependency_findings_after_updates": 0,
+    "fixes": ["pyasn1 0.6.4 to 0.6.5", "sucrase 3.35.0 to 3.35.1; affected glob/minimatch subtree removed"],
+    "api": {"matches": 169, "severity": {"Critical": 0, "High": 57, "Medium": 54, "Low": 11, "Negligible": 47}},
+    "web": {"matches": 3, "severity": {"Critical": 0, "High": 0, "Medium": 3}},
+    "all_october30_accepted_package_advisory_pairs_retained": true,
+    "new_package_advisory_pairs": [
+      {"id": "CVE-2026-84243", "package": "api:libc6@2.41-12+deb13u4", "severity": "High"},
+      {"id": "CVE-2026-84243", "package": "api:libc-bin@2.41-12+deb13u4", "severity": "High"},
+      {"id": "CVE-2026-103995", "package": "api:python@3.11.18", "severity": "Low"}
+    ],
+    "new_residual_owner_decision": "pending",
+    "requested_expiry": "2026-11-13T00:00:00-05:00",
+    "earlier_acceptance_automatically_extended": false,
+    "findings_suppressed": false,
+    "raw_report_sha256": {
+      "api": "d49a40099c4bda8bedd335613afd38b122232099f55e062a7819c11b66b5945a",
+      "web": "8d9cdfb0a11b9e3487df0e1b42d17e3d6b73b802354729bae76dc69158cc1de8"
+    },
+    "primary_references": [
+      "https://security-tracker.debian.org/tracker/CVE-2026-84243",
+      "https://github.com/python/cpython/issues/150751",
+      "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-2qm8-x737-gmw5"
+    ]
+  },
+  "home_state": {
+    "original_images_running": true,
+    "live_migration_performed": false,
+    "candidate_configuration_prepared_not_applied": true,
+    "old_signing_secret_fails_production_validation": true,
+    "new_random_signing_secret_staged_not_applied": true,
+    "username_and_password_preserved_in_candidate": true,
+    "existing_https_proxy_certificate_valid_with_explicit_server_resolution": true,
+    "dns_proxy_or_trust_settings_changed": false
+  },
+  "latest_manifest_digests_unchanged": {
+    "api": "sha256:9bf7534bc7bd88c9cd5f1166532bf1f6844a71e2f4732b9c310baedc04119303",
+    "web": "sha256:bcc6c0a0846c2b2f28abe046c0566cbd2b082bb6c97d8cb92b7b560091eca4d8"
+  }
+}
