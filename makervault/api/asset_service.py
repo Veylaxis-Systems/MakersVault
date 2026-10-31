@@ -431,14 +431,22 @@ def backfill_embedded_thumbnails() -> None:
         with Session(engine) as session:
             current = session.get(Asset, asset.id)
             if current and not current.deleted_at:
+                has_thumbnail = thumb.exists()
+                # Cached previews are durable state, not a reason to rewrite
+                # every Asset/Revision on each restart. Those needless commits
+                # can starve authentication on SQLite-backed, slow storage.
                 should_refresh = (
-                    thumb.exists()
-                    or not current.preview_updated_at
+                    not current.preview_updated_at
                     or current.preview_policy_version != PREVIEW_POLICY_VERSION
-                    or current.preview_status == "ready"
+                    or (has_thumbnail and (
+                        current.preview_status != "ready"
+                        or current.preview_reason is not None
+                        or not current.preview_source
+                    ))
+                    or (not has_thumbnail and current.preview_status == "ready")
                 )
                 if should_refresh:
-                    apply_automatic_preview_disposition(current, thumb.exists())
+                    apply_automatic_preview_disposition(current, has_thumbnail)
                     sync_current_revision(session, current)
                     session.commit()
 
