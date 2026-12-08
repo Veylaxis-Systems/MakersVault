@@ -7,6 +7,10 @@ See the [current checklist](RELEASE_READINESS_2026-10-28.md)
 for evidence, native-platform limits and the owner's time-limited upstream-risk
 acceptance. These stable-release notes remain a draft; no stable release is published.
 
+**Local changes after beta.2 (not yet deployed):** Password-change fields now have
+individual show/hide controls and live confirmation feedback. Submission stays
+disabled until the new passwords match; existing password requirements remain.
+
 MakersVault v5.1.0 is a confidence release: faster library browsing, clearer
 organization, safer self-hosting, and richer workshop context without turning the
 vault into a slicer, printer controller, or multi-user cloud service.
