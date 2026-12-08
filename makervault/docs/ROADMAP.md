@@ -356,3 +356,319 @@ publication is implied.
 
 These may be reconsidered if user demand and the product identity change, but they
 are not the current path to differentiation.
+
+## two things I would like in this next release: 
+- when uploading large folders a status bar needs to be shown so the user can track the progress of the upload. 0-100%
+- # MakersVault — Make Plate + Local Relay
+
+## Goal
+
+Add a **Make Plate** workflow that lets users select multiple 3D-print files from a MakersVault project, automatically arrange them on the correct printer build plate, preview the result, and export/open the plate in a slicer.
+
+The user should not normally need to manually enter printer dimensions.
+
+---
+
+## Printer Profiles
+
+MakersVault should maintain a normalized `PrinterProfile` containing:
+
+* Manufacturer / model
+* Printer technology
+* Printable bed dimensions
+* Bed shape / printable polygon
+* Excluded areas
+* Maximum Z height
+* Nozzle size
+* Preferred slicer
+* Source slicer/profile ID
+* User overrides
+
+Example:
+
+```text
+Bambu Lab P1S
+Bed: 256 × 256 × 256 mm
+Nozzle: 0.4 mm
+Preferred slicer: OrcaSlicer
+```
+
+MakersVault stores its own normalized profile rather than depending directly on OrcaSlicer, Bambu Studio, or PrusaSlicer profile formats.
+
+---
+
+## MakersVault Relay
+
+Because the legacy MakersVault deployment runs in Docker, use a small **Go-based MakersVault Relay** running directly on the host computer.
+
+```text
+MakersVault Docker
+       │
+       │ API / WebSocket
+       ▼
+MakersVault Relay
+       │
+       ├─ OrcaSlicer
+       ├─ Bambu Studio
+       ├─ PrusaSlicer
+       └─ Future local machines/software
+```
+
+### Initial Relay Responsibilities
+
+* Detect installed slicers
+* Locate existing printer profiles
+* Read and normalize printer configuration
+* Report available printers to MakersVault
+* Synchronize profile changes
+* Receive generated `.3mf` files
+* Launch the selected slicer with the generated plate
+
+This avoids requiring host filesystem paths to be manually mounted into the Docker container.
+
+---
+
+## Printer Discovery Workflow
+
+On initial setup:
+
+```text
+MakersVault Relay detected
+
+Found printers:
+
+☑ Bambu Lab P1S — 0.4 mm — OrcaSlicer
+☑ Bambu Lab P1S — 0.6 mm — OrcaSlicer
+☑ Ender 3 — 0.4 mm — PrusaSlicer
+
+[Import Selected]
+```
+
+Imported profiles are stored in MakersVault so plate generation still works if the relay is offline.
+
+Additional profile sources can later include:
+
+* MakersVault built-in printer catalog
+* Existing `.3mf` projects
+* Manual/custom profiles
+* Klipper/Moonraker
+* OctoPrint
+* Direct printer APIs
+
+---
+
+# Make Plate Workflow
+
+From a MakersVault project:
+
+```text
+☑ CameraHousing.stl
+☑ GPSMount.stl
+☑ ElectronicsTray.stl
+☐ AntennaBracket.stl
+
+[Make Plate]
+```
+
+MakersVault:
+
+1. Loads the selected printer profile.
+2. Loads the selected meshes.
+3. Calculates their footprints.
+4. Automatically arranges them within the printable bed.
+5. Renders an interactive build-plate preview.
+6. Allows manual movement/rotation if desired.
+7. Exports the complete arrangement as `.3mf`.
+
+Example UI:
+
+```text
+Bambu P1S — 256 × 256
+
+┌─────────────────────────────┐
+│                             │
+│ Camera         GPS Mount    │
+│ Housing                     │
+│                             │
+│     Electronics Tray        │
+│                             │
+└─────────────────────────────┘
+
+3 Parts
+Plate Utilization: 46%
+
+[Auto Arrange]
+[Export 3MF]
+[Open in OrcaSlicer]
+```
+
+---
+
+## Auto-Arrangement
+
+### MVP
+
+Start with simple 2D packing:
+
+* Mesh bounding boxes
+* 90° rotation
+* Configurable part spacing
+* Collision detection
+* Bed-boundary detection
+* Printer excluded-area detection
+
+### Later
+
+Add:
+
+* Actual mesh footprint / convex hull
+* Arbitrary rotation
+* Irregular polygon nesting
+* Brim/support clearance
+* Multi-plate splitting
+* Print-head clearance
+* Material grouping
+* Estimated print efficiency
+
+---
+
+## Export
+
+Use **3MF** rather than merging objects into an STL.
+
+The exported file should retain:
+
+* Individual objects
+* Object positions
+* Object rotations
+* Scale
+* Plate association
+* Printer profile reference where practical
+
+The user should still be able to modify individual objects after opening the file in their slicer.
+
+---
+
+# Relay Development Gates
+
+## Gate 1 — Orca Profile Discovery
+
+Implement the Go relay with:
+
+* Relay registration
+* OS detection
+* OrcaSlicer detection
+* Printer-profile discovery
+* Profile normalization
+* MakersVault profile import
+
+## Gate 2 — Multi-Slicer Support
+
+Add:
+
+* Bambu Studio
+* PrusaSlicer
+* Profile synchronization
+* Preferred slicer selection
+
+## Gate 3 — Slicer Handoff
+
+Add:
+
+* MakersVault-generated `.3mf`
+* Transfer to local relay
+* `Open in OrcaSlicer`
+* Equivalent launch support for other slicers
+
+## Gate 4 — Machine Discovery
+
+Expand the relay to detect:
+
+* Klipper / Moonraker
+* OctoPrint
+* Bambu printers
+* Other supported network printers
+* Machine online/offline state
+
+## Gate 5 — Manufacturing Integration
+
+Future only:
+
+* Send jobs directly to machines
+* Job queues
+* Print status
+* Job history
+* Material tracking
+
+Direct machine control should remain separate from the initial Make Plate feature.
+
+---
+
+# Future: MakersVault Hardware Bridge
+
+The Go relay should eventually become MakersVault's general local-machine bridge rather than remaining printer-specific.
+
+```text
+MakersVault Relay
+│
+├─ 3D Printers
+│   ├─ OrcaSlicer
+│   ├─ Bambu Studio
+│   ├─ Klipper
+│   └─ OctoPrint
+│
+├─ Laser
+│   └─ LightBurn
+│
+├─ CNC
+│
+├─ PCB Tools
+│
+├─ USB / Serial Devices
+│
+└─ Local File / Application Integration
+```
+
+This enables a future common workflow:
+
+```text
+Project Files
+     ↓
+Create
+ ├─ 3D Print Plate
+ ├─ Laser Workbed
+ ├─ CNC Job
+ └─ PCB Job
+     ↓
+Select Machine
+     ↓
+Auto-arrange / prepare workspace
+     ↓
+Export or open native manufacturing software
+```
+
+## Product Principle
+
+MakersVault should initially **prepare manufacturing jobs, not replace slicers**.
+
+The intended workflow is:
+
+```text
+Select project parts
+       ↓
+Choose saved printer
+       ↓
+MakersVault creates and arranges plate
+       ↓
+Preview / adjust
+       ↓
+Export or Open in Slicer
+       ↓
+Native slicer handles slicing and machine-specific processing
+```
+
+This keeps the first implementation manageable while establishing the architecture needed for deeper printer, laser, CNC, and workshop integration later.
+
+- Working with CNC softwares the same way it does with slicers
+
+- support for OBJ type files (and other like it ugada etc. )

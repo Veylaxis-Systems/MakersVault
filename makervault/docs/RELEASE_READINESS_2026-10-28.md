@@ -14,6 +14,125 @@ The owner requested automated checks instead and explicitly kept Make Plate
 required for v5.1. Stable publication remains with the owner; the October 31 beta
 authorization is a separate, limited exception.
 
+## October 31 owner beta review — consolidated fix queue
+
+The owner is still testing and requested that findings be collected, then handled
+in one batch after testing is finished. Hold further implementation and deployment
+until the owner gives that go-ahead; the existing local password-form changes are
+not deployed. This queue does not authorize publication or changes to live data.
+
+- **Password-change usability:** Add individual show/hide controls and live
+  confirmation-match feedback. Implemented locally, with 132 web tests,
+  typecheck/build and synthetic desktop/mobile Chromium, Firefox and WebKit checks
+  passing. Include in the later batch; the deployed beta.2 remains unchanged.
+- **STEP/STP previews:** Owner reports all STEP previews paused, followed by
+  “Interactive STEP preview is not available in this browser. Download the model
+  to inspect it in your CAD or slicer application.” Diagnosis confirmed in the
+  deployed source: automatic previews skip STEP/STP and the interactive viewer
+  unconditionally rejects them. The card guidance incorrectly promises previews
+  in model details. Restore compatible bounded preview support and correct the
+  misleading guidance in the consolidated work; no parser fix is implemented yet.
+- **3MF previews:** Owner reports “MakersVault could not read this model preview.”
+  Logged for investigation in the same batch. Root cause, affected-file scope and
+  reproduction are not yet established; do not assume corrupt files, a browser
+  limitation or the same cause as STEP. Use representative affected files when
+  investigating. No preview-state reset, regeneration or code change performed.
+- **Preview-limit review:** Owner requests checking whether valid models are
+  paused too aggressively with “This model is too complex for an automatic
+  preview.” In the consolidated batch, test representative affected models against
+  the actual automatic/detail geometry, memory and time limits; distinguish valid
+  policy skips from parser defects or misleading errors. Measure responsiveness
+  and resource use before proposing changes, and verify successful previews are
+  cached rather than regenerated on every visit. Preserve finite budgets and
+  cancellation; this request does not authorize disabling safeguards or raising
+  live limits during owner testing. Investigation and any tuning remain pending.
+- **Project add-existing picker:** Owner requests browsing the existing library
+  hierarchy as expandable folders/subfolders with their items displayed on
+  expansion (for example, a drone-fuselage folder), instead of scrolling a flat
+  library-wide list. Retain search and bounded loading. Adding an item must keep
+  its library folder, files and shared history unchanged. Queued, not implemented.
+- **Project card removal safety:** Owner expects removing a mistakenly added item
+  to affect only the current Project. Verified against beta.2 source: the card's
+  current `Delete` action calls the library-wide asset DELETE endpoint, which
+  moves the model to Trash; it is not a Project-membership removal. The separate
+  selection-toolbar `Remove from Project` action already unlinks membership and
+  preserves library content, with explicit confirmation for relationship cleanup.
+  For the batch, make the Project card action explicitly `Remove from Project`
+  and wire it to membership removal, not merely relabel the existing Trash action.
+  Keep any library-wide Trash action clearly separate and explicitly labelled;
+  check the Project bulk controls for the same ambiguity. Regression checks must
+  prove library files/history and other Project memberships remain intact. No
+  model was removed, trashed or restored during this read-only investigation.
+- **Configurable CAD application — review request:** Owner asks whether the
+  `Open with FreeCAD` action can target Fusion or another CAD application through
+  Settings. Beta.2 has selectable slicer/engraving settings, but no CAD preference;
+  general file actions choose FreeCAD or Inkscape from a fixed extension mapping.
+  The bridge supports explicitly enabled workstation-local custom adapters, but
+  they are not exposed by a general CAD selector, and there is no built-in or
+  qualified Fusion adapter. Record a preferred-CAD setting and matching action
+  label as a proposed batch enhancement; confirm scope after owner testing.
+  Validate each added application's platform/file-open behavior before advertising
+  support. Preserve workstation-owned executable configuration and existing handoff
+  safeguards; no application configuration or bridge code changed for this review.
+- **Linux Flatpak discovery:** The owner's workstation has Bambu Studio
+  `2.8.2.61 Public Release` installed per-user as `com.bambulab.BambuStudio`.
+  Beta.2's built-in Linux Bambu resolver checks only the `bambu-studio` and
+  `BambuStudio` executables on PATH, so bridge diagnostics report it unavailable.
+  This is a discovery/launch integration gap, not a missing slicer installation.
+  For the batch, evaluate bounded discovery of known Flatpak application IDs in
+  user/system installations, fixed-argument launch and exact-file access/forwarding
+  tests. Keep profile-reading consent separate and do not grant broad sandbox
+  filesystem access. No Flatpak adapter code or launcher workaround added now.
+  Preset import is a separate flow with explicit custom-folder selection; pending
+  hands-on verification here. Exported unsliced 3MF can be opened manually in Bambu
+  while one-click Flatpak handoff remains unsupported.
+
+### Owner security/usability decision rule
+
+Lean toward security over convenience, while using proportionate, evidence-based
+controls. The owner's priority is avoiding easy, realistically exploitable targets,
+not disabling useful features through indiscriminate hardening. Include a review
+of other security-inhibited features in the consolidated assessment, alongside STEP.
+
+For each proposed tradeoff, document the attack entry point, attacker access and
+prerequisites, required user interaction, plausibility in the supported deployment,
+and potential impact on data, sessions and the browser/server/workstation. Separate
+demonstrated behavior from assumptions. Compare narrower isolation or scoped
+controls with broader policy relaxation, and state the functionality gained,
+verification needed and remaining risk for an explicit owner decision.
+
+The owner's suggestion that the STEP attack vector may be niche and low-impact is
+a hypothesis to assess, not an established finding or blanket risk acceptance.
+Do not assume that changing an application-wide policy affects only STEP. Existing
+security boundaries remain in force unless a specific change is reviewed and
+approved; previous time-limited dependency-risk acceptances do not cover new
+boundary changes. No security configuration changes are authorized during this
+testing/collection phase. Keep the no-manual-thumbnail-upload requirement.
+
+## November 1 Linux workstation — owner-authorized bridge installation
+
+The owner explicitly approved installing the matching beta bridge for Make Plate
+testing. This is a workstation-setup exception to the implementation hold above,
+not permission to implement the queued findings or update the home deployment.
+
+- Installed the existing Linux amd64 `v5.1.0-beta.2` artifact, source
+  `6f4c61a8a00b773d2b4bb5fd74de1b646282182a`, to
+  `/home/vinnyc/.local/bin/makersvault-slicer` using its `--install` action.
+- Installed SHA-256 matches the release manifest and source artifact:
+  `f43fb7efcaa1a8447b8e6e4d137a3161e4ce65898b75cef19c0351a723dbca57`.
+- All three `xdg-mime` queries resolve `makersvault-open`, `makersvault-slicer`
+  and `makersvault-engrave` to `makersvault-slicer.desktop`. The existing MIME
+  association file changed only by those three entries; its pre-install copy is
+  retained in the private workstation directory
+  `/home/vinnyc/.local/state/makersvault/bridge-install-backup-20261101-0JvpCQjZ/`.
+- `doctor` reports `status=ok`, catalog version 1 and zero trusted origins.
+  `list` still reports Bambu unavailable because of the Flatpak gap above.
+  These checks establish installation/registration and catalog validity, not
+  browser dispatch, successful preset import or native slicer handoff.
+- No slicer was launched, profile contents read/changed, origin auto-trusted or
+  home-server setting changed. The owner's browser-driven import and review remain
+  the next test; no real printer operation is needed.
+
 ## October 31 home beta.2 — deployed
 
 The active amd64 API/web beta is built from
