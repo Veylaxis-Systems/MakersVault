@@ -1,20 +1,13 @@
-# MakersVault Known Limitations — v5.1 Home Beta
+# MakersVault Known Limitations — v5.2
 
-These describe schema-19 beta `v5.1.0-beta.2` / `6f4c61a`; see the
-[current qualification and residual-risk decision](RELEASE_READINESS_2026-10-28.md).
-Automated checks do not establish physical-security-key prompts, native GUI
-appearance or printer readiness. Gate 12 optional services remains deferred to
-desktop, not delivered. Historical Gate 5 performance numbers are not fresh
-benchmarks of this candidate; the owner-deferred latency tuning remains deferred.
-Docker portable import requires private renameable staging, then a verified copy
-into empty stopped volumes; it cannot publish directly over a storage mount point.
+Allow time for the first startup after an upgrade. On slow storage, computing
+file hashes and filling in missing metadata can delay sign-in and browsing.
+Keep a [matched backup](BACKUP_AND_RECOVERY.md) of the stopped database and
+managed storage before upgrading.
 
-The home beta used sequential offline initialization of verified cloned data on
-an I/O-constrained HDD-backed server. Beta.2 fixes unnecessary cached-preview
-writes on restart, and prepared-library login/restart checks pass. Initial
-hash/metadata backfill on a large, unprepared library can still contend for
-SQLite writes on slow storage; those checks are not a cold-start responsiveness
-or general throughput guarantee. Keep a matched stopped backup before upgrading.
+Portable imports require a private staging directory that can be renamed.
+Copy the verified result into empty, stopped Docker volumes. Importing directly
+over the storage mount point is unsupported.
 
 ## Identity and access
 
@@ -47,14 +40,35 @@ or general throughput guarantee. Keep a matched stopped backup before upgrading.
 
 - Users do not upload thumbnails. MakersVault reuses embedded/generated thumbnails
   and shows a stable fallback when bounded preview work is unsafe or unsuccessful.
-- STEP/STP files are stored and handed off, but automatic card-preview parsing is
-  skipped. Open the source in a capable CAD/slicer application.
+- Large model cards, including STEP/STP, can use the detail limits once after
+  smaller previews finish. The grid must remain open for the browser to process
+  queued work. Files beyond those limits may need a local CAD viewer.
+- Fabrication previews show one file at a time. Small drill marks and thin lines
+  are enlarged for readability. Some Gerber features, including clear polarity,
+  incremental coordinates, step-and-repeat and certain aperture macros, can
+  prevent previews. Use a CAM viewer to check dimensions and layer alignment.
+  Symbol libraries show a sample. Job and settings summaries do not load linked files.
 - Complex/malformed 3MF and mesh files may remain paused or unavailable under the
   configured resource policy; an individual retry still has a finite budget.
+  Multipart/build-transform regressions have representative automated coverage,
+  but the owner's original failing 3MF was not available for qualification.
+- Preview processing budgets are smaller than upload limits. Policy version 2
+  revisits old failed states once and retains cached thumbnails; repeated reloads
+  do not bypass safeguards or force successful previews to regenerate.
 - Prepared G-code is hidden behind the prepared summary/handoff contract. MakersVault
   does not slice, validate machine safety, send printer jobs, or control printers.
 - Supporting files are grouped with an Artifact; current Project relationships
   follow the accepted bounded vocabulary, not an arbitrary document graph.
+- KiCad recognition runs on uploads and new revisions. Older ZIPs are not
+  rescanned at startup. Include one modern `.kicad_pro` and a matching board
+  or schematic beside it. The limit is 4,096 entries and 512 MiB expanded,
+  subject to tighter server limits. Unsupported ZIPs remain ordinary downloads.
+- KiCad previews approximate the drawing in 2D. Check layers, fills, symbols
+  and fabrication output in KiCad. The bridge opens selected design files
+  from a trusted archive in a fresh local directory. External libraries must
+  be available locally. Upload a new archive to save edits in the vault.
+- FreeCAD/Inkscape file actions are available for matching content, but a general
+  CAD preference selector and a qualified Fusion adapter are deferred.
 
 ## Organization and history
 
@@ -70,6 +84,12 @@ or general throughput guarantee. Keep a matched stopped backup before upgrading.
   merges or deletes duplicate content.
 - Model-name uniqueness is folder-scoped. External no-copy files cannot be renamed
   because MakersVault does not own their bytes.
+- Project removal affects only membership; library Trash affects the shared model.
+  The add-existing folder picker pages through candidates rather than loading the
+  entire library at once.
+- Default Trash retention reclaims space when a managed write needs the configured
+  storage reserve, not only after the disk is completely full. `Never` disables
+  automatic purging and can cause new writes to be refused when space is low.
 
 ## Mounted and imported content
 
@@ -103,17 +123,18 @@ or general throughput guarantee. Keep a matched stopped backup before upgrading.
 
 ## Platform scope
 
-- New macOS workstation printer-preset discovery/import/refresh is
-  [owner-deferred from v5.1](evidence/gate-13/MAKE_PLATE_MACOS_DEFERRAL.md). The
-  experimental reader remains disabled in normal builds. This does not remove
-  existing Mac file-open functionality or browser-based Make Plate,
-  and does not qualify native app/signing checks. Windows/Linux preset
-  import and browser planning are implemented and have automated evidence;
-  no manual preset or image-upload workaround is supplied by this deferral.
+- Printer preset discovery, import and refresh require a Windows or Linux
+  workstation. On macOS you can still open supported files locally and use
+  Make Plate in your browser with existing presets.
 - Release bridge binaries target Linux, Windows, and macOS on amd64/arm64, but actual
   slicer/engraver discovery and protocol registration vary by installed application
   and operating-system policy.
 - The bridge is workstation-local and must be upgraded with the server/web release.
+- Linux Flatpak discovery covers the known Bambu Studio, OrcaSlicer, PrusaSlicer and KiCad
+  IDs after native/configured executable checks. This does not discover or authorize
+  printer-profile reads; Flatpak/custom profile paths require explicit local
+  folder selection. Bounded tests and installed Bambu discovery were verified;
+  no new interactive slicer launch was performed in the December 8 batch.
 - Preset geometry completeness is not printer readiness. Portable public-bundle
   qualification does not establish automatic installed-directory discovery for
   every Orca/Prusa version. Unsupported/custom layouts require explicit folder
@@ -125,10 +146,12 @@ or general throughput guarantee. Keep a matched stopped backup before upgrading.
 - Windows native CLI geometry checks cover Bambu 02.08.02.61, Orca 2.4.2 and Prusa
   2.9.6. Native GUI rendering, physical printing, auto-selection of printer/settings,
   signing/notarization and ARM-native execution were not established by those checks.
-- Automated desktop workflows cover Chromium, Firefox, and WebKit at a 1440 × 900
-  viewport. v5.1 does not claim dedicated mobile/touch optimization or formal
+- Automated workflows cover Chromium, Firefox and WebKit. The December Project
+  feedback checks also cover desktop and mobile viewport sizes; those are not
+  physical-device touch or assistive-technology tests. v5.2 does not claim dedicated
+  mobile/touch optimization or formal
   assistive-technology certification; the primary workshop experience remains a
   modern desktop-class browser.
 
-See [Upgrade to v5.1](UPGRADE_V5.1.md) and
+See [Upgrade to v5.2](UPGRADE_V5.2.md) and
 [Backup and Recovery](BACKUP_AND_RECOVERY.md) before deployment changes.

@@ -8,6 +8,7 @@ import {
 import {
   PreviewJobError,
   PreviewQueueFullError,
+  PREVIEW_RETRY_MS,
   createLightBurnPreviewJob,
   type PreviewJobHandle,
 } from "../lib/previewJobs";
@@ -108,10 +109,7 @@ export default function LightBurnPreview({
             }
           },
         });
-        if (disposed) {
-          job.cancel();
-          return;
-        }
+        if (disposed) job.cancel();
         const blob = await job.promise;
         if (disposed) return;
         const objectUrl = URL.createObjectURL(blob);
@@ -129,7 +127,7 @@ export default function LightBurnPreview({
       } catch (error) {
         if (disposed) return;
         if (error instanceof PreviewQueueFullError) {
-          retryTimer = window.setTimeout(() => setQueueAttempt(value => value + 1), 350);
+          retryTimer = window.setTimeout(() => setQueueAttempt(value => value + 1), PREVIEW_RETRY_MS);
           return;
         }
         if (error instanceof PreviewJobError && error.reason === "cancelled") return;

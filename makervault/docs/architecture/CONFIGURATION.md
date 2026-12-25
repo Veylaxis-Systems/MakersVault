@@ -1,9 +1,7 @@
 # MakersVault Configuration Inventory
 
-**Baseline:** Gate 1 slice 1F candidate, 2026-08-14
-
-This inventory records configuration ownership. It does not replace the secure
-deployment guidance required by Gate 1.
+Use this reference to find configuration settings and defaults. Follow
+[Secure Deployment](../SECURE_DEPLOYMENT.md) to configure a production instance.
 
 ## Canonical deployment files
 
@@ -70,30 +68,37 @@ proxy.
 
 ## Preview work settings
 
-Preview budgets never reject or delete an uploaded original. They govern only
-automatic card work and explicit interactive detail work. Raise them cautiously:
-client parsing is intentionally isolated and terminated at the configured wall
-time, but larger geometry can still increase browser memory.
+Preview budgets never reject or delete an uploaded original. The first pass
+uses the automatic limits. Eligible deferred model thumbnails share the detail
+limits with interactive views. Raise these values cautiously because larger
+geometry can increase browser memory.
 
 | Variable | Default | Effect |
 |---|---:|---|
-| `PREVIEW_POLICY_VERSION` | `1` | Bump when a policy change should reconsider persistently skipped previews. |
-| `PREVIEW_AUTO_MAX_MB` | `16` | Maximum original model or LightBurn bytes for automatic card generation. |
-| `PREVIEW_AUTO_MAX_TRIANGLES` | `100000` | Maximum STL facets, OBJ faces, or 3MF triangles for automatic generation. |
+| `PREVIEW_POLICY_VERSION` | `2` | Bump when a policy/converter change should reconsider persistently failed or skipped previews. Existing beta deployments explicitly pinning `1` should set `2` once when upgrading; cached thumbnails are retained. |
+| `PREVIEW_AUTO_MAX_MB` | `16` | Original file size limit for the first pass. |
+| `PREVIEW_AUTO_MAX_TRIANGLES` | `100000` | Mesh triangle limit for the first pass. |
 | `PREVIEW_AUTO_3MF_EXPANDED_MB` | `64` | Maximum expanded 3MF or LightBurn ZIP data inspected by an automatic job. |
 | `PREVIEW_AUTO_3MF_ENTRIES` | `256` | Maximum 3MF or LightBurn ZIP entries examined automatically. |
 | `PREVIEW_AUTO_MEMORY_MB` | `128` | Maximum estimated geometry/output memory for an automatic job. |
 | `PREVIEW_AUTO_TIMEOUT_SECONDS` | `10` | Terminates an automatic worker that exceeds its wall time. |
 | `PREVIEW_AUTO_QUEUE` | `8` | Maximum near-viewport jobs waiting behind the one active worker. |
-| `PREVIEW_DETAIL_MAX_MB` | `64` | Original-byte ceiling for explicit detail preview. |
-| `PREVIEW_DETAIL_MAX_TRIANGLES` | `500000` | Geometry ceiling for explicit detail preview. |
-| `PREVIEW_DETAIL_3MF_EXPANDED_MB` | `256` | Expanded 3MF ceiling for explicit detail preview. |
-| `PREVIEW_DETAIL_3MF_ENTRIES` | `1000` | 3MF entry ceiling for explicit detail preview. |
-| `PREVIEW_DETAIL_MEMORY_MB` | `256` | Estimated geometry/output memory ceiling for explicit detail preview. |
-| `PREVIEW_DETAIL_TIMEOUT_SECONDS` | `30` | Terminates explicit detail parsing after this wall time. |
+| `PREVIEW_DEFERRED_MODELS` | `true` | Allow a second pass for model cards using the detail limits. Set to `false` to reserve those limits for explicit detail views. |
+| `PREVIEW_DETAIL_MAX_MB` | `64` | Original file size ceiling for details and deferred models. |
+| `PREVIEW_DETAIL_MAX_TRIANGLES` | `500000` | Geometry ceiling for details and deferred models. |
+| `PREVIEW_DETAIL_3MF_EXPANDED_MB` | `256` | Expanded 3MF ceiling for details and deferred models. |
+| `PREVIEW_DETAIL_3MF_ENTRIES` | `1000` | 3MF entry ceiling for details and deferred models. |
+| `PREVIEW_DETAIL_MEMORY_MB` | `256` | Estimated geometry/output memory ceiling for details and deferred models. |
+| `PREVIEW_DETAIL_TIMEOUT_SECONDS` | `30` | Deadline for a detail view or a deferred model thumbnail. |
 
-STEP/STP automatic card parsing remains disabled in v5.1. It requires an explicit,
-CSP-compatible detail path; broad `unsafe-eval` is not an accepted workaround.
+Interactive requests take the next available turn. The browser prioritizes
+smaller files among ordinary cards, then processes deferred STL, OBJ, 3MF,
+STEP and STP thumbnails one at a time. Known large models can skip the first
+pass. Models that reveal their complexity during parsing can be downloaded
+again for a single deferred attempt. A final limit result persists with the
+revision. Timeouts and malformed input do not trigger automatic escalation.
+Fabrication and LightBurn cards stay within the automatic limits.
+STEP conversion runs in the browser worker with the existing CSP.
 LightBurn embedded-image extraction shares the automatic byte, archive, memory,
 queue, and timeout limits and persists a static thumbnail on success.
 
@@ -135,7 +140,7 @@ source.
 | Variable | Current default | Effect |
 |---|---|---|
 | `VITE_API_URL` | empty in production | Browser-reachable API URL written to `runtime-config.js`; source build defaults to localhost. Its origin is added to the web CSP. |
-| `VITE_ALLOWED_HOSTS` | empty | Vite-only host policy during source development/preview. It does not configure Nginx. |
+| `VITE_ALLOWED_HOSTS` | empty | Extra comma-separated hostnames you control for Vite development and preview. The default keeps Vite's local host checks. Wildcards and `true` do not disable them. Production uses Nginx. |
 | `PUBLIC_URL` | empty | When set and `VITE_API_URL` is empty, runtime API URL becomes `<PUBLIC_URL>/api`. |
 
 The production web image is a static Vite build served by unprivileged Nginx.

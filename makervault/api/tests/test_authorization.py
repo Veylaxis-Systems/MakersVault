@@ -266,6 +266,11 @@ def test_viewer_can_read_export_and_handoff_but_cannot_mutate() -> None:
                 json={"name": "Viewer must not create"},
                 headers=headers,
             ).status_code == 403
+            assert client.patch(
+                "/folder/missing",
+                json={"parent_id": None, "expected_parent_id": None},
+                headers=headers,
+            ).status_code == 403
             assert client.get("/trash").status_code == 403
             assert client.get("/settings/storage").status_code == 403
             archived = client.get(

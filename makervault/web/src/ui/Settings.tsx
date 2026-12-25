@@ -646,7 +646,7 @@ export default function Settings({
             the makersvault-slicer:// protocol. Download the installer from{" "}
             <a
               className="underline"
-              href="https://github.com/GhostLabs-ent/MakersVault/releases/latest"
+              href="https://github.com/Veylaxis-Systems/MakersVault/releases/latest"
               target="_blank"
               rel="noreferrer"
             >
@@ -723,7 +723,7 @@ export default function Settings({
             the makersvault-engrave:// protocol. Download the installer from{" "}
             <a
               className="underline"
-              href="https://github.com/GhostLabs-ent/MakersVault/releases/latest"
+              href="https://github.com/Veylaxis-Systems/MakersVault/releases/latest"
               target="_blank"
               rel="noreferrer"
             >
@@ -1170,12 +1170,12 @@ export default function Settings({
       {
         id: "automatic",
         label: "Automatic",
-        description: "Load missing previews only as cards enter view, then save them for future visits.",
+        description: "Generate previews as cards come into view. Smaller models go first, then larger models get a turn when the queue clears.",
       },
       {
         id: "on-demand",
         label: "On demand",
-        description: "Show saved previews immediately and generate missing ones only when requested.",
+        description: "Show saved previews immediately. Generate or refresh them only when requested.",
       },
       {
         id: "disabled",

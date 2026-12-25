@@ -1,16 +1,9 @@
 # Backup and Recovery
 
-MakersVault v5.1 backs up the SQLite database and managed storage as one matched,
+MakersVault v5.2 backs up the SQLite database and managed storage as one matched,
 stopped snapshot. Never back up or restore only one side. A database can point to
 files that are absent from a mismatched storage snapshot, while storage alone
 cannot reconstruct names, folders, metadata, or relationships.
-
-**Qualification scope (2026-10-30):** Schema-19 local candidate `a96e928` has both
-the source-owned production-HTTPS lifecycle drill and an exact release-image
-upgrade/restore/portable-startup/rollback run. See the
-[current evidence and residual-risk acceptance](RELEASE_READINESS_2026-10-28.md).
-Historical Gate 5 evidence remains reproducible at `f6ff55b`; it does not qualify
-later deployments. Final reviewed/contributor changes require matched artifacts.
 
 The supported production procedure uses `docker-compose.deploy.yml`, the exact
 Compose project name used by the installation, and these canonical mounts:
@@ -29,8 +22,7 @@ uses GNU tar after archive auditing; read-only database access and checksums do
 not sandbox malicious databases or authenticate an archive's author. Do not use
 raw SQLite or format-1 backups received from untrusted parties as a sharing/import
 format. Use the independently verified logical `.mvault` workflow for portable
-content instead. The current [security review](evidence/gate-13/SECURITY_CLOSEOUT.md)
-records remaining native parser findings; this warning is not a patch or waiver.
+content instead.
 
 ## Raw backup and portable export are different
 
@@ -72,7 +64,7 @@ From the repository root, against paths that are not being used by a running API
   --database /path/to/app.db \
   --storage /path/to/storage \
   --output /path/to/library.mvault \
-  --makersvault-version 5.1.0 \
+  --makersvault-version 5.2.0 \
   --confirm-stopped
 
 ./makervault/scripts/verify-mvault.sh /path/to/library.mvault
@@ -93,9 +85,8 @@ not create the requested output. Detailed v1 semantics are in
 The complete offline procedure, progress/result contract, cancellation behavior,
 and optional user-owned `age` envelope are documented in
 [`PORTABLE_VAULT_WORKFLOW.md`](PORTABLE_VAULT_WORKFLOW.md).
-Failure/rollback behavior and the remote-provider no-go decision are recorded in
-[`PORTABLE_VAULT_FAILURE_MODES.md`](PORTABLE_VAULT_FAILURE_MODES.md) and
-[`CONTENT_STORE_PROVIDER_EVALUATION.md`](CONTENT_STORE_PROVIDER_EVALUATION.md).
+See [portable vault failure modes](PORTABLE_VAULT_FAILURE_MODES.md) for
+recovery and rollback instructions. Remote storage providers are unsupported.
 
 The importer requires API and web to remain stopped and accepts only an absent
 target or a compatible schema-12 database plus an empty storage directory. It
@@ -124,7 +115,7 @@ installation.
 
 ## Create a production backup
 
-First update or copy the v5.1 repository files so the recovery scripts are
+First update or copy the v5.2 repository files so the recovery scripts are
 available. This does not change a running older installation. From `makervault/`:
 
 ```bash
@@ -169,7 +160,7 @@ reports:
 - active/trashed artifacts, every immutable revision, related/prepared ownership,
   external references, purge-operation/quarantine state, orphaned content, and
   derived-thumbnail state;
-- whether externally owned no-copy bytes were included (always `false` in v5.1).
+- whether externally owned no-copy bytes were included (always `false` in v5.2).
 
 Checksums detect accidental corruption and incomplete copies. They are not a
 signature from the project; release artifact signing is a separate concern.
@@ -218,7 +209,7 @@ trashed/unavailable sources. No new source-byte cache is retained by recipes.
 
 ## Schema 8 revisions and Trash
 
-For post-v5.1 schema 8, a valid matched backup includes authoritative managed bytes
+From schema 8 onward, a valid matched backup includes authoritative managed bytes
 for both active and trashed artifacts. Every historical revision is checked, not
 only the artifact's current revision. Artifact-wide and revision-owned supporting
 files, hidden prepared payloads, prepared pointers, current-revision pointers, and
@@ -241,7 +232,7 @@ preview references, source ownership, IDs, and stored byte paths remain unchange
 
 ## Restore into empty production volumes
 
-Prepare the v5.1 Compose manifest and a safe current `.env`, then verify the backup.
+Prepare the v5.2 Compose manifest and a safe current `.env`, then verify the backup.
 The restore command refuses non-empty database or storage volumes by default:
 
 ```bash
@@ -316,7 +307,7 @@ the browser's HttpOnly cookie value. It excludes source-site cookies, browser
 preferences, and workstation-local bridge configuration/cache. Restored server-side
 sessions are revoked automatically. At schema 17, pending passkey ceremonies are
 also consumed while registered public credentials remain available only for their
-configured RP. Reinstall or restore the v5.1 bridge separately.
+configured RP. Reinstall or restore the v5.2 bridge separately.
 
 ## Recover an existing Administrator while stopped
 
@@ -365,46 +356,20 @@ Stop the development stack. Preserve a matched copy of the old `app.db` and
 `storage` directory outside the repository, then copy—not move—the database to
 `data/db/app.db` and the storage contents to `data/storage`. Keep the originals
 until the current application has started, migration is complete, files open, and
-a new v5.1 backup verifies. Never point production at these development bind paths.
+a new v5.2 backup verifies. Never point production at these development bind paths.
 
-## Tested recovery contract
+## Test a restore safely
 
-The source-owned `scripts/gate13-lifecycle-drill.py` (also invoked by the historical
-`scripts/gate5-recovery-drill.sh` command) operates only on generated fixtures and
-unique disposable production-Compose projects. A clean committed revision must:
-
-1. create and verify a stopped schema-4 backup;
-2. upgrade schema 4 to 19 with nested folders, renamed content, old thumbnails, supporting/prepared
-   files, prepared summaries, external records, and interrupted preview state;
-3. validate IDs, metadata, and bytes through production HTTPS cookie/CSRF APIs;
-4. add revision/Trash/Project/Machine, preset/plate history and identity/security state, back up and
-   restore into an independent empty project with external no-copy bytes absent;
-5. prove exact raw content/graph preservation and pre-start session/challenge/preset-import authority
-   invalidation, then verify recovery auditing and fresh sign-in;
-6. export/independently verify/import portable v2 content into private schema-19
-   staging, compare the copied pair, start schema 19 with new identity only, and
-   re-export with narrowly asserted external/derived-state transitions;
-7. reject corrupt/raw-nonempty/portable-nonempty targets without changing them;
-8. restore the original project byte-for-byte to its stopped schema-4 snapshot,
-   and check a blank current production install; and
-9. remove its project-scoped containers, networks, and volumes.
-
-`--allow-dirty` exists only for developing the drill. Its output is not release
-evidence because the image cannot be tied to an immutable source revision.
-
-Gate 6D adds source-owned API recovery fixtures that keep this Gate 5 contract and
-also prove a schema-8 create/verify/extract/restore round trip containing active and
-trashed multi-revision artifacts, artifact-wide and revision-owned files, a hidden
-prepared payload, revision thumbnails, external no-copy content, and a pending
-quarantine cleanup. Negative fixtures prove that missing or changed historical
-bytes, broken cross-artifact pointers, malformed ownership, and unknown quarantine
-cannot produce a valid new backup.
+Use a separate Compose project with empty database and storage volumes.
+Check the file count, download representative revisions and test signing in
+before relying on the backup. The [development guide](DEVELOPMENT.md) describes
+a separate automated recovery drill that uses synthetic data.
 
 ## Rollback boundary after schema 8
 
 Rollback is restoration, not schema contraction. Stop API and web, verify the chosen
 archive, and restore its SQLite database and managed storage as one matched pair.
-Never combine a pre-Gate-6 database with post-Gate-6 storage or vice versa. To run an
+Always restore the database and storage from the same backup. To run an
 older application image, restore the matched pre-upgrade backup with
 `--leave-stopped`, select its matching API/web versions and configuration, then
 start it. Do not edit schema migration records or manually remove revision/Trash

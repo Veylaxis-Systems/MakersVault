@@ -40,7 +40,7 @@ install -d -m 700 /secure/makersvault-portable
   --database /path/to/app.db \
   --storage /path/to/storage \
   --output /secure/makersvault-portable/library.mvault \
-  --makersvault-version 5.1.0 \
+  --makersvault-version 5.2.0 \
   --confirm-stopped \
   --progress \
   > /secure/makersvault-portable/export-result.json \

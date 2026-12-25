@@ -257,6 +257,7 @@ class ProjectRelationshipOut(BaseModel):
 class PreviewStateUpdate(BaseModel):
   status: Literal["pending", "failed", "skipped_policy"]
   reason: Optional[str] = Field(default=None, max_length=64)
+  revision_id: Optional[str] = Field(default=None, max_length=64)
 
 
 class PreviewPolicyOut(BaseModel):
@@ -276,6 +277,7 @@ class PreviewPolicyOut(BaseModel):
   detail_memory_bytes: int
   detail_timeout_seconds: int
   automatic_step_enabled: bool
+  deferred_model_previews: bool
 
 
 class ImportZipResult(BaseModel):
@@ -287,6 +289,13 @@ class FolderIn(BaseModel):
   name: str
   tags: List[str] = []
   parent_id: Optional[str] = None
+
+
+class FolderMove(BaseModel):
+  model_config = ConfigDict(extra="forbid")
+  # Null explicitly identifies the root. Both fields are required.
+  parent_id: Optional[str] = Field(min_length=1)
+  expected_parent_id: Optional[str] = Field(min_length=1)
 
 
 class FolderOut(BaseModel):

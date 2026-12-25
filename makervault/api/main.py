@@ -16,6 +16,7 @@ import logging
 import os
 import time
 import uuid
+import kicad
 
 from auth import (
     AUTH_ENABLED,
@@ -58,6 +59,7 @@ from audit_service import (
 from asset_service import (
     STORAGE_TEMPLATE_TOKENS,
     available_model_name,
+    asset_thumbnail_path,
     backfill_embedded_thumbnails,
     cleanup_asset,
     create_asset_record,
@@ -171,7 +173,9 @@ from passkey_service import (
 from recovery_marker_service import process_recovery_markers
 from prepared_print import prepared_filename
 from preview_policy import (
+    PREVIEW_MODEL_EXTENSIONS,
     PREVIEW_POLICY_VERSION,
+    card_preview_state,
     preview_policy_payload,
     preview_timestamp,
     validate_preview_state,
@@ -235,6 +239,7 @@ from schemas import (
     AssetOut,
     AssetFileOut,
     FolderIn,
+    FolderMove,
     FolderOut,
     LoginRequest,
     LoginResponse,
@@ -524,7 +529,13 @@ def resolve_asset_file(asset: Asset) -> Optional[Path]:
     return None
 
 
-def validate_handoff_extension(filename: str, tool: str) -> None:
+def validate_handoff_extension(filename: str, tool: str, adapter_id: Optional[str] = None,
+                               role: Optional[str] = None, path: Optional[Path] = None) -> None:
+    if tool == "open" and adapter_id == "kicad":
+        if (role not in {"primary", "revision_primary"} or not filename.lower().endswith(".zip")
+                or not path or not kicad.inspect_project(path)):
+            raise HTTPException(415, "KiCad requires one archived project with a matching board or schematic")
+        return
     if tool == "slicer":
         allowed = SLICER_HANDOFF_EXTS
     elif tool == "engraver":
@@ -684,21 +695,15 @@ def to_out(a: Asset) -> AssetOut:
         prepared["removable"] = bool(a.prepared_file_id)
     primary_url = f"/file/{a.id}/{safe_filename}"
     slicer_url = f"/asset/{a.id}/prepared-print" if a.prepared_file_id else primary_url
-    thumb_path: Optional[Path] = None
-    if a.current_thumb_path:
-        try:
-            thumb_path = managed_thumbnail_path(a.current_thumb_path)
-        except HTTPException:
-            thumb_path = None
-    elif (THUMBS / f"{a.id}.jpg").exists():
-        thumb_path = THUMBS / f"{a.id}.jpg"
+    thumb_path = asset_thumbnail_path(a)
     thumb_url = None
-    if thumb_path and thumb_path.exists():
+    if thumb_path:
         thumb_url = (
             f"/asset/{a.id}/revisions/{a.current_revision_id}/thumbnail?v={thumb_path.stat().st_mtime_ns}"
             if a.current_revision_id
             else f"/thumb/{a.id}.jpg?v={thumb_path.stat().st_mtime_ns}"
         )
+    preview_status, preview_reason = card_preview_state(a, bool(thumb_url))
     return AssetOut(
         id=a.id,
         name=a.name or Path(a.filename).stem,
@@ -719,8 +724,8 @@ def to_out(a: Asset) -> AssetOut:
         prepared_machine_id=a.prepared_machine_id,
         slicer_url=slicer_url,
         slicer_filename=(prepared_filename(a.name, prepared) if a.prepared_file_id else a.filename),
-        preview_status=("ready" if thumb_path and thumb_path.exists() else a.preview_status),
-        preview_reason=(None if thumb_path and thumb_path.exists() else a.preview_reason),
+        preview_status=preview_status,
+        preview_reason=preview_reason,
         preview_attempts=a.preview_attempts,
         preview_policy_version=a.preview_policy_version,
         preview_updated_at=a.preview_updated_at,
@@ -1807,6 +1812,34 @@ def download_artifact_revision(
     )
 
 
+@app.get("/asset/{asset_id}/revisions/{revision_id}/kicad")
+def get_kicad_preview(
+    asset_id: str, revision_id: str, response: Response,
+    drawing: Optional[int] = Query(default=None, ge=0),
+    detail: bool = False,
+    _: Optional[str] = Depends(require_auth),
+):
+    with Session(engine) as session:
+        require_active_asset(session, asset_id)
+        revision = session.get(ArtifactRevision, revision_id)
+        if (not revision or revision.asset_id != asset_id or revision.content_state != "ready"
+                or revision.mime != kicad.PROJECT_MIME or not revision.filename.lower().endswith(".zip")):
+            raise HTTPException(404)
+        path = resolve_revision_content_path(revision)
+    if not path or not path.is_file():
+        raise HTTPException(404)
+    try:
+        result = kicad.read_project(path, drawing, detail=detail)
+    except kicad.DrawingTooLarge as exc:
+        raise HTTPException(413, "Drawing exceeds preview limit") from exc
+    except kicad.ARCHIVE_ERRORS as exc:
+        raise HTTPException(422, "KiCad drawing is unavailable or exceeds preview limits") from exc
+    if isinstance(result, bytes):
+        return Response(result, media_type="application/octet-stream", headers=PROTECTED_FILE_HEADERS)
+    response.headers.update(PROTECTED_FILE_HEADERS)
+    return result
+
+
 @app.get("/asset/{asset_id}/revisions/{revision_id}/thumbnail")
 def get_revision_thumbnail(
     asset_id: str,
@@ -1975,7 +2008,7 @@ def create_asset_handoff(
             size = int(record.size or 0)
             path = managed_asset_file_path(record)
 
-    validate_handoff_extension(filename, tool)
+    validate_handoff_extension(filename, tool, body.adapter_id, file_kind, path)
     if not path or not path.exists() or not path.is_file():
         raise HTTPException(status_code=404, detail="Handoff file is unavailable")
     try:
@@ -2075,7 +2108,7 @@ def redeem_handoff(
             path = managed_asset_file_path(record)
             mime = record.mime
 
-    validate_handoff_extension(filename, tool)
+    validate_handoff_extension(filename, tool, adapter_id, file_kind, path)
     if not path or not path.exists() or not path.is_file():
         raise HTTPException(status_code=404, detail="Handoff file is unavailable")
     try:
@@ -2118,6 +2151,8 @@ def get_thumb(asset_id: str, _: Optional[str] = Depends(require_auth)):
 async def save_generated_thumbnail(
     asset_id: str,
     file: UploadFile = File(...),
+    revision_id: Optional[str] = Form(default=None),
+    renderer: Optional[str] = Form(default=None),
     _: Optional[str] = Depends(require_auth),
 ):
     if (file.content_type or "").lower() not in {"image/png", "image/jpeg", "image/webp"}:
@@ -2130,6 +2165,12 @@ async def save_generated_thumbnail(
         )
     with Session(engine) as s:
         asset = require_active_asset(s, asset_id)
+        if revision_id is not None and revision_id != asset.current_revision_id:
+            raise HTTPException(409, "The current revision changed during preview generation")
+        if renderer is not None and (
+            renderer != "mesh-v2" or not revision_id or Path(asset.filename).suffix.lower() not in PREVIEW_MODEL_EXTENSIONS
+        ):
+            raise HTTPException(400, "Unexpected thumbnail renderer for this revision")
         current_revision = (
             s.get(ArtifactRevision, asset.current_revision_id)
             if asset.current_revision_id else None
@@ -2145,7 +2186,7 @@ async def save_generated_thumbnail(
         asset.preview_reason = None
         asset.preview_policy_version = PREVIEW_POLICY_VERSION
         asset.preview_updated_at = preview_timestamp()
-        asset.preview_source = "generated"
+        asset.preview_source = "generated_mesh_v2" if renderer == "mesh-v2" else "generated"
         asset.preview_attempts = max(1, asset.preview_attempts)
         sync_current_revision(s, asset)
         s.commit()
@@ -2165,7 +2206,9 @@ def update_preview_state(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     with Session(engine) as session:
         asset = require_active_asset(session, asset_id)
-        if (THUMBS / f"{asset_id}.jpg").exists():
+        if body.revision_id is not None and body.revision_id != asset.current_revision_id:
+            raise HTTPException(409, "The current revision changed during preview generation")
+        if asset_thumbnail_path(asset):
             asset.preview_status = "ready"
             asset.preview_reason = None
         else:
@@ -2185,7 +2228,7 @@ def update_preview_state(
 def request_preview_retry(asset_id: str, _: Optional[str] = Depends(require_auth)):
     with Session(engine) as session:
         asset = require_active_asset(session, asset_id)
-        if (THUMBS / f"{asset_id}.jpg").exists():
+        if asset_thumbnail_path(asset):
             asset.preview_status = "ready"
         else:
             asset.preview_status = "retry_requested"
@@ -2907,6 +2950,8 @@ def list_project_candidates(
     response: Response,
     q: Optional[str] = Query(default=None, max_length=200),
     tags: Optional[str] = Query(default=None, description="Comma-separated tags"),
+    folder_id: Optional[str] = Query(default=None, min_length=1, max_length=100),
+    unfiled: bool = False,
     machine_id: Optional[str] = None,
     machine_scope: Optional[MachineScope] = None,
     limit: int = Query(default=50, ge=1, le=200),
@@ -2915,6 +2960,10 @@ def list_project_candidates(
 ):
     with Session(engine) as session:
         require_active_project(session, project_id)
+        if folder_id and unfiled:
+            raise HTTPException(status_code=422, detail="Choose a folder or unfiled items, not both")
+        if folder_id and not session.get(Folder, folder_id):
+            raise HTTPException(status_code=404, detail="Folder not found")
         validate_machine_filter(session, machine_id, machine_scope)
         membership_exists = select(ProjectMembership.asset_id).where(
             ProjectMembership.project_id == project_id,
@@ -2924,12 +2973,14 @@ def list_project_candidates(
             select(Asset).where(~membership_exists),
             q,
             tags,
-            None,
+            folder_id,
             None,
             False,
             machine_id,
             machine_scope,
         )
+        if unfiled:
+            statement = statement.where(Asset.folder_id == None)  # noqa: E711
         assets = list(session.exec(
             statement.order_by(Asset.name, Asset.filename, Asset.id)
             .offset(offset)
@@ -3052,7 +3103,7 @@ def list_folders(_: Optional[str] = Depends(require_auth)):
 
 @app.post("/folders", response_model=FolderOut)
 def create_folder(body: FolderIn, _: Optional[str] = Depends(require_auth)):
-    with Session(engine) as s:
+    with organization_mutation_lock, Session(engine) as s:
         parent_id = validate_parent_folder(s, body.parent_id)
         f = Folder(name=body.name, tags_json=json.dumps(body.tags), parent_id=parent_id)
         s.add(f)
@@ -3062,26 +3113,33 @@ def create_folder(body: FolderIn, _: Optional[str] = Depends(require_auth)):
 
 
 @app.patch("/folder/{folder_id}", response_model=FolderOut)
-def update_folder(folder_id: str, body: FolderIn, _: Optional[str] = Depends(require_auth)):
-    with Session(engine) as s:
+def update_folder(folder_id: str, body: Union[FolderMove, FolderIn], _: Optional[str] = Depends(require_auth)):
+    # Serialize the ancestor check with the write, including opposing moves.
+    with organization_mutation_lock, Session(engine) as s:
         f = s.get(Folder, folder_id)
         if not f:
-            raise HTTPException(404)
+            raise HTTPException(404, "Folder not found")
+        if isinstance(body, FolderMove) and f.parent_id != body.expected_parent_id:
+            raise HTTPException(409, "This folder has moved. Check its new location and try again.")
         parent_id = validate_parent_folder(s, body.parent_id, folder_id)
-        f.name = body.name
-        f.tags_json = json.dumps(body.tags)
+        if isinstance(body, FolderIn):
+            f.name = body.name
+            f.tags_json = json.dumps(body.tags)
         f.parent_id = parent_id
         s.add(f)
         s.commit()
         s.refresh(f)
         result = folder_to_out(f)
-    reorganize_managed_assets()
+    # A move only changes the tree. Membership and immutable revision paths
+    # still point at the same IDs, so no storage walk is needed.
+    if isinstance(body, FolderIn):
+        reorganize_managed_assets()
     return result
 
 
 @app.delete("/folder/{folder_id}")
 def delete_folder(folder_id: str, _: Optional[str] = Depends(require_auth)):
-    with Session(engine) as s:
+    with organization_mutation_lock, Session(engine) as s:
         f = s.get(Folder, folder_id)
         if not f:
             raise HTTPException(404)

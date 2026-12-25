@@ -4,9 +4,8 @@ These are original **synthetic** documents, not exported user profiles or verbat
 vendor files. No real credentials, workstation paths or scripts are included.
 The fake values under nonallowlisted keys test projection/privacy boundaries.
 
-The three-document shape, dimensions and exclusion rectangles were checked against
-the public P1S/common/root chain pinned in
-[the source inventory](../../../../docs/evidence/gate-13/MAKE_PLATE_FIXTURES.md).
+The three synthetic documents follow the public Bambu P1S, common and root
+profile structure for dimensions and exclusion rectangles.
 The fixture names intentionally differ from vendor names. Two rectangles in the
 common profile test grouping; the child overrides that entire exclusion field.
 Repeated tool ID `1` represents one tool, not two different nozzles.

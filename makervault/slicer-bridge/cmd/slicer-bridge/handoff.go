@@ -248,7 +248,7 @@ func downloadGrantedFile(request ProtocolRequest, cfg Config, downloadDir string
 		httpRequest.Header.Set("X-MakerVault-Handoff-Role", request.ContentRole)
 		httpRequest.Header.Set("X-MakerVault-Handoff-Adapter", request.Adapter.ID)
 	}
-	httpRequest.Header.Set("User-Agent", "MakerVault-Bridge/5.1")
+	httpRequest.Header.Set("User-Agent", "MakerVault-Bridge/5.2")
 	response, err := client.Do(httpRequest)
 	if err != nil {
 		return "", fmt.Errorf("redeem handoff: %w", err)

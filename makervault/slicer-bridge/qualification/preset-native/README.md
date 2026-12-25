@@ -37,7 +37,6 @@ Only an explicitly started manual run (or its fixed private UI child) dispatches
 Private child framing is not independent authentication. Do not expose or wrap the
 private argument as a server endpoint, automation API or general URL opener.
 
-Follow the [operator packet](../../../docs/MAKE_PLATE_NATIVE_QUALIFICATION.md).
 Reader/hint execution, real profiles, installed slicer/bundle identity and matched
 production dispatch remain separate gates; this tool cannot qualify those checks.
 No macOS artifact or permission to bypass OS execution/security prompts is supplied.

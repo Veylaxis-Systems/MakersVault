@@ -1,8 +1,11 @@
 import React, { useMemo, useRef, useState } from "react";
 import type { ZipEntry } from "../lib/zipUtils";
+import { archiveFolder, projectFolder } from "../lib/kiCadArchive";
+import type { UploadEntry } from "../lib/uploadTree";
 
 type ZipPromptConfig = {
   label: string;
+  projectFiles?: number;
   onImportAsZip: () => Promise<void>;
   loadEntries: () => Promise<ZipEntry[]>;
   onImportSelected: (entries: string[]) => Promise<void>;
@@ -138,6 +141,7 @@ export function useZipImportPrompt() {
   const modal = state ? (
     <ZipImportModal
       label={state.config.label}
+      projectFiles={state.config.projectFiles}
       stage={stage}
       entries={entries}
       selected={selected}
@@ -155,11 +159,32 @@ export function useZipImportPrompt() {
     />
   ) : null;
 
-  return { prompt, modal, isOpen: Boolean(state) };
+  const prepareUploads = async (entries: UploadEntry[]) => {
+    const project = projectFolder(entries);
+    if (!project) return { entries, bundled: false };
+    let selected: UploadEntry[] = [];
+    let bundled = false;
+    await prompt({
+      label: project.name,
+      projectFiles: entries.length,
+      onImportAsZip: async () => {
+        selected = [await archiveFolder(entries)];
+        bundled = true;
+      },
+      loadEntries: async () => entries.map(entry => ({ path: entry.relativePath, size: entry.file.size })),
+      onImportSelected: async paths => {
+        const chosen = new Set(paths);
+        selected = entries.filter(entry => chosen.has(entry.relativePath));
+      },
+    });
+    return { entries: selected, bundled };
+  };
+  return { prompt, prepareUploads, modal, isOpen: Boolean(state) };
 }
 
 function ZipImportModal({
   label,
+  projectFiles,
   stage,
   entries,
   selected,
@@ -176,6 +201,7 @@ function ZipImportModal({
   onClearAll,
 }: {
   label: string;
+  projectFiles?: number;
   stage: PromptStage;
   entries: ZipEntry[];
   selected: Set<string>;
@@ -192,7 +218,7 @@ function ZipImportModal({
   onClearAll: () => void;
 }) {
   const entryCount = entries.length;
-  const title = useMemo(() => (stage === "choice" ? "Import zip" : "Choose files"), [stage]);
+  const title = useMemo(() => (stage === "choice" ? projectFiles ? "KiCad project detected" : "Import zip" : "Choose files"), [stage, projectFiles]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
@@ -213,23 +239,27 @@ function ZipImportModal({
         <div className="p-4 space-y-4 overflow-auto">
           {stage === "choice" && (
             <div className="space-y-4">
-              <p className="text-sm opacity-80">
-                How would you like to handle this zip file?
-              </p>
+              {projectFiles ? <p className="text-sm opacity-80">
+                Archive all {projectFiles} selected files together on one card, including any backups or hidden files.
+                Check the folder for private files before uploading.
+              </p> : <p className="text-sm opacity-80">
+                Choose <strong>Import as zip</strong> to keep everything together on one card.
+                For KiCad, use a ZIP from File → Archive Project with one project inside.
+              </p>}
               <div className="flex flex-wrap gap-3">
                 <button
                   className="px-4 py-2 rounded-md bg-accent disabled:opacity-60"
                   onClick={onImportAsZip}
                   disabled={busy}
                 >
-                  Import as zip
+                  {projectFiles ? "Archive as one project" : "Import as zip"}
                 </button>
                 <button
                   className="px-4 py-2 rounded-md border border-panel-strong disabled:opacity-60"
                   onClick={onLoadEntries}
                   disabled={busy}
                 >
-                  Import and unzip
+                  {projectFiles ? "Choose separate files" : "Import and unzip"}
                 </button>
               </div>
             </div>

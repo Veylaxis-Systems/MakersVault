@@ -381,6 +381,55 @@ def test_project_list_items_candidates_and_unassigned_views_are_bounded() -> Non
                 client.delete(f"/asset/{asset_id}", headers=headers)
 
 
+def test_candidates_browse_exact_folder_and_unfiled_with_bounded_pages() -> None:
+    suffix = uuid4().hex[:8]
+    folders = []
+    assets = []
+    with TestClient(app) as client:
+        headers = _headers(client)
+        project = _project(client, headers, f"Folder picker {suffix}")
+        try:
+            for name in ("Drone", "Fuselage"):
+                response = client.post("/folders", headers=headers, json={
+                    "name": f"{name}-{suffix}", "tags": [],
+                    "parent_id": folders[-1] if folders else None,
+                })
+                assert response.status_code == 200
+                folders.append(response.json()["id"])
+            for index, folder in enumerate((folders[0], folders[1], folders[1], None)):
+                response = client.post("/upload", headers=headers,
+                    data={"folder_id": folder} if folder else {},
+                    files={"file": (f"candidate-{suffix}-{index}.scad", b"cube(1);", "text/plain")})
+                assert response.status_code == 200
+                assets.append(response.json())
+            route = f"/project/{project['id']}/candidates"
+            root = client.get(route, headers=headers, params={"folder_id": folders[0]})
+            assert [row["id"] for row in root.json()] == [assets[0]["id"]]
+            page = client.get(route, headers=headers, params={"folder_id": folders[1], "limit": 1})
+            assert [row["id"] for row in page.json()] == [assets[1]["id"]]
+            assert page.headers["x-has-more"] == "true"
+            assert page.headers["x-next-offset"] == "1"
+            page2 = client.get(route, headers=headers, params={"folder_id": folders[1], "limit": 1, "offset": 1})
+            assert [row["id"] for row in page2.json()] == [assets[2]["id"]]
+            assert page2.headers["x-has-more"] == "false"
+            unfiled = client.get(route, headers=headers, params={"unfiled": "true", "q": suffix})
+            assert [row["id"] for row in unfiled.json()] == [assets[3]["id"]]
+            assert client.post(f"/project/{project['id']}/items/{assets[1]['id']}", headers=headers).status_code == 201
+            remaining = client.get(route, headers=headers, params={"folder_id": folders[1]})
+            assert [row["id"] for row in remaining.json()] == [assets[2]["id"]]
+            assert client.get(route, headers=headers, params={"folder_id": folders[0], "unfiled": "true"}).status_code == 422
+            assert client.get(route, headers=headers, params={"folder_id": str(uuid4())}).status_code == 404
+            assert client.get(route, headers=headers, params={"limit": 201}).status_code == 422
+            assert client.get(route, headers=headers, params={"folder_id": ""}).status_code == 422
+            assert all(row["folder_id"] == folders[1] for row in remaining.json())
+        finally:
+            _remove_project_rows([project["id"]])
+            for asset in assets:
+                client.delete(f"/asset/{asset['id']}", headers=headers)
+            for folder in reversed(folders):
+                client.delete(f"/folder/{folder}", headers=headers)
+
+
 def test_upload_may_join_one_project_without_changing_folder_semantics() -> None:
     suffix = uuid4().hex[:8]
     project_ids: list[str] = []

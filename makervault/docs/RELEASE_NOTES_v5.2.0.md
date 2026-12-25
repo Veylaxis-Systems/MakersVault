@@ -1,28 +1,52 @@
-# MakersVault v5.1.0
+# MakersVault v5.2.0
 
-**October 31 home beta:** `v5.1.0-beta.2` / `6f4c61a` (schema 19), with matched
-amd64 API/web images, six bridge cross-builds, checksums and SBOMs. The numbered
-Docker beta is deployed for owner review; `latest` is unchanged.
-See the [current checklist](RELEASE_READINESS_2026-10-28.md)
-for evidence, native-platform limits and the owner's time-limited upstream-risk
-acceptance. These stable-release notes remain a draft; no stable release is published.
+MakersVault v5.2.0 improves library browsing, organization and self-hosted workshop
+workflows. It adds richer model context and plate planning while leaving slicing
+and printer operation to your local tools.
 
-**Local changes after beta.2 (not yet deployed):** Password-change fields now have
-individual show/hide controls and live confirmation feedback. Submission stays
-disabled until the new passwords match; existing password requirements remain.
-
-MakersVault v5.1.0 is a confidence release: faster library browsing, clearer
-organization, safer self-hosting, and richer workshop context without turning the
-vault into a slicer, printer controller, or multi-user cloud service.
+**Before upgrading**, [back up the database and managed storage together](https://github.com/Veylaxis-Systems/MakersVault/blob/v5.2.0/makervault/docs/BACKUP_AND_RECOVERY.md).
+Use the [v5.2.0 release assets](https://github.com/Veylaxis-Systems/MakersVault/releases/tag/v5.2.0) for the matching workstation bridge.
 
 ## Highlights
 
+- Solid parts keep their surfaces in generated STL, OBJ and 3MF thumbnails.
+  Older generated images refresh as you browse in **Automatic** mode or
+  when you select **Refresh preview** in **On demand** mode.
+- Drag a folder onto another folder to move its entire branch. Drop it on
+  **All files** to return it to the root. **Move folder…** in the folder menu
+  also lets you search for a destination.
+- Archive one KiCad project folder or keep its ZIP intact. Preview PCB sides
+  and schematic sheets, then open a fresh local copy with the updated bridge.
+  Upload an edited archive through **Version history** to save another revision.
+- The library and project grids load the next page automatically near the last
+  row. Selection persists, and a failed request offers **Retry**.
 - Bounded persistent model/LightBurn previews use static thumbnails on repeat visits
   and show durable fallback/retry states instead of freezing the library.
 - Startup reconciliation no longer rewrites already-current cached previews,
   avoiding unnecessary database-write contention during login on slower storage.
 - Nested folders, breadcrumbs, incremental loading, folder-path search, and visible
   bulk move/tag/download workflows scale to larger libraries.
+- Project **Add existing items** browses expandable folders with bounded pages and
+  cross-library search. **Remove from Project** unlinks membership only; the library
+  action is explicitly **Move to library Trash**.
+- STEP/STP cards generate cached thumbnails in Automatic mode. Interactive
+  conversion still runs on demand without enabling JavaScript `unsafe-eval`.
+- Smaller queued models render first. Cards paused by first-pass resource
+  limits can now generate thumbnails after the regular queue clears, including
+  existing library files. Operators can disable this with `PREVIEW_DEFERRED_MODELS=false`.
+- Standalone Gerber layers, drill files, KiCad footprints and symbol libraries
+  have visual previews. Gerber jobs and KiCad settings have summary cards.
+- The 3MF reader handles object-local indices, multipart
+  assemblies, units and transforms. Complex or unsupported files can still
+  require a local viewer.
+- Preview deadlines include downloads, cancellation releases stalled jobs, and
+  in-memory snapshots distinguish revisions. Policy version 2 reconsiders old failed
+  previews once while keeping successful cached thumbnails.
+- Password-change fields have individual show/hide controls and live confirmation
+  feedback. Submission remains disabled until the new passwords match.
+- Linux bridge discovery supports known Bambu Studio, OrcaSlicer and PrusaSlicer
+  Flatpak installations, with native/configured executables taking precedence and
+  scoped document-portal file handoff. Preset reading remains separately approved.
 - Human-readable folder-scoped model names, creator/collection/tags/notes,
   configurable storage templates, supporting documents, and prepared-print summaries
   keep useful context with each model.
@@ -64,9 +88,19 @@ vault into a slicer, printer controller, or multi-user cloud service.
   rollback are source-owned and tested.
 - Remote-import hardening uses strict IDNA2008 hostname validation and one
   canonical destination across DNS, HTTP Host, TLS and redirects. Locked language
-  dependencies, Go and stable native packages have been refreshed. Language audits
-  report no findings; upstream image residuals remain explicitly recorded and
-  time-limited, not hidden by a clean-scan claim.
+  dependencies, Go and native packages have been refreshed.
+
+## Security review
+
+The bridge now builds with Go 1.26.12. Source developers should reinstall
+web dependencies with `npm ci` to pick up the Vite and CSS parser fixes.
+Vite development and preview servers default to localhost. Set
+`VITE_ALLOWED_HOSTS` for any additional development hostnames you control.
+The Docker web image serves static assets through Nginx.
+
+Review security findings against the exact image digests you deploy.
+Keep authentication enabled and use the restricted runtime settings in
+the supplied Compose files.
 
 ## Upgrade requirements
 
@@ -78,16 +112,21 @@ deployments must retain equivalent controls; native findings are not waived.
 
 Upgrade API, web, and bridge as one matched release. Do not use `latest`. Before
 pulling images, follow the tested
-[v5.1 upgrade procedure](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/makervault/docs/UPGRADE_V5.1.md)
+[v5.2 upgrade procedure](https://github.com/Veylaxis-Systems/MakersVault/blob/v5.2.0/makervault/docs/UPGRADE_V5.2.md)
 and create an off-host verified archive using
-[Backup and Recovery](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/makervault/docs/BACKUP_AND_RECOVERY.md).
+[Backup and Recovery](https://github.com/Veylaxis-Systems/MakersVault/blob/v5.2.0/makervault/docs/BACKUP_AND_RECOVERY.md).
 
-The candidate schema is version 19. Existing model bytes are not rewritten merely by
-applying its additive migrations. Production deployments must provide a unique
+MakersVault v5.2.0 uses schema 19. Its additive migrations preserve existing
+model bytes. Production deployments must provide a unique
 administrator password and a distinct random signing secret. Changing the signing
 secret invalidates old browser sessions and pending authentication ceremonies but
 does not remove vault data. Passkey use additionally requires one stable HTTPS RP ID
 and exact origin as documented in the secure-deployment guide.
+
+Keep `PREVIEW_POLICY_VERSION=2` when upgrading to v5.2.0. If an older
+`.env` explicitly sets `1`, update that override so old failed preview states can
+be reconsidered once. Eligible older mesh thumbnails refresh as you browse
+in **Automatic** mode. Embedded previews stay intact.
 
 Unusual internationalized import hostnames that require Unicode case/compatibility
 mapping or contain malformed labels are now rejected. Valid canonical Unicode and
@@ -95,50 +134,27 @@ punycode hosts remain supported; stored URLs and original model bytes are unchan
 
 ## Artifacts and verification
 
-- API image: `shotgunwilly555/makersvault-api:v5.1.0`
-- Web image: `shotgunwilly555/makersvault-web:v5.1.0`
+- API image: `shotgunwilly555/makersvault-api:v5.2.0`
+- Web image: `shotgunwilly555/makersvault-web:v5.2.0`
 - Bridge binaries: Linux, Windows, and macOS on amd64 and arm64
 - `SHA256SUMS`, per-artifact SPDX JSON SBOMs, and `release-manifest.json`
 - GitHub/Sigstore provenance for checksummed files and image digest/SBOM attestations
 
-These are the intended published artifacts; local assembly does not create remote
-attestations or registry tags. Publishing follows owner review and GitHub setup.
-
 Verify downloaded files with `sha256sum --check SHA256SUMS`. Image and file
-attestations can be verified with the GitHub CLI against this repository.
+attestations can be verified with the GitHub CLI against
+[Veylaxis-Systems/MakersVault](https://github.com/Veylaxis-Systems/MakersVault).
 
-## Recorded release-candidate performance
+## Platform support
 
-The historical Gate 5 repeatable 20-file preview corpus totals 66,037,534 bytes and covers small,
-medium, large, multipart, multiplate, image-heavy, malformed, STL, OBJ, 3MF, and
-STEP inputs. In the headless Chromium release-image run, cold cards appeared in
-361 ms and settled in 5.16 s with at most one original-file request active. The warm
-run showed cards in 135 ms, issued 14 static-thumbnail requests and zero original
-model requests, and recorded zero long tasks. An explicit detail preview completed
-in 269 ms; the LightBurn preview also made zero warm source requests.
+Import and refresh printer presets on Windows and Linux. On macOS, use the
+bridge to open supported files or plan plates in the browser with saved presets.
+Verify the layout, printer and print settings in your slicer before printing.
 
-The 600-asset/104-folder organization workflow passed in Chromium 151, Firefox 153,
-and WebKit 26.5. Chromium enforced the deterministic performance budgets (347 ms to
-first cards, 139 ms to load the next page, 99 ms exact search, and 102 ms folder
-open); Firefox and WebKit ran the same functional assertions and recorded their
-timings without treating headless software/container startup as an end-user hardware
-benchmark. See [Gate 5 evidence](evidence/gate-5/RESULTS.md) for the full matrix.
-
-## Intentional boundaries
-
-New macOS workstation printer-preset discovery, import and refresh are deferred
-from v5.1 by [owner decision](evidence/gate-13/MAKE_PLATE_MACOS_DEFERRAL.md). Existing
-Mac model-file opening remains unchanged. Browser Make Plate and Windows/Linux
-preset import are implemented. Native Windows CLI round trips preserve geometry
-in installed Bambu 02.08.02.61, portable Orca 2.4.2 and Prusa 2.9.6; Linux consumer
-checks are separately recorded. This does not certify native GUI rendering,
-automatic printer selection, ARM-native execution or every slicer version.
-
-v5.1 does not add manual thumbnail uploads, account self-registration, private
+v5.2 does not add manual thumbnail uploads, account self-registration, private
 libraries or per-object ACLs, passwordless/TOTP authentication, recovery codes, API
-keys or OIDC/SSO, slicing or printer control, automatic STEP card previews,
+keys or OIDC/SSO, slicing or printer control,
 continuous NAS watching, or server-wide “select every match.” See the complete
-[Known Limitations](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/makervault/docs/KNOWN_LIMITATIONS.md).
+[Known Limitations](https://github.com/Veylaxis-Systems/MakersVault/blob/v5.2.0/makervault/docs/KNOWN_LIMITATIONS.md).
 
 The full change inventory is in
-[CHANGELOG.md](https://github.com/GhostLabs-ent/MakersVault/blob/v5.1.0/CHANGELOG.md).
+[CHANGELOG.md](https://github.com/Veylaxis-Systems/MakersVault/blob/v5.2.0/CHANGELOG.md).

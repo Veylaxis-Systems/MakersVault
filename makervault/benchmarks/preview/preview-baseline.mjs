@@ -289,9 +289,9 @@ async function revealAssetCard(page, assetId) {
   const deadline = Date.now() + 30_000;
   while (Date.now() < deadline) {
     if (await card.isVisible()) return card;
-    const loadMore = page.getByRole("button", { name: "Load more", exact: true });
+    const loadMore = page.locator("[data-library-end]");
     if (await loadMore.isVisible()) {
-      await loadMore.click();
+      await loadMore.scrollIntoViewIfNeeded();
     }
     await page.waitForTimeout(100);
   }

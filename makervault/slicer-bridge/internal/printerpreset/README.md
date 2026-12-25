@@ -108,6 +108,5 @@ No `os.Root`/symlink/reparse-point or native Windows filesystem qualification is
 claimed by pure projection tests. These limits do not change model-upload limits.
 
 The synthetic fixtures and tests cover normalization, privacy, geometry, error and
-budget boundaries. Named public source references are recorded in the
-[fixture inventory](../../../docs/evidence/gate-13/MAKE_PLATE_FIXTURES.md).
-No test asserts support for all Bambu profiles or the owner's reported `v2.8.0.6`.
+budget boundaries. The [fixture notes](testdata/README.md) describe their
+scope. Passing the tests does not establish compatibility with every slicer version.

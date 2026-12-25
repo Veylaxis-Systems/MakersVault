@@ -244,6 +244,15 @@ html, body, #root { height: 100%; }
 
   .sidebar-tree-row:hover { color: var(--mv-text); background: var(--mv-panel-soft); }
   .sidebar-tree-row.is-selected { color: var(--mv-text); background: var(--mv-accent-soft); }
+  .sidebar-tree-label[draggable="true"] { cursor: grab; user-select: none; }
+  .sidebar-tree-row.is-dragging { opacity: 0.45; }
+  .sidebar-tree-row.is-moved,
+  .sidebar-tree-row.is-drop-target { color: var(--mv-text); background: var(--mv-accent-soft); }
+  .sidebar-tree-row.is-drop-target .sidebar-folder-icon,
+  .sidebar-tree-row.is-moved .sidebar-folder-icon { color: var(--mv-accent); }
+  @media (hover: none) {
+    .sidebar-tree-row .sidebar-folder-actions { opacity: 1; }
+  }
   .sidebar-tree-row.is-selected::before {
     content: "";
     @apply absolute left-0 h-5 w-0.5 rounded-full;

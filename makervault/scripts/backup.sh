@@ -7,7 +7,7 @@ repo_dir=$(CDPATH= cd -- "$app_dir/.." && pwd)
 compose_file="$app_dir/docker-compose.deploy.yml"
 env_file="$app_dir/.env"
 project_name=${COMPOSE_PROJECT_NAME:-makersvault}
-release=${MAKERSVAULT_RELEASE:-v5.1.0}
+release=${MAKERSVAULT_RELEASE:-v5.2.0}
 source_revision=${MAKERSVAULT_SOURCE_REVISION:-}
 output=""
 overwrite=false
@@ -22,7 +22,7 @@ Options:
   --compose-file PATH   Compose manifest (default: docker-compose.deploy.yml)
   --env-file PATH       Sensitive deployment environment file (default: .env)
   --project-name NAME   Exact Compose project (default: makersvault)
-  --release VERSION     Release identity stored in the manifest (default: v5.1.0)
+  --release VERSION     Release identity stored in the manifest (default: v5.2.0)
   --source-revision SHA Source revision stored in the manifest
   --overwrite           Replace an existing backup path
   --leave-stopped       Do not restart services after backup (including on failure)

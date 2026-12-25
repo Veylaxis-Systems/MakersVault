@@ -22,7 +22,7 @@ jobs:
         run: make verify
 
   publish:
-    if: github.repository == 'GhostLabs-ent/MakersVault'
+    if: github.repository == 'Veylaxis-Systems/MakersVault'
     needs: verify
     runs-on: ubuntu-latest
     environment: release
@@ -178,5 +178,5 @@ jobs:
             "$RELEASE_DIR"/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "MakersVault $GITHUB_REF_NAME" \
-            --notes-file makervault/docs/RELEASE_NOTES_v5.1.0.md \
+            --notes-file makervault/docs/RELEASE_NOTES_v5.2.0.md \
             --verify-tag

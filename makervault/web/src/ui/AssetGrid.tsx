@@ -45,6 +45,7 @@ import {
 import { buildGeneralHandoffProtocolUrl, buildHandoffProtocolUrl, HandoffContentRole } from "../lib/handoff";
 import ModelViewer, { ModelSnapshot } from "./ModelViewer";
 import LightBurnPreview from "./LightBurnPreview";
+import KiCadPreview, { isKiCadArchive, kiCadLabel } from "./KiCadPreview";
 import TagBadge from "./TagBadge";
 import TagInput from "./TagInput";
 import { colorForTag } from "./tagColors";
@@ -60,6 +61,7 @@ import { ListRequestScope } from "../lib/listRequestScope";
 import type { ListRequest } from "../lib/listRequestScope";
 import { canMoveToFolder, sameFolderMoveSource } from "../lib/folderMove";
 import FolderMoveDialog from "./FolderMoveDialog";
+import { removeAssetFromView } from "../lib/assetRemoval";
 
 function extOf(name: string) {
   const m = /\.([^.]+)$/.exec(name);
@@ -90,8 +92,9 @@ const ENGRAVING_EXTS = new Set([
 const FREECAD_EXTS = new Set(["step", "stp", "stl", "obj", "dxf"]);
 const INKSCAPE_EXTS = new Set(["svg", "dxf", "pdf", "eps", "ai", "png"]);
 
-function generalAdapterFor(filename: string): { id: "freecad" | "inkscape"; label: string } | null {
-  const extension = extOf(filename);
+function generalAdapterFor(file: Pick<Asset,"filename" | "mime">): { id: "freecad" | "inkscape" | "kicad"; label: string } | null {
+  if (isKiCadArchive(file)) return { id: "kicad", label: "KiCad" };
+  const extension = extOf(file.filename);
   if (FREECAD_EXTS.has(extension)) return { id: "freecad", label: "FreeCAD" };
   if (INKSCAPE_EXTS.has(extension)) return { id: "inkscape", label: "Inkscape" };
   return null;
@@ -165,6 +168,7 @@ export default function AssetGrid({
   const [machineScope, setMachineScope] = useState<MachineScope>("any");
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [pageFailed, setPageFailed] = useState(false);
   const [offset, setOffset] = useState(0);
   const [hasMore, setHasMore] = useState(false);
   const [previewItem, setPreviewItem] = useState<Asset | null>(null);
@@ -252,6 +256,7 @@ export default function AssetGrid({
     closeFolderMove();
     setLoading(true);
     setLoadingMore(false);
+    setPageFailed(false);
     setHasMore(false);
     setOffset(0);
     const search = opts.search ?? q;
@@ -287,7 +292,7 @@ export default function AssetGrid({
     if (assetsResult.status === "fulfilled") {
       setItems(assetsResult.value.items);
       setOffset(assetsResult.value.items.length);
-      setHasMore(assetsResult.value.hasMore);
+      setHasMore(assetsResult.value.hasMore && assetsResult.value.items.length > 0);
     } else {
       handleApiError(assetsResult.reason, "Failed to load assets. Please sign in again or refresh.");
     }
@@ -307,7 +312,7 @@ export default function AssetGrid({
     if (loading || loadingMore || !hasMore || !appliedQuery.current) return;
     const request = listRequests.loadMore();
     if (!request) return; // Also excludes duplicate clicks before React renders.
-    closeFolderMove();
+    setPageFailed(false);
     setLoadingMore(true);
     try {
       const data = await listAssets({
@@ -315,11 +320,17 @@ export default function AssetGrid({
         offset,
       });
       if (!request.isCurrent()) return;
-      setItems(prev => [...prev, ...data.items]);
+      setItems(prev => {
+        const present = new Set(prev.map(item => item.id));
+        return [...prev, ...data.items.filter(item => !present.has(item.id))];
+      });
       setOffset(offset + data.items.length);
-      setHasMore(data.hasMore);
+      setHasMore(data.hasMore && data.items.length > 0);
     } catch (err) {
-      if (request.isCurrent()) handleApiError(err, "Failed to load more assets.");
+      if (request.isCurrent()) {
+        setPageFailed(true);
+        handleApiError(err);
+      }
     } finally {
       if (request.isCurrent()) setLoadingMore(false);
       request.finish();
@@ -364,13 +375,13 @@ export default function AssetGrid({
     setDragActive(false);
     setDropUploading(true);
     try {
-      const entries = await entriesFromDataTransfer(e.dataTransfer);
+      const { entries, bundled } = await zipPrompt.prepareUploads(await entriesFromDataTransfer(e.dataTransfer));
       if (!entries.length) {
         setDropUploading(false);
         return;
       }
-      const normalEntries = entries.filter(entry => !isZipFile(entry.file.name));
-      const zipEntries = entries.filter(entry => isZipFile(entry.file.name));
+      const normalEntries = entries.filter(entry => bundled || !isZipFile(entry.file.name));
+      const zipEntries = entries.filter(entry => !bundled && isZipFile(entry.file.name));
       let uploaded = 0;
       const failed: string[] = [];
       const applyResult = (result: { uploaded: number; failed: string[]; aborted?: boolean }) => {
@@ -556,11 +567,11 @@ export default function AssetGrid({
     if (sortKey !== "type") return [];
     const grouping: Record<string, GroupBucket> = {};
     for (const item of items) {
-      const ext = extOf(item.filename) || "other";
+      const ext = isKiCadArchive(item) ? "kicad-project" : extOf(item.filename) || "other";
       if (!grouping[ext]) {
         grouping[ext] = {
           id: `type:${ext}`,
-          title: ext === "other" ? "Other" : ext.toUpperCase(),
+          title: ext === "other" ? "Other" : ext === "kicad-project" ? "KiCad projects" : ext.toUpperCase(),
           items: [],
         };
       }
@@ -802,12 +813,15 @@ export default function AssetGrid({
 
   const openWithAdapter = async (
     asset: Asset,
-    filename: string,
+    file: Pick<Asset,"filename" | "mime">,
     contentRole: HandoffContentRole,
     selection: { revision_id?: string; file_id?: string } = {},
   ) => {
-    const adapter = generalAdapterFor(filename);
+    const adapter = generalAdapterFor(file);
     if (!adapter) return;
+    if (adapter.id === "kicad" && !window.confirm(
+      "Open a separate local copy in KiCad? Only open projects you trust. Save changes to the vault by uploading a new ZIP in Version history."
+    )) return;
     try {
       const handoff = await createGeneralHandoff(asset.id, adapter.id, contentRole, selection);
       window.location.href = buildGeneralHandoffProtocolUrl(handoff);
@@ -852,24 +866,22 @@ export default function AssetGrid({
   };
 
   const removeAsset = async (asset: Asset) => {
-    const confirmLabel = `Move "${asset.name || asset.filename}" to Trash? You can restore it later.`;
-    if (!confirm(confirmLabel)) {
-      return;
-    }
     setDeletingId(asset.id);
     try {
-      await deleteAsset(asset.id);
+      if (!await removeAssetFromView(asset, projectId, message => window.confirm(message))) return;
       setSelectedIds(current => selectionAfterSuccess(current, [asset.id]));
       await refresh();
-      setBulkStatus({ label: "Moved model to Trash", completed: 1, total: 1, failures: [], done: true });
+      setBulkStatus({ label: projectId ? "Removed from Project" : "Moved model to library Trash", completed: 1, total: 1, failures: [], done: true });
+      if (projectId) onMembershipChanged?.();
     } catch (err) {
-      handleApiError(err, err instanceof Error ? err.message : "Delete failed.");
+      handleApiError(err, err instanceof Error ? err.message : "Removal failed.");
     } finally {
       setDeletingId(null);
     }
   };
 
   const deleteSelected = () => {
+    if (projectId) return; // Project removal is a separate, membership-only action.
     if (selectedIds.size !== 1) {
       setBulkPanel("delete");
       setBulkStatus(null);
@@ -1155,13 +1167,13 @@ export default function AssetGrid({
                 <FolderMinus className="h-3.5 w-3.5" aria-hidden="true" /> Remove from Project
               </button>
             )}
-            {capabilities.manageContent && <button
+            {capabilities.manageContent && !projectId && <button
               type="button"
               className="inline-flex items-center gap-1.5 rounded-md border border-red-300 px-2.5 py-1.5 text-xs font-medium text-red-700 disabled:opacity-50 dark:text-red-300"
               onClick={deleteSelected}
               disabled={bulkBusy || Boolean(deletingId)}
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete…
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Move to library Trash…
             </button>}
           </div>
 
@@ -1305,6 +1317,7 @@ export default function AssetGrid({
                             onDownloadSingle={downloadAsset}
                             downloading={downloadingId === it.id}
                             onDelete={removeAsset}
+                            projectItem={Boolean(projectId)}
                             deleting={deletingId === it.id}
                             onRequestFolderMove={requestFolderMove}
                             folderName={it.folder_id ? folderNames[it.folder_id] || "Unknown folder" : "Unassigned"}
@@ -1348,6 +1361,7 @@ export default function AssetGrid({
               onDownloadSingle={downloadAsset}
               downloading={downloadingId === it.id}
               onDelete={removeAsset}
+              projectItem={Boolean(projectId)}
               deleting={deletingId === it.id}
               onRequestFolderMove={requestFolderMove}
               folderName={it.folder_id ? folderNames[it.folder_id] || "Unknown folder" : "Unassigned"}
@@ -1369,16 +1383,9 @@ export default function AssetGrid({
           ))}
         </div>
       ))}
-      {hasMore && (
-        <div className="flex justify-center pt-2">
-          <button
-            className="px-4 py-2 rounded-md border border-panel-strong text-sm disabled:opacity-60"
-            onClick={loadMore}
-            disabled={loadingMore}
-          >
-            {loadingMore ? "Loading..." : "Load more"}
-          </button>
-        </div>
+      {hasMore && !loading && (
+        <NextPage loading={loadingMore} failed={pageFailed} load={loadMore}
+          paused={Boolean(folderMove || previewItem || zipPrompt.isOpen || dropUploading)} />
       )}
       {folderMove && folderMove.scope === folderMoves && folderMove.request.isCurrent() && capabilities.manageContent && (
         <FolderMoveDialog
@@ -1441,6 +1448,7 @@ const AssetCard = React.memo(function AssetCard({
   onDownloadByTag,
   downloading,
   onDelete,
+  projectItem,
   deleting,
   onRequestFolderMove,
   folderName,
@@ -1467,6 +1475,7 @@ const AssetCard = React.memo(function AssetCard({
   onDownloadByTag: (tag: string) => void;
   downloading: boolean;
   onDelete: (asset: Asset) => void;
+  projectItem: boolean;
   deleting: boolean;
   onRequestFolderMove: (asset: Asset) => void;
   folderName: string;
@@ -1481,7 +1490,7 @@ const AssetCard = React.memo(function AssetCard({
   onOpenInEngraving: (asset: Asset) => void;
   onOpenWithAdapter: (
     asset: Asset,
-    filename: string,
+    file: Pick<Asset,"filename" | "mime">,
     contentRole: HandoffContentRole,
     selection?: { revision_id?: string; file_id?: string },
   ) => void;
@@ -1743,7 +1752,7 @@ const AssetCard = React.memo(function AssetCard({
 
   const canOpenInSlicer = slicerEnabled && (Boolean(item.prepared_print) || MODEL_EXTS.has(extOf(item.filename)));
   const canOpenInEngraving = engravingEnabled && ENGRAVING_EXTS.has(extOf(item.filename));
-  const generalAdapter = generalAdapterFor(item.filename);
+  const generalAdapter = generalAdapterFor(item);
 
   return (
     <div className="rounded-lg border border-panel overflow-hidden bg-panel-soft">
@@ -1763,6 +1772,15 @@ const AssetCard = React.memo(function AssetCard({
         )}
       </div>
       <div className="p-3 flex flex-col gap-2">
+        {kiCadLabel(item) && (
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-muted">{kiCadLabel(item)}</span>
+            <button type="button" onClick={() => onPreview(item)}
+              className="rounded-md border border-panel-strong px-2 py-1 hover:bg-panel-strong">
+              {isKiCadArchive(item) ? "View drawings" : "View details"}
+            </button>
+          </div>
+        )}
         {item.prepared_print && (
           <PreparedPrintSummary
             prepared={item.prepared_print}
@@ -1822,10 +1840,12 @@ const AssetCard = React.memo(function AssetCard({
             {generalAdapter && (
               <button
                 className="text-xs px-2 py-1 rounded-md border border-panel-strong disabled:opacity-60"
-                onClick={() => onOpenWithAdapter(item, item.filename, "primary")}
+                onClick={() => generalAdapter.id === "kicad" && item.current_revision_id
+                  ? onOpenWithAdapter(item, item, "revision_primary", { revision_id: item.current_revision_id })
+                  : onOpenWithAdapter(item, item, "primary")}
                 disabled={downloading || bulkDownloading}
               >
-                Open with {generalAdapter.label}
+                {generalAdapter.id === "kicad" ? "Open in KiCad" : "Open with " + generalAdapter.label}
               </button>
             )}
           </div>
@@ -1939,18 +1959,18 @@ const AssetCard = React.memo(function AssetCard({
                         {file.filename}
                       </a>
                       <div className="flex shrink-0 items-center gap-2">
-                        {generalAdapterFor(file.filename) && (
+                        {!isKiCadArchive(file) && generalAdapterFor(file) && (
                           <button
                             type="button"
                             className="text-[11px] text-blue-700 dark:text-blue-300"
                             onClick={() => onOpenWithAdapter(
                               item,
-                              file.filename,
+                              file,
                               "supporting",
                               { file_id: file.id },
                             )}
                           >
-                            Open with {generalAdapterFor(file.filename)?.label}
+                            Open with {generalAdapterFor(file)?.label}
                           </button>
                         )}
                         {capabilities.manageContent && <button
@@ -2043,18 +2063,18 @@ const AssetCard = React.memo(function AssetCard({
                           {revision.content_state === "ready" && (
                             <a className="underline-offset-2 hover:underline" href={fileUrl(revision.url)} download={revision.filename}>Download</a>
                           )}
-                          {revision.content_state === "ready" && generalAdapterFor(revision.filename) && (
+                          {revision.content_state === "ready" && generalAdapterFor(revision) && (
                             <button
                               type="button"
                               className="text-blue-700 dark:text-blue-300"
                               onClick={() => onOpenWithAdapter(
                                 item,
-                                revision.filename,
+                                revision,
                                 "revision_primary",
                                 { revision_id: revision.id },
                               )}
                             >
-                              Open with {generalAdapterFor(revision.filename)?.label}
+                              {isKiCadArchive(revision) ? "Open in KiCad" : "Open with " + generalAdapterFor(revision)?.label}
                             </button>
                           )}
                           {capabilities.manageContent && !revision.is_current && revision.content_state === "ready" && (
@@ -2172,7 +2192,7 @@ const AssetCard = React.memo(function AssetCard({
               onClick={() => onDelete(item)}
               disabled={deleting}
             >
-              {deleting ? "Deleting..." : "Delete"}
+              {deleting ? "Removing…" : projectItem ? "Remove from Project" : "Move to library Trash"}
             </button>
           </div>
         ) : null}
@@ -2183,6 +2203,7 @@ const AssetCard = React.memo(function AssetCard({
   previous.item === next.item
   && previous.downloading === next.downloading
   && previous.deleting === next.deleting
+  && previous.projectItem === next.projectItem
   && previous.folderName === next.folderName
   && previous.onRequestFolderMove === next.onRequestFolderMove
   && previous.selected === next.selected
@@ -2260,10 +2281,20 @@ function renderPreviewContent(
       : "w-full h-full object-contain bg-panel-strong";
   const is3d = MODEL_EXTS.has(ext);
   const isLightBurn = LIGHTBURN_EXTS.has(ext);
+  if (kiCadLabel(asset)) {
+    return <KiCadPreview key={asset.current_revision_id || asset.id} asset={asset} detail={variant === "modal"}
+      mode={previewMode} onAssetChanged={onAssetChanged} />;
+  }
 
   if (variant === "card") {
-    if (thumbUrl) {
-      return <img src={thumbUrl} alt={asset.filename} className={imgClass} />;
+    // Replace only old, worker-generated meshes as they come into view. Keep
+    // the old image visible until its replacement is usable.
+    const refreshMesh = is3d && asset.preview_source === "generated" && asset.current_revision_id
+      && onAssetChanged && previewMode !== "disabled";
+    if (thumbUrl && !refreshMesh) {
+      const generatedMesh = is3d && asset.preview_source === "generated_mesh_v2";
+      return <img src={thumbUrl} alt={asset.filename}
+        className={generatedMesh ? "w-full h-full object-contain bg-slate-50" : imgClass} />;
     }
     if (ext === "svg") {
       return <img src={assetUrl} alt={asset.filename} className={imgClass} />;
@@ -2274,9 +2305,13 @@ function renderPreviewContent(
       }
       return (
         <ModelSnapshot
+          key={asset.current_revision_id || asset.id}
           url={assetUrl}
           ext={ext}
+          assetSize={asset.size}
+          previousThumbnail={thumbUrl}
           assetId={onAssetChanged ? asset.id : undefined}
+          revisionId={asset.current_revision_id}
           theme={theme}
           mode={previewMode}
           previewStatus={asset.preview_status || "pending"}
@@ -2344,6 +2379,40 @@ function renderPreviewContent(
   return (
     <div className="flex items-center justify-center w-full h-full text-sm opacity-60">
       Preview unavailable
+    </div>
+  );
+}
+
+function NextPage({ loading, failed, load, paused }: {
+  loading: boolean; failed: boolean; load: () => void; paused: boolean;
+}) {
+  const end = useRef<HTMLDivElement>(null);
+  const automatic = typeof IntersectionObserver !== "undefined";
+  const [inRange, setInRange] = useState(false);
+  const next = useRef(load);
+  React.useLayoutEffect(() => { next.current = load; });
+  useEffect(() => {
+    if (!automatic || failed || paused || !end.current) return;
+    // Keep one observer through the append. A collapsed group that leaves the
+    // sentinel in view must not drain the whole library in a request loop.
+    let active = true;
+    const observer = new IntersectionObserver(entries => {
+      if (!active) return;
+      const visible = !!entries[entries.length - 1]?.isIntersecting;
+      setInRange(visible);
+      if (visible) next.current();
+    }, { rootMargin: "0px 0px 240px" });
+    observer.observe(end.current);
+    return () => { active = false; observer.disconnect(); };
+  }, [automatic, failed, paused]);
+  return (
+    <div ref={end} data-library-end className="flex min-h-12 items-center justify-center gap-3 text-sm">
+      <span role="status" className="text-muted">
+        {loading ? "Loading more items…" : failed ? "Couldn’t load more items." : ""}
+      </span>
+      <button type="button" disabled={loading || paused}
+        className={`rounded-md border border-panel-strong px-4 py-2 ${automatic && !failed && (!inRange || loading) ? "sr-only focus:not-sr-only" : ""}`}
+        onClick={load}>{failed ? "Retry" : "Load more"}</button>
     </div>
   );
 }

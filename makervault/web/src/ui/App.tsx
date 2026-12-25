@@ -290,6 +290,7 @@ export default function App() {
           <ProjectWorkspace
             key={`${projectId}-${nonce}`}
             projectId={projectId}
+            foldersVersion={folderVersion}
             onProjectChanged={handleProjectsChanged}
             onSelectFolder={handleSelectFolder}
             onUnauthorized={handleUnauthorized}

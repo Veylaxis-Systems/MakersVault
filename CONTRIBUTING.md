@@ -8,8 +8,8 @@ feedback, accessibility work, and focused features are welcome.
 Open an issue or discussion before introducing a new data model, migration, storage
 layout, trust boundary, public API, desktop adapter, or major UI workflow. Describe
 the user problem, migration/rollback impact, security boundary, and how completion
-can be verified. The [architecture runbook](makervault/docs/ARCHITECTURE_RUNBOOK.md)
-and [roadmap](makervault/docs/ROADMAP.md) record accepted sequencing and deferrals.
+can be verified. Check the [known limitations](makervault/docs/KNOWN_LIMITATIONS.md)
+and [development guide](makervault/docs/DEVELOPMENT.md) before proposing a change.
 
 Security reports must follow [SECURITY.md](SECURITY.md), not a public issue.
 

@@ -394,6 +394,7 @@ def scan_mount_imports(
                                 save_thumb(asset.id, dest)
                             elif dest.suffix.lower() == ".3mf":
                                 ensure_model_thumbnail(asset.id, dest)
+                            finalize_asset_record(asset.id, size, mime, digest.hexdigest())
                         else:
                             with open_safe_mount_file(root_abs, path) as (source, opened_size, opened_path):
                                 reject_declared_size(opened_size, "Mounted file", IMPORT_MAX_BYTES)
@@ -410,14 +411,10 @@ def scan_mount_imports(
                                     save_thumb(asset.id, preview_path)
                                 elif opened_path.suffix.lower() == ".3mf":
                                     ensure_model_thumbnail(asset.id, preview_path, opened_path.name)
-                            if opened_size != size:
-                                raise ValueError("Mounted source changed while it was indexed")
-                        finalize_asset_record(
-                            asset.id,
-                            size,
-                            mime,
-                            digest.hexdigest() if copy_files else content_sha256,
-                        )
+                                if opened_size != size:
+                                    raise ValueError("Mounted source changed while it was indexed")
+                                # Inspect the same open file before releasing the safe mount descriptor.
+                                finalize_asset_record(asset.id, size, mime, content_sha256, preview_path=preview_path)
                         result.imported += 1
                         existing_sources.add(source_path)
                     except Exception as exc:

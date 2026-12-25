@@ -9,6 +9,7 @@ import {
 import { entriesFromFileList, uploadEntriesToFolder } from "../lib/uploadTree";
 import { buildUploadEntriesFromZip, isZipFile, readZipEntries } from "../lib/zipUtils";
 import { useZipImportPrompt } from "./ZipImportModal";
+import { kiCadAccept } from "../lib/kiCadFormats";
 
 type Props = {
   onUploaded: () => void;
@@ -34,12 +35,13 @@ export default function UploadBar({ onUploaded, folderId, projectId, makerworldC
     folderInputRef.current.setAttribute("directory", "");
   }, []);
 
-  const uploadEntries = async (entries: ReturnType<typeof entriesFromFileList>) => {
-    if (!entries.length) return;
+  const uploadEntries = async (files: ReturnType<typeof entriesFromFileList>) => {
+    if (!files.length) return;
     setUploading(true);
     try {
-      const normalEntries = entries.filter(entry => !isZipFile(entry.file.name));
-      const zipEntries = entries.filter(entry => isZipFile(entry.file.name));
+      const { entries, bundled } = await zipPrompt.prepareUploads(files);
+      const normalEntries = entries.filter(entry => bundled || !isZipFile(entry.file.name));
+      const zipEntries = entries.filter(entry => !bundled && isZipFile(entry.file.name));
       let uploaded = 0;
       const failed: string[] = [];
       const applyResult = (result: { uploaded: number; failed: string[]; aborted?: boolean }) => {
@@ -189,7 +191,7 @@ export default function UploadBar({ onUploaded, folderId, projectId, makerworldC
         type="file"
         onChange={onPick}
         multiple
-        accept=".png,.jpg,.jpeg,.webp,.bmp,.gif,.svg,.stl,.step,.stp,.3mf,.lbrn,.lbrn2,.zip"
+        accept={".png,.jpg,.jpeg,.webp,.bmp,.gif,.svg,.stl,.step,.stp,.3mf,.lbrn,.lbrn2,.zip,.csv," + kiCadAccept}
         className="hidden"
       />
       <input

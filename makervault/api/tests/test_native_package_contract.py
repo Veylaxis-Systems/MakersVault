@@ -8,11 +8,17 @@ API_ROOT = Path(__file__).resolve().parents[1]
 
 def test_native_package_lock_is_exact_and_bounded() -> None:
     lines = (API_ROOT / "native-packages.lock").read_text().splitlines()
-    assert len(lines) == 6
+    assert len(lines) == 15
     assert all(re.fullmatch(r"[a-z0-9][a-z0-9+.-]*=[0-9][A-Za-z0-9.+:~\-]*", line) for line in lines)
     pins = dict(line.split("=", 1) for line in lines)
-    assert set(pins) == {"gzip", "libc-bin", "libc6", "libpcre2-8-0", "libsqlite3-0", "perl-base"}
+    assert set(pins) == {
+        "apt", "gzip", "libapt-pkg7.0", "libc-bin", "libc6", "libpcre2-8-0",
+        "libsqlite3-0", "libssl3t64", "libzstd1", "login.defs", "openssl",
+        "openssl-provider-legacy", "passwd", "perl-base", "zlib1g",
+    }
     assert pins["libc6"] == pins["libc-bin"]
+    assert pins["apt"] == pins["libapt-pkg7.0"]
+    assert pins["libssl3t64"] == pins["openssl"] == pins["openssl-provider-legacy"]
 
 
 def test_native_update_is_shared_and_restricted() -> None:

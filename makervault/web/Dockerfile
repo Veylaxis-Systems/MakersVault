@@ -26,14 +26,18 @@ LABEL org.opencontainers.image.title="MakersVault Web" \
   org.opencontainers.image.version="$MAKERSVAULT_VERSION" \
   org.opencontainers.image.revision="$MAKERSVAULT_REVISION" \
   org.opencontainers.image.created="$MAKERSVAULT_CREATED" \
-  org.opencontainers.image.source="https://github.com/GhostLabs-ent/MakersVault"
+  org.opencontainers.image.source="https://github.com/Veylaxis-Systems/MakersVault"
 COPY nginx.conf /etc/nginx/conf.d/default.conf.template
-COPY --from=build /app/dist /usr/share/nginx/html
 USER root
 COPY native-packages.lock /usr/local/share/makersvault/native-packages.lock
 # Apply only these signed stable-branch fixes; no broad upgrade or untrusted APKs.
+# The timestamped APK installation log is specific to this build.
 RUN test -s /usr/local/share/makersvault/native-packages.lock \
-  && xargs -r apk add --no-cache --upgrade < /usr/local/share/makersvault/native-packages.lock
+  && xargs -r apk add --no-cache --upgrade < /usr/local/share/makersvault/native-packages.lock \
+  && rm -f /var/log/apk.log
+# Install application files after APK updates: upgrading Nginx removes its old
+# package-owned index.html, even if a previous COPY replaced that file.
+COPY --from=build /app/dist /usr/share/nginx/html
 COPY 40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 RUN chmod +x /docker-entrypoint.d/40-runtime-config.sh \
   && rm -f /etc/nginx/conf.d/default.conf \

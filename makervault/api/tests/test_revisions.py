@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 from sqlmodel import Session, select
@@ -316,6 +317,82 @@ def test_delete_removes_all_managed_revision_files() -> None:
         )
         assert purged.status_code == 200
         assert all(not path.exists() for path in paths)
+
+
+def test_mesh_thumbnail_refresh_is_bound_to_the_current_revision() -> None:
+    image = BytesIO()
+    Image.new("RGB", (8, 8), (20, 80, 140)).save(image, format="PNG")
+    with TestClient(app) as client:
+        headers = _headers(client)
+        asset = _upload(client, headers, "solid.stl", b"first")
+        path = f"/asset/{asset['id']}/thumbnail-generated"
+        files = {"file": ("thumbnail.png", image.getvalue(), "image/png")}
+        data = {"renderer": "mesh-v2", "revision_id": asset["current_revision_id"]}
+        try:
+            old = client.post(path, headers=headers, files=files).json()
+            assert old["preview_source"] == "generated"
+            assert client.post(path, headers=headers, files=files, data={"renderer": "mesh-v2"}).status_code == 400
+            updated = client.post(path, headers=headers, files=files, data=data).json()
+            assert updated["preview_source"] == "generated_mesh_v2"
+            assert updated["preview_status"] == "ready"
+            assert updated["current_revision_id"] == asset["current_revision_id"]
+            assert client.get(updated["url"]).content == b"first"
+            assert client.get(updated["thumb_url"]).status_code == 200
+            assert _replace(client, headers, asset["id"], b"second").status_code == 200
+            assert client.post(path, headers=headers, files=files, data=data).status_code == 409
+            history = client.get(f"/asset/{asset['id']}/revisions").json()
+            assert not next(row for row in history if row["is_current"])["thumb_url"]
+        finally:
+            client.delete(f"/asset/{asset['id']}", headers=headers)
+
+
+@pytest.mark.parametrize("ext", ["STEP", "stp", "gbl", "drl", "gbrjob"])
+def test_step_and_fabrication_thumbnail_upgrade_and_revision_cache(ext: str) -> None:
+    from asset_service import backfill_embedded_thumbnails
+
+    image = BytesIO()
+    Image.new("RGB", (8, 8), "navy").save(image, format="PNG")
+    with TestClient(app) as client:
+        headers = _headers(client)
+        asset = _upload(client, headers, f"preview.{ext}", b"initial")
+        base = f"/asset/{asset['id']}"
+        try:
+            assert asset["preview_status"] == "pending"
+            with Session(engine) as session:
+                row = session.get(Asset, asset["id"])
+                row.preview_status = "skipped_policy"
+                row.preview_reason = "step_manual_only" if ext in {"STEP", "stp"} else "unsupported_type"
+                session.add(row)
+                session.commit()
+            listing = client.get("/assets", headers=headers).json()
+            assert next(a for a in listing if a["id"] == asset["id"])["preview_status"] == "pending"
+            files = {"file": ("preview.png", image.getvalue(), "image/png")}
+            data = {"revision_id": asset["current_revision_id"]}
+            if ext in {"STEP", "stp"}:
+                data["renderer"] = "mesh-v2"
+            else:
+                assert client.post(base + "/thumbnail-generated", headers=headers, files=files,
+                                   data={**data, "renderer": "mesh-v2"}).status_code == 400
+            saved = client.post(base + "/thumbnail-generated", headers=headers, files=files, data=data)
+            assert saved.status_code == 200 and saved.json()["thumb_url"]
+            replaced = client.post(base + "/revisions", headers=headers,
+                                   files={"file": (asset["filename"], b"changed", "application/octet-stream")})
+            assert replaced.status_code == 200
+            assert replaced.json()["asset"]["thumb_url"] is None
+            assert replaced.json()["asset"]["preview_status"] == "pending"
+            stale = client.post(base + "/preview-state", headers=headers,
+                                json={"status": "failed", "reason": "timeout", "revision_id": data["revision_id"]})
+            assert stale.status_code == 409
+            assert client.post(base + "/thumbnail-generated", headers=headers, files=files, data=data).status_code == 409
+            data["revision_id"] = replaced.json()["asset"]["current_revision_id"]
+            saved = client.post(base + "/thumbnail-generated", headers=headers, files=files, data=data)
+            assert saved.status_code == 200 and saved.json()["thumb_url"]
+            backfill_embedded_thumbnails()
+            with Session(engine) as session:
+                assert session.get(Asset, asset["id"]).preview_status == "ready"
+                assert session.get(ArtifactRevision, data["revision_id"]).preview_status == "ready"
+        finally:
+            client.delete(base, headers=headers)
 
 
 def test_replacement_preserves_historical_thumbnail_bytes() -> None:

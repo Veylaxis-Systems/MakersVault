@@ -115,7 +115,7 @@ async function main() {
   await searchFor("", 20);
   const pagination = await holdNext("assets", url => Number(url.searchParams.get("offset")) > 0);
   try {
-    await page.getByRole("button", { name: "Load more", exact: true }).click();
+    await page.locator("[data-library-end]").scrollIntoViewIfNeeded();
     await pagination.ready;
     await searchFor("race needle", 2);
     await pagination.finish();
@@ -127,7 +127,7 @@ async function main() {
   const [nextPage] = await Promise.all([
     page.waitForResponse(response => new URL(response.url()).pathname === "/api/assets" &&
       Number(new URL(response.url()).searchParams.get("offset")) > 0),
-    page.getByRole("button", { name: "Load more", exact: true }).click(),
+    page.locator("[data-library-end]").scrollIntoViewIfNeeded(),
   ]);
   assert.equal(new URL(nextPage.url()).searchParams.get("q"), null);
   await page.waitForFunction(() => document.querySelectorAll('[title="Double-click to open large preview"]').length === 32);

@@ -4,7 +4,7 @@ set -eu
 script_dir=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 app_dir=$(CDPATH= cd -- "$script_dir/.." && pwd)
 repo_dir=$(CDPATH= cd -- "$app_dir/.." && pwd)
-version="v5.1.0"
+version="v5.2.0"
 output_dir="$app_dir/release/$version"
 allow_dirty=false
 
@@ -13,7 +13,7 @@ usage() {
 Usage: ./scripts/build-release.sh [options]
 
 Options:
-  --version VERSION  Stable or numbered beta identity (default: v5.1.0)
+  --version VERSION  Stable or numbered beta identity (default: v5.2.0)
   --output-dir PATH  New empty artifact directory
   --allow-dirty      Development only; output is not release evidence
 
@@ -68,7 +68,7 @@ docker build --provenance=false $build_args -t "$web_image" "$app_dir/web"
 docker image inspect "$api_image" > "$output_dir/api-image-inspect.json"
 docker image inspect "$web_image" > "$output_dir/web-image-inspect.json"
 
-golang_image="golang:1.26.10@sha256:c141012f2b79382f9cb7438104ae0cd324cc548c1a605f393ef7402b87a1bd8b"
+golang_image="golang:1.26.12@sha256:32e4116251cf38ec753a68834050bf4c973d3fd6678ffc02a0d932d1bcd4b0f3"
 bridge_dir="$app_dir/slicer-bridge"
 uid=$(id -u)
 gid=$(id -g)

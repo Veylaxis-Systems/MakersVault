@@ -365,6 +365,7 @@ export type PreviewPolicy = {
   detail_memory_bytes: number;
   detail_timeout_seconds: number;
   automatic_step_enabled: boolean;
+  deferred_model_previews?: boolean;
 };
 
 export type ContentHashFailure = {
@@ -675,9 +676,13 @@ export async function setTags(id: string, tags: string[]) {
   return res.json();
 }
 
-export async function uploadGeneratedThumbnail(id: string, image: Blob): Promise<Asset> {
+export async function uploadGeneratedThumbnail(
+  id: string, image: Blob, revisionId?: string, renderer?: "mesh-v2",
+): Promise<Asset> {
   const body = new FormData();
   body.set("file", image, "thumbnail.png");
+  if (revisionId) body.set("revision_id", revisionId);
+  if (renderer) body.set("renderer", renderer);
   const res = await sessionFetch(`${apiBase()}/asset/${id}/thumbnail-generated`, {
     method: "POST",
     headers: authHeaders(),
@@ -707,7 +712,7 @@ export function getPreviewPolicy(): Promise<PreviewPolicy> {
 
 export async function updatePreviewState(
   id: string,
-  payload: { status: "pending" | "failed" | "skipped_policy"; reason?: string | null },
+  payload: { status: "pending" | "failed" | "skipped_policy"; reason?: string | null; revision_id?: string | null },
 ): Promise<Asset> {
   const response = await sessionFetch(`${apiBase()}/asset/${id}/preview-state`, {
     method: "POST",
@@ -1213,10 +1218,12 @@ export async function downloadProjectExport(id: string): Promise<Response> {
 
 export async function listProjectCandidates(
   id: string,
-  params: { q?: string; tags?: string[]; machine_id?: string; machine_scope?: MachineScope; limit?: number; offset?: number } = {},
+  params: { q?: string; folder_id?: string; unfiled?: boolean; tags?: string[]; machine_id?: string; machine_scope?: MachineScope; limit?: number; offset?: number; signal?: AbortSignal } = {},
 ): Promise<ListAssetsResult> {
   const qs = new URLSearchParams();
   if (params.q) qs.set("q", params.q);
+  if (params.folder_id) qs.set("folder_id", params.folder_id);
+  if (params.unfiled) qs.set("unfiled", "true");
   if (params.tags?.length) qs.set("tags", params.tags.join(","));
   if (params.machine_id) qs.set("machine_id", params.machine_id);
   if (params.machine_scope) qs.set("machine_scope", params.machine_scope);
@@ -1224,6 +1231,7 @@ export async function listProjectCandidates(
   if (typeof params.offset === "number") qs.set("offset", String(params.offset));
   const res = await sessionFetch(`${apiBase()}/project/${id}/candidates?${qs.toString()}`, {
     headers: authHeaders(),
+    signal: params.signal,
   });
   assertOk(res, "Failed to load Project candidates");
   return pageResult(res, await res.json());
@@ -1369,6 +1377,19 @@ export async function updateFolder(id: string, name: string, tags: string[], par
     body: JSON.stringify({ name, tags, parent_id }),
   });
   assertOk(res, "Update folder failed");
+  return res.json();
+}
+
+export async function moveFolder(folder: Folder, parentId: string | null): Promise<Folder> {
+  const res = await sessionFetch(`${apiBase()}/folder/${folder.id}`, {
+    method: "PATCH",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ parent_id: parentId, expected_parent_id: folder.parent_id ?? null }),
+  });
+  if ([400, 404, 409].includes(res.status)) {
+    throw new Error(await readErrorMessage(res, "Folder move failed. Check the destination and try again."));
+  }
+  assertOk(res, "Folder move failed. Please try again.");
   return res.json();
 }
 

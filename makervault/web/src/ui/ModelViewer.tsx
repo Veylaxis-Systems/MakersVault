@@ -9,7 +9,10 @@ import {
 import {
   PreviewJobError,
   PreviewQueueFullError,
+  PREVIEW_RETRY_MS,
   createPreviewJob,
+  isPreviewLimit,
+  type LimitReason,
   type PreviewGeometry,
   type PreviewJobHandle,
 } from "../lib/previewJobs";
@@ -218,9 +221,7 @@ export default function ModelViewer({
         const e = (ext || "").toLowerCase();
 
         try {
-          if (e === "step" || e === "stp") {
-            reportError("Interactive STEP preview is not available in this browser. Download the model to inspect it in your CAD or slicer application.");
-          } else {
+          {
             const rect = mount.getBoundingClientRect();
             const createdJob = await createPreviewJob({
               url,
@@ -265,7 +266,7 @@ export default function ModelViewer({
           if (err instanceof PreviewJobError) {
             if (err.reason === "cancelled") return;
             setRetryable(err.reason === "timeout" || err.reason === "invalid_geometry");
-            reportError(previewReasonLabel(err.reason).replace("automatic preview", "interactive preview"));
+            reportError(previewReasonLabel(err.reason, true));
           } else if (err instanceof PreviewQueueFullError) {
             setRetryable(true);
             reportError("Preview work is busy. Try the interactive preview again in a moment.");
@@ -388,8 +389,10 @@ export default function ModelViewer({
   );
 }
 
-type SnapshotState = "idle" | "queued" | "loading" | "failed" | "skipped";
+type SnapshotState = "idle" | "queued" | "deferred" | "loading" | "failed" | "skipped";
 type ModelSnapshotProps = ModelViewerProps & {
+  revisionId?: string | null;
+  previousThumbnail?: string | null;
   mode?: "automatic" | "on-demand";
   previewStatus: Asset["preview_status"];
   previewReason?: string | null;
@@ -398,17 +401,32 @@ type ModelSnapshotProps = ModelViewerProps & {
 
 const snapshotCache = new Map<string, string>();
 
-const previewReasonLabel = (reason?: string | null) => {
+const previewReasonLabel = (reason?: string | null, detail = false) => {
+  if (reason?.startsWith("deferred_")) {
+    const limit: Record<string, string> = {
+      file_too_large: "file size",
+      too_many_triangles: "triangle count",
+      archive_entries: "archive entry count",
+      archive_expanded: "expanded archive size",
+      memory_budget: "memory use",
+    };
+    return `This model exceeds the larger preview limit for ${limit[reason.slice(9)] || "complexity"}. The original is still available.`;
+  }
+  const mode = detail ? "interactive" : "automatic";
+  const next = detail ? "Open the original in your CAD or slicer application." : "Open model details to try the larger preview budget.";
   switch (reason) {
-    case "file_too_large": return "This model is too large for an automatic preview.";
-    case "too_many_triangles": return "This model is too complex for an automatic preview.";
-    case "archive_entries":
-    case "archive_expanded": return "This 3MF is too complex for an automatic preview.";
-    case "step_manual_only": return "STEP previews are available from model details.";
+    case "file_too_large": return `This model exceeds the ${mode} preview file-size limit. ${next}`;
+    case "too_many_triangles": return `This model exceeds the ${mode} preview triangle limit. ${next}`;
+    case "archive_entries": return `This 3MF exceeds the ${mode} preview archive-entry limit. ${next}`;
+    case "archive_expanded": return `This 3MF exceeds the ${mode} preview expanded-data limit. ${next}`;
+    case "memory_budget": return `This model exceeds the ${mode} preview memory budget. ${next}`;
+    case "step_manual_only": return "STEP conversion runs on demand. Open model details to generate an interactive preview.";
+    case "browser_unsupported": return "This browser could not start the isolated preview converter. Try another current browser or open the model in your slicer.";
     case "timeout": return "Preview generation timed out.";
     case "malformed_stl": return "MakersVault could not read this STL preview.";
     case "malformed_obj": return "MakersVault could not read this OBJ preview.";
     case "malformed_3mf": return "MakersVault could not read this 3MF preview.";
+    case "malformed_step": return "MakersVault could not convert this STEP preview within the bounded worker. Open the original in your CAD application.";
     default: return "MakersVault could not read this model preview.";
   }
 };
@@ -417,6 +435,9 @@ export function ModelSnapshot({
   url,
   ext,
   assetId,
+  assetSize,
+  revisionId,
+  previousThumbnail,
   mode = "automatic",
   previewStatus,
   previewReason,
@@ -424,42 +445,31 @@ export function ModelSnapshot({
 }: ModelSnapshotProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [snapshot, setSnapshot] = useState<string | null>(null);
-  const effectiveStatus = previewStatus === "ready" ? "pending" : previewStatus;
-  const [state, setState] = useState<SnapshotState>(
-    effectiveStatus === "failed" ? "failed" : effectiveStatus === "skipped_policy" ? "skipped" : "idle",
-  );
+  const previousLimit = previewStatus === "skipped_policy" && isPreviewLimit(previewReason)
+    ? previewReason : undefined;
+  const [state, setState] = useState<SnapshotState>("idle");
   const [reason, setReason] = useState(previewReason || null);
-  const [requested, setRequested] = useState(
-    effectiveStatus === "retry_requested" || (mode === "automatic" && effectiveStatus === "pending"),
-  );
-  const [queueAttempt, setQueueAttempt] = useState(0);
-
-  useEffect(() => {
-    const status = previewStatus === "ready" ? "pending" : previewStatus;
-    setReason(previewReason || null);
-    if (status === "failed") {
-      setState("failed");
-      setRequested(false);
-    } else if (status === "skipped_policy") {
-      setState("skipped");
-      setRequested(false);
-    }
-    else if (status === "retry_requested" || (mode === "automatic" && status === "pending")) setRequested(true);
-  }, [mode, previewStatus, previewReason]);
+  const [attempt, setAttempt] = useState(0);
+  const localRetry = !assetId && attempt > 0;
+  const terminal = !localRetry && (previewStatus === "failed" || (previewStatus === "skipped_policy" && !previousLimit));
+  const requested = mode === "automatic" || previewStatus === "retry_requested" || attempt > 0;
 
   useEffect(() => {
     let disposed = false;
     let observer: IntersectionObserver | null = null;
     let retryTimer = 0;
     let jobHandle: PreviewJobHandle<Blob> | null = null;
-    const cacheKey = assetId ? `asset:${assetId}` : url;
+    const cacheKey = `${assetId || ""}:${revisionId || ""}:${url}`;
     if (snapshotCache.has(cacheKey)) {
       setSnapshot(snapshotCache.get(cacheKey)!);
       return;
     }
+    setSnapshot(null);
+    let limit: LimitReason | undefined = previousLimit;
+    let deferred = !!limit;
     const load = async () => {
-      if (!containerRef.current) return;
-      setState("queued");
+      if (disposed || !containerRef.current) return;
+      setState(deferred ? "deferred" : "queued");
       try {
         const rect = containerRef.current.getBoundingClientRect();
         const width = Math.max(120, Math.floor(rect.width || 240));
@@ -470,32 +480,44 @@ export function ModelSnapshot({
           width,
           height,
           mode: "thumbnail",
+          byteSize: assetSize,
+          previousLimit: limit,
+          onDeferred: () => {
+            deferred = true;
+            if (!disposed) setState("deferred");
+          },
           onStart: async () => {
             if (disposed) return;
             setState("loading");
-            if (assetId) {
+            if (assetId && !previousThumbnail) {
               try {
-                onAssetChanged?.(await updatePreviewState(assetId, { status: "pending" }));
+                // Publishing "pending" into the grid would remount a previously
+                // paused job and lose its place in the second pass.
+                await updatePreviewState(assetId, { status: "pending", revision_id: revisionId });
               } catch (error) {
                 console.warn("Preview start state could not be persisted:", error);
               }
             }
           },
         });
-        if (disposed) {
-          jobHandle.cancel();
-          return;
-        }
+        if (disposed) jobHandle.cancel();
         const blob = await jobHandle.promise;
         if (disposed) return;
         const objectUrl = URL.createObjectURL(blob);
+        if (snapshotCache.size >= 128) {
+          const oldest = snapshotCache.keys().next().value;
+          if (oldest) { URL.revokeObjectURL(snapshotCache.get(oldest)!); snapshotCache.delete(oldest); }
+        }
         snapshotCache.set(cacheKey, objectUrl);
         setSnapshot(objectUrl);
         setState("idle");
         setReason(null);
         if (assetId) {
           try {
-            onAssetChanged?.(await uploadGeneratedThumbnail(assetId, blob));
+            const updated = await uploadGeneratedThumbnail(
+              assetId, blob, revisionId || undefined, revisionId ? "mesh-v2" : undefined,
+            );
+            if (!disposed) onAssetChanged?.(updated);
           } catch (err) {
             console.warn("Generated preview could not be persisted:", err);
           }
@@ -503,11 +525,18 @@ export function ModelSnapshot({
       } catch (err) {
         if (disposed) return;
         if (err instanceof PreviewQueueFullError) {
-          setState("queued");
-          retryTimer = window.setTimeout(() => setQueueAttempt(value => value + 1), 350);
+          setState(deferred ? "deferred" : "queued");
+          retryTimer = window.setTimeout(load, PREVIEW_RETRY_MS);
           return;
         }
         if (err instanceof PreviewJobError && err.reason === "cancelled") return;
+        if (err instanceof PreviewJobError && isPreviewLimit(err.reason) && !limit && !deferred) {
+          // Compressed files may reveal their complexity only during parsing.
+          // Rejoin the queue once, without keeping a worker or a buffer alive.
+          limit = err.reason;
+          void load();
+          return;
+        }
         if (!(err instanceof PreviewJobError)) {
           console.warn("Snapshot generation failed:", err);
         }
@@ -517,22 +546,24 @@ export function ModelSnapshot({
         const nextState = jobError.skipped ? "skipped" : "failed";
         setState(nextState);
         setReason(jobError.reason);
-        if (assetId) {
+        if (assetId && !previousThumbnail && jobError.reason !== previousLimit) {
           try {
             const updated = await updatePreviewState(assetId, {
               status: jobError.skipped ? "skipped_policy" : "failed",
               reason: jobError.reason,
+              revision_id: revisionId,
             });
-            onAssetChanged?.(updated);
+            if (!disposed) onAssetChanged?.(updated);
           } catch (stateError) {
             console.warn("Preview state could not be persisted:", stateError);
           }
         }
       }
     };
-    if (!requested || previewStatus === "failed" || previewStatus === "skipped_policy") {
+    setReason(previewReason || null);
+    if (!requested || terminal) {
       if (previewStatus === "failed") setState("failed");
-      else if (previewStatus === "skipped_policy") setState("skipped");
+      else if (terminal) setState("skipped");
       else setState("idle");
       return () => { disposed = true; };
     }
@@ -552,11 +583,12 @@ export function ModelSnapshot({
       window.clearTimeout(retryTimer);
       jobHandle?.cancel();
     };
-  }, [url, ext, assetId, mode, requested, queueAttempt, onAssetChanged, previewStatus]);
+  }, [url, ext, assetId, assetSize, revisionId, previousThumbnail, mode, requested, attempt,
+    onAssetChanged, previewStatus, previewReason, previousLimit, terminal]);
 
   const retry = async (event: React.MouseEvent) => {
     event.stopPropagation();
-    if (assetId) {
+    if (assetId && !previousThumbnail) {
       try {
         onAssetChanged?.(await requestPreviewRetry(assetId));
       } catch (error) {
@@ -566,26 +598,41 @@ export function ModelSnapshot({
     }
     setReason(null);
     setState("idle");
-    setRequested(true);
-    setQueueAttempt(value => value + 1);
+    setAttempt(value => value + 1);
   };
 
   return (
     <div
       ref={containerRef}
-      data-preview-state={snapshot ? "ready" : state}
+      data-preview-state={snapshot || previousThumbnail ? "ready" : state}
       className="w-full h-full bg-panel-soft flex items-center justify-center rounded-md overflow-hidden"
     >
       {snapshot ? (
-        <img src={snapshot} alt="Preview" className="w-full h-full object-cover" />
+        <img src={snapshot} alt="Preview" className="w-full h-full object-contain bg-slate-50" />
+      ) : previousThumbnail ? (
+        <>
+          <img src={previousThumbnail} alt="Preview" className="w-full h-full object-contain bg-slate-50" />
+          {(!requested || state === "failed" || state === "skipped") && (
+            <button type="button" onClick={retry}
+              className="absolute bottom-2 right-2 rounded-md border border-panel-strong bg-panel-strong px-2 py-1 text-xs">
+              {state === "failed" || state === "skipped" ? "Retry preview" : "Refresh preview"}
+            </button>
+          )}
+        </>
       ) : state === "loading" ? (
         <span className="text-xs text-muted">Generating preview...</span>
       ) : state === "queued" ? (
         <span className="text-xs text-muted">Preview queued</span>
+      ) : state === "deferred" ? (
+        <div role="status" className="px-4 text-center text-xs text-muted">
+          <div className="font-semibold text-primary">Large preview queued</div>
+          <div className="mt-1">Smaller previews will finish first.</div>
+        </div>
       ) : state === "skipped" ? (
         <div className="px-4 text-center text-xs text-muted">
-          <div className="font-semibold text-primary">Preview paused</div>
+          <div className="font-semibold text-primary">Preview limit reached</div>
           <div className="mt-1">{previewReasonLabel(reason)}</div>
+          <button type="button" className="mt-2 underline underline-offset-2" onClick={retry}>Retry preview</button>
         </div>
       ) : state === "failed" ? (
         <div className="px-4 text-center text-xs text-muted">
@@ -597,7 +644,7 @@ export function ModelSnapshot({
         <button
           type="button"
           className="rounded-md border border-panel-strong px-3 py-2 text-xs font-medium hover:bg-panel-strong"
-          onClick={event => { event.stopPropagation(); setRequested(true); }}
+          onClick={event => { event.stopPropagation(); setAttempt(value => value + 1); }}
         >
           Generate preview
         </button>

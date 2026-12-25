@@ -3,14 +3,14 @@
 **Status:** Accepted by owner on 2026-09-12; not an implemented API or schema.
 **Date:** 2026-09-12. **Application baseline:** schema 17 / bridge `d116997`.
 
-**2026-09-13 release-scope amendment:** the owner [defers only new macOS workstation
-preset discovery/import/refresh from v5.1](../evidence/gate-13/MAKE_PLATE_MACOS_DEFERRAL.md).
+**2026-09-13 release-scope amendment:** new macOS workstation
+preset discovery, import and refresh were deferred.
 Existing Mac file-open and planned browser Make Plate scope remain unchanged.
 This does not weaken this ADR's safety, consent, data-model or recovery contracts.
 
 ## Context and scope
 
-The owner approved [Make Plate](../MAKE_PLATE_RUNBOOK.md) while deferring CNC/CAM.
+The owner approved [Make Plate](../../../README.md#make-plate) while deferring CNC/CAM.
 Extend ADRs 0012/0013 without turning descriptive Machines into online devices,
 giving download grants write access, or treating preview meshes as authoritative.
 UP-1 is separate; this ADR adds no upload cap or requirement to upload images.
@@ -278,9 +278,9 @@ export/recovery counterpart ships in the same slice.
 This is more than a bridge parser: content portability and scoped consent are
 required before persistent import. It keeps an optional workflow optional, preserves
 source bytes and prevents a layout from becoming an unsupported print-safety claim.
-The [fixture inventory](../evidence/gate-13/MAKE_PLATE_FIXTURES.md) distinguishes
-reviewed public formats from installed-device evidence. The owner's reported Bambu
-`v2.8.0.6` is a separate target, not assumed to match a nearby public tag.
+The [synthetic fixtures](../../slicer-bridge/internal/printerpreset/testdata/README.md)
+describe supported input shapes. Confirm compatibility separately with each
+installed slicer version.
 
 The owner accepted MP-0 and directed continuation on 2026-09-12, approving these
 contracts and the separately verified bridge repairs.

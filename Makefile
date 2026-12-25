@@ -1,6 +1,9 @@
-.PHONY: verify verify-api verify-web verify-bridge verify-compose verify-smoke verify-containment verify-passkeys verify-release verify-harness verify-lifecycle
+.PHONY: verify verify-api verify-web verify-bridge verify-compose verify-smoke verify-containment verify-passkeys verify-release verify-harness verify-lifecycle verify-feedback
 
-verify: verify-api verify-web verify-bridge verify-compose verify-smoke verify-containment verify-passkeys verify-release verify-harness verify-lifecycle
+verify: verify-api verify-web verify-bridge verify-compose verify-smoke verify-containment verify-passkeys verify-release verify-harness verify-lifecycle verify-feedback
+
+verify-feedback:
+	sh makervault/scripts/feedback-browser-smoke.sh
 
 verify-api:
 	docker build --target test -t makersvault-api-gate0-test makervault/api
@@ -12,7 +15,7 @@ verify-web:
 verify-bridge:
 	docker run --rm \
 		-v "$(CURDIR)/makervault/slicer-bridge:/src" \
-		-w /src golang:1.26.10@sha256:c141012f2b79382f9cb7438104ae0cd324cc548c1a605f393ef7402b87a1bd8b \
+		-w /src golang:1.26.12@sha256:32e4116251cf38ec753a68834050bf4c973d3fd6678ffc02a0d932d1bcd4b0f3 \
 		sh -c 'go test ./... && go build -o /tmp/makersvault-bridge ./cmd/slicer-bridge'
 
 verify-compose:

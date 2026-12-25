@@ -1,2 +1,24 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep internal records out of git archive, including files already tracked.
+# This does not restrict access to the repository or its history.
+/makervault/docs/evidence export-ignore
+/makervault/docs/internal export-ignore
+/makervault/docs/private export-ignore
+/makervault/docs/security/GATE_*_REVALIDATION.md export-ignore
+/makervault/docs/ROADMAP.md export-ignore
+/makervault/docs/*RUNBOOK.md export-ignore
+/makervault/docs/MAKE_PLATE_*QUALIFICATION.md export-ignore
+/makervault/docs/MAKE_PLATE_*PROPOSAL.md export-ignore
+/makervault/docs/MakersVault_*.md export-ignore
+/makervault/docs/PRODUCT_STRATEGY.md export-ignore
+/makervault/docs/CONTENT_STORE_PROVIDER_EVALUATION.md export-ignore
+/makervault/docs/EXPERIMENTAL_PRINT_MONITORING.md export-ignore
+/makervault/docs/RELEASE_READINESS*.md export-ignore
+/makervault/docs/V*_SCOPE.md export-ignore
+/makervault/docs/upcoming_release_notes.md export-ignore
+/makervault/docs/SUSTAINABILITY.md export-ignore
+*.private.md export-ignore
+*.local.md export-ignore
+*.draft.md export-ignore

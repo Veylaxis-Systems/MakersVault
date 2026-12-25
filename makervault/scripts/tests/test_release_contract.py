@@ -22,17 +22,27 @@ versioning = load_script("validate-release-version")
 
 
 class ReleaseRepositoryTests(unittest.TestCase):
+    def test_release_defaults_must_agree_with_tag(self):
+        defaults = [f'version="{contract.TAG}"', f"release=${{MAKERSVAULT_RELEASE:-{contract.TAG}}}",
+                    f"--notes-file {contract.RELEASE_NOTES}"]
+        contract.verify_release_defaults(*defaults)
+        for index in range(len(defaults)):
+            stale = defaults.copy()
+            stale[index] = stale[index].replace(contract.TAG, "v0.0.0")
+            with self.subTest(index=index), self.assertRaises(RuntimeError):
+                contract.verify_release_defaults(*stale)
+
     def test_stable_and_numbered_beta_match_package_base(self):
-        for version in ('v5.1.0', 'v5.1.0-beta.1', 'v5.1.0-beta.12'):
+        for version in ('v5.2.0', 'v5.2.0-beta.1', 'v5.2.0-beta.12'):
             with self.subTest(version=version):
-                versioning.validate(version, '5.1.0')
+                versioning.validate(version, '5.2.0')
 
     def test_version_refuses_unmatched_base_and_loose_tags(self):
-        for version in ('latest','beta','5.1.0','v5.1.1','v5.1.1-beta.1','v5.1.0-beta',
-                        'v5.1.0-beta.0','v5.1.0-beta.01','v05.1.0','v5.1.0-rc.1','v5.1.0\n',
-                        'v5.1.0-beta.1;echo bad','v5.1.0-beta.1+untracked'):
+        for version in ('latest','beta','5.2.0','v5.2.1','v5.2.1-beta.1','v5.2.0-beta',
+                        'v5.2.0-beta.0','v5.2.0-beta.01','v05.2.0','v5.2.0-rc.1','v5.2.0\n',
+                        'v5.2.0-beta.1;echo bad','v5.2.0-beta.1+untracked'):
             with self.subTest(version=version), self.assertRaises(ValueError):
-                versioning.validate(version, '5.1.0')
+                versioning.validate(version, '5.2.0')
 
     def test_local_builder_validates_before_build_and_never_pushes(self):
         source = (SCRIPTS / 'build-release.sh').read_text()
@@ -41,7 +51,7 @@ class ReleaseRepositoryTests(unittest.TestCase):
         self.assertNotIn('--push', source)
 
     def setUp(self):
-        self.guard = "    if: github.repository == 'GhostLabs-ent/MakersVault'\n"
+        self.guard = "    if: github.repository == 'Veylaxis-Systems/MakersVault'\n"
         self.workflow = "jobs:\n  verify:\n    runs-on: ubuntu-latest\n  publish:\n" + self.guard + "    needs: verify\n"
 
     def test_canonical_repository_is_allowed(self):
@@ -80,10 +90,10 @@ class ReleaseRepositoryTests(unittest.TestCase):
                 contract.verify_source_label(value)
 
     def test_go_verification_release_and_scan_must_match(self):
-        image = "golang:1.26.10@sha256:" + "a" * 64
+        image = "golang:1.26.12@sha256:" + "a" * 64
         sources = {"test": image, "release": image, "audit": image}
         contract.verify_go_toolchain(sources)
-        for mismatch in ("golang:1.26.10", image.replace("1.26.10", "1.26.6"),
+        for mismatch in ("golang:1.26.12", image.replace("1.26.12", "1.26.11"),
                          image.replace("a" * 64, "b" * 64)):
             with self.subTest(mismatch=mismatch), self.assertRaises(RuntimeError):
                 contract.verify_go_toolchain({**sources, "release": mismatch})
@@ -105,7 +115,7 @@ class ReleaseRepositoryTests(unittest.TestCase):
         self.assertNotIn('*"schema version:', source)
 
     def test_metadata_accepts_canonical_image_and_refuses_old_owner(self):
-        labels = {"org.opencontainers.image.version": "v5.1.0",
+        labels = {"org.opencontainers.image.version": "v5.2.0",
                   "org.opencontainers.image.revision": "fixture-revision",
                   "org.opencontainers.image.created": "fixture-date",
                   "org.opencontainers.image.source": contract.SOURCE_URL}
@@ -114,13 +124,13 @@ class ReleaseRepositoryTests(unittest.TestCase):
             target = Path(directory) / "image.json"
             target.write_text(json.dumps([image]), encoding="utf-8")
             with patch.object(metadata, "normalized_runtime_digests", return_value=("config", "filesystem")) as inspect:
-                result = metadata.image_record(target, "v5.1.0", "fixture-revision", "fixture-date")
+                result = metadata.image_record(target, "v5.2.0", "fixture-revision", "fixture-date")
                 self.assertEqual(result["labels"]["org.opencontainers.image.source"], contract.SOURCE_URL)
                 inspect.assert_called_once()
             labels["org.opencontainers.image.source"] = "https://github.com/VincentCinque/MakersVault"
             target.write_text(json.dumps([image]), encoding="utf-8")
             with patch.object(metadata, "normalized_runtime_digests") as inspect, self.assertRaises(RuntimeError):
-                metadata.image_record(target, "v5.1.0", "fixture-revision", "fixture-date")
+                metadata.image_record(target, "v5.2.0", "fixture-revision", "fixture-date")
             inspect.assert_not_called()
 
 

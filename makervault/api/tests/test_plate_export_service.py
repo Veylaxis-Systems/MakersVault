@@ -61,8 +61,9 @@ def url(v):
     return "/plate-recipes/"+v.export_saved["id"]+"/export"
 
 
-def test_export_is_exact_ephemeral_repeatable_and_does_not_create_new_recipe_or_source(export_vault):
-    v = export_vault; before = set(os.listdir("/proc/self/fd"))
+def test_export_is_exact_ephemeral_repeatable_and_does_not_create_new_recipe_or_source(export_vault, open_descriptors):
+    v = export_vault
+    before = open_descriptors()
     artifact = generated(v)
     try:
         actual = artifact.stream.read()
@@ -72,7 +73,8 @@ def test_export_is_exact_ephemeral_repeatable_and_does_not_create_new_recipe_or_
         assert os.fstat(artifact.stream.fileno()).st_nlink == 0
     finally:
         artifact.close(); artifact.close()
-    assert set(os.listdir("/proc/self/fd")) == before
+    assert artifact.stream.closed
+    assert open_descriptors() <= before
     assert v.export_path.read_bytes() == v.export_bytes
     assert len(plate_service.list_versions(v.engine, v.export_saved["id"])) == 1
 

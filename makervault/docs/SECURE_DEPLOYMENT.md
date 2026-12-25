@@ -1,8 +1,4 @@
-# Secure Deployment and v5.1 Authentication Upgrade
-
-This guide describes the current local build through Gate 13C hardening. The frozen Gate 5
-candidate remains at `f6ff55b`; release qualification and deployment approval for
-later work are separate.
+# Secure Deployment and v5.2 Authentication Upgrade
 
 The current MakersVault build is a self-hosted shared-vault application with persistent local
 accounts, fixed Administrator/Member/Viewer roles, revocable browser sessions, and
@@ -85,12 +81,12 @@ pending authentication ceremonies, and outstanding short-lived handoff grants.
 
 ## Upgrading an existing installation
 
-Follow the tested [v5.1 upgrade procedure](UPGRADE_V5.1.md) and create a verified
+Follow the tested [v5.2 upgrade procedure](UPGRADE_V5.2.md) and create a verified
 matched database/storage archive with the
 [backup and recovery tooling](BACKUP_AND_RECOVERY.md) before changing images.
 Then inspect the existing `.env` file in the `makervault` directory.
 
-Set all of these values before starting v5.1:
+Set all of these values before starting v5.2:
 
 ```dotenv
 AUTH_USERNAME=admin
@@ -222,14 +218,13 @@ The default redirect ceiling is five and can be changed with
 `IMPORT_MAX_REDIRECTS`; `0` disables redirects. MakersVault intentionally ignores
 implicit `HTTP_PROXY`/`HTTPS_PROXY` environment settings for imports because they
 replace the validated destination with a proxy connection. Outbound proxy support
-is not part of the v5.1 trust contract. Private-network URL imports remain
+is not part of the v5.2 trust contract. Private-network URL imports remain
 unsupported; use the read-only mounted-import workflow for local files.
 
 ## Local-tool bridge trust
 
-v5.1 requires the v5.1 bridge. Older bridge binaries accept the retired
-administrator-token/arbitrary-URL protocol and are not compatible with the v5.1
-web handoff.
+Use the matching bridge for the release. Older binaries that accept administrator
+tokens and arbitrary URLs are incompatible with the current handoff protocol.
 
 On first use, the bridge opens a confirmation page served only from a random
 loopback address and displays the exact MakersVault API origin. Confirm only the
@@ -247,10 +242,9 @@ redirects or invoke the OS default file opener, and it removes partial downloads
 that exceed its default 512 MiB ceiling. Select an installed built-in application
 or define a trusted custom command in the local bridge config.
 
-Current private-build platform checks and known installer/pairing gaps are recorded
-in [Gate 13C platform qualification](evidence/gate-13/PLATFORM_OPERATOR_RESULTS.md).
-Use a matched bridge artifact; source availability and cross-compilation do not
-establish current public-binary availability or successful native installation.
+Install the [workstation bridge](../slicer-bridge/README.md) that matches the
+vault release. Check [platform limitations](KNOWN_LIMITATIONS.md#platform-scope)
+before enabling local tools.
 
 ## Login and browser sessions
 
@@ -319,7 +313,7 @@ and explicit development HTTP do not make production browser HTTP supported.
   `SameSite=Lax` cookie for cross-site fetches. Do not change cookie policy to make
   an unsupported topology work; use the same-origin gateway.
 - Direct exposure of the API or web ports to the public Internet is unsupported
-  for v5.1.
+  for v5.2.
 
 MakersVault does not obtain or renew TLS certificates. See
 [REVERSE_PROXY.md](architecture/REVERSE_PROXY.md) for routing examples and proxy

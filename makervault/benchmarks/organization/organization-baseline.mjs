@@ -303,7 +303,7 @@ async function main() {
 
   await page.evaluate(() => { window.__mvOrganizationBenchmark.phase = "load-more"; });
   const loadMoreStarted = performance.now();
-  await mainRegion.getByRole("button", { name: "Load more" }).click();
+  await mainRegion.locator("[data-library-end]").scrollIntoViewIfNeeded();
   await page.waitForFunction(count => document.querySelectorAll('[title="Double-click to open large preview"]').length > count, initialCardCount);
   const loadMoreMs = performance.now() - loadMoreStarted;
   const loadedCardCount = await cards.count();

@@ -63,16 +63,16 @@ def test_special_or_symlink_sources_never_get_opened_for_data(tmp_path, monkeypa
         if kind == "denied": path.chmod(0o600)
 
 
-def test_real_authorized_analysis_hashes_original_and_closes_all_owned_descriptors(tmp_path, monkeypatch):
+def test_real_authorized_analysis_hashes_original_and_closes_all_owned_descriptors(tmp_path, monkeypatch, open_descriptors):
     import revision_workflow
     path = tmp_path / "source.stl"; path.write_bytes(binary())
     revision = SimpleNamespace(id="revision", asset_id="asset", filename=path.name, size=path.stat().st_size,
                                sha256=hashlib.sha256(binary()).hexdigest())
     monkeypatch.setattr(revision_workflow, "resolve_revision_content_path", lambda _: path)
-    before = set(os.listdir("/proc/self/fd"))
+    before = open_descriptors()
     result = sources.analyze_revisions([revision], cancelled=threading.Event(), deadline=time.monotonic()+5)
     assert result[0]["sha256"] == revision.sha256 and result[0]["triangles"] == 2
-    assert set(os.listdir("/proc/self/fd")) == before
+    assert open_descriptors() <= before
     assert path.read_bytes() == binary()
 
 

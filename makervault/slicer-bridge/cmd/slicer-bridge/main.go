@@ -189,6 +189,9 @@ func handleProtocol(raw string, cfg Config) error {
 	if err := os.MkdirAll(downloadDir, 0755); err != nil {
 		return fmt.Errorf("create download dir: %w", err)
 	}
+	if adapter.Manifest.ID == "kicad" {
+		return openKiCadProject(request, cfg, downloadDir, adapter)
+	}
 	targetPath, err := downloadGrantedFile(request, cfg, downloadDir)
 	if err != nil {
 		return err

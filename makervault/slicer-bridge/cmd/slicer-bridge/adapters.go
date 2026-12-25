@@ -60,6 +60,14 @@ var allowedAdapterExtensions = map[string]bool{
 }
 
 var builtInAdapterCatalog = []AdapterManifest{
+	{
+		Version: adapterCatalogVersion, ID: "kicad", Label: "KiCad",
+		ContentRoles: []string{"primary", "revision_primary"}, Extensions: []string{".zip"},
+		Platforms: platformCatalog(
+			[]string{"KiCad\\10.0\\bin\\kicad.exe", "KiCad\\9.0\\bin\\kicad.exe", "KiCad\\8.0\\bin\\kicad.exe"},
+			[]string{"kicad"},
+			[]string{"/Applications/KiCad/KiCad.app/Contents/MacOS/kicad", "/Applications/KiCad.app/Contents/MacOS/kicad"}),
+	},
 	slicerManifest("orca", "OrcaSlicer", []string{"OrcaSlicer\\OrcaSlicer.exe"}, []string{"orca-slicer", "OrcaSlicer"}, []string{"/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer"}),
 	slicerManifest("bambu", "Bambu Studio", []string{"Bambu Studio\\BambuStudio.exe"}, []string{"bambu-studio", "BambuStudio"}, []string{"/Applications/BambuStudio.app/Contents/MacOS/BambuStudio"}),
 	slicerManifest("prusa", "PrusaSlicer", []string{"PrusaSlicer\\PrusaSlicer.exe"}, []string{"prusa-slicer", "PrusaSlicer"}, []string{"/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer"}),
@@ -153,7 +161,14 @@ func validateAdapterManifest(adapter AdapterManifest) error {
 	if err := validateUniqueValuesOptional("legacy tool", adapter.LegacyTools, legacyTools); err != nil {
 		return err
 	}
-	if err := validateExtensions(adapter.Extensions); err != nil {
+	// ZIPs are never general-purpose launch targets or custom adapter inputs.
+	if adapter.ID == "kicad" {
+		if len(adapter.Extensions) != 1 || adapter.Extensions[0] != ".zip" || len(adapter.LegacyTools) != 0 ||
+			stringSliceContains(adapter.ContentRoles, "prepared") || stringSliceContains(adapter.ContentRoles, "supporting") ||
+			stringSliceContains(adapter.ContentRoles, generatedPlateRole) {
+			return errors.New("KiCad requires a project archive")
+		}
+	} else if err := validateExtensions(adapter.Extensions); err != nil {
 		return err
 	}
 	if len(adapter.Platforms) == 0 {
@@ -265,6 +280,9 @@ func customAdapterManifest(id string, custom CustomAdapterConfig, platform strin
 }
 
 func customAdapterDefinition(id string, custom CustomAdapterConfig, platform string) (AdapterManifest, error) {
+	if strings.EqualFold(strings.TrimSpace(id), "kicad") {
+		return AdapterManifest{}, errors.New("KiCad archives require the built-in adapter")
+	}
 	if stringSliceContains(custom.ContentRoles, generatedPlateRole) {
 		return AdapterManifest{}, errors.New("generated plates require a built-in Bambu, Orca or Prusa adapter")
 	}
@@ -350,11 +368,7 @@ func resolveAdapter(id, tool string, cfg Config) (ResolvedAdapter, error) {
 		if !ok {
 			return ResolvedAdapter{Manifest: manifest}, nil
 		}
-		return ResolvedAdapter{
-			Manifest: manifest,
-			Command:  resolveBuiltInExecutable(platform.Executables),
-			Args:     append([]string{}, platform.Args...),
-		}, nil
+		return resolveInstalledAdapter(manifest, platform), nil
 	}
 
 	legacyConfigs := cfg.Slicers
@@ -397,8 +411,17 @@ func resolveAdapter(id, tool string, cfg Config) (ResolvedAdapter, error) {
 	if !ok {
 		return ResolvedAdapter{Manifest: manifest}, nil
 	}
-	command := resolveBuiltInExecutable(platform.Executables)
-	return ResolvedAdapter{Manifest: manifest, Command: command, Args: append([]string{}, platform.Args...)}, nil
+	return resolveInstalledAdapter(manifest, platform), nil
+}
+
+func resolveInstalledAdapter(manifest AdapterManifest, platform AdapterPlatform) ResolvedAdapter {
+	resolved := ResolvedAdapter{Manifest: manifest, Command: resolveBuiltInExecutable(platform.Executables), Args: append([]string{}, platform.Args...)}
+	if resolved.Command == "" && runtime.GOOS == "linux" {
+		if command, args := resolveFlatpakAdapter(manifest.ID); command != "" {
+			resolved.Command, resolved.Args = command, args
+		}
+	}
+	return resolved
 }
 
 func stringSliceContains(values []string, expected string) bool {

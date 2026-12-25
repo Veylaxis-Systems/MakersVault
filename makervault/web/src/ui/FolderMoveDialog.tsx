@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { canMoveToFolder, filterFolderDestinations, type FolderDestination } from "../lib/folderMove";
 
 type Props = {
+  movingFolder?: boolean;
   name: string;
   currentFolderId?: string | null;
   currentFolderName: string;
@@ -11,8 +12,8 @@ type Props = {
   onClose: () => void;
 };
 
-/** Mounted once, only while a card's explicit move action is open. */
-export default function FolderMoveDialog({ name, currentFolderId, currentFolderName, options, onConfirm, onClose }: Props) {
+/** Shared by the model card and sidebar, mounted only when requested. */
+export default function FolderMoveDialog({ movingFolder = false, name, currentFolderId, currentFolderName, options, onConfirm, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const destinations = useRef<HTMLSelectElement>(null);
@@ -76,9 +77,10 @@ export default function FolderMoveDialog({ name, currentFolderId, currentFolderN
       onClick={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}>
       <form onSubmit={submit} className="flex flex-col gap-4" aria-busy={busy}>
         <div>
-          <h2 id={titleId} className="text-lg font-semibold">Move to folder</h2>
+          <h2 id={titleId} className="text-lg font-semibold">{movingFolder ? "Move folder" : "Move to folder"}</h2>
           <p id={descriptionId} className="mt-1 break-words text-sm text-muted">
-            {name}<br />Current folder: {currentFolderName}
+            {movingFolder ? <>Move <strong>{name}</strong> and all its contents from {currentFolderName}.</> :
+              <>{name}<br />Current folder: {currentFolderName}</>}
           </p>
         </div>
         <label className="flex flex-col gap-1 text-sm">
@@ -103,7 +105,7 @@ export default function FolderMoveDialog({ name, currentFolderId, currentFolderN
         <div className="flex justify-end gap-2">
           <button type="button" className="rounded-md border border-panel-strong px-3 py-2 disabled:opacity-50" disabled={busy} onClick={onClose}>Cancel</button>
           <button ref={confirm} type="submit" className="rounded-md bg-accent px-3 py-2 font-medium disabled:opacity-50" disabled={busy || !canConfirm}>
-            {busy ? "Moving…" : "Move model"}
+            {busy ? "Moving…" : movingFolder ? "Move folder" : "Move model"}
           </button>
         </div>
       </form>

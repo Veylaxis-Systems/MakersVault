@@ -60,6 +60,68 @@ def test_nested_navigation_pagination_and_search_are_deterministic() -> None:
             client.delete(f"/folder/{root['id']}", headers=headers)
 
 
+def test_folder_move_preserves_subtree_and_current_metadata_without_scanning_storage(monkeypatch) -> None:
+    with TestClient(app) as client:
+        headers = _headers(client)
+        target = _folder(client, headers, "Veylaxis Projects")
+        source = _folder(client, headers, "m27-linker")
+        leaf = _folder(client, headers, "parts", source["id"])
+        files = [_asset(client, headers, "link.scad", folder["id"]) for folder in (source, leaf)]
+        url = f"/folder/{source['id']}"
+        try:
+            # Another user can edit the folder after a drag starts.
+            edited = client.patch(url, headers=headers, json={"name": "M27", "tags": ["FPV"]}).json()
+            with monkeypatch.context() as patch:
+                def unexpected_scan():
+                    raise AssertionError("Reparenting must not traverse model storage")
+                patch.setattr("main.reorganize_managed_assets", unexpected_scan)
+                move = {"parent_id": target["id"], "expected_parent_id": None}
+                response = client.patch(url, headers=headers, json=move)
+                assert response.status_code == 200
+                assert response.json() == {**edited, "parent_id": target["id"]}
+                assert client.patch(url, headers=headers, json=move).status_code == 409
+                listed = {row["id"]: row for row in client.get("/folders").json()}
+                assert listed[source["id"]] == response.json()
+                assert listed[leaf["id"]] == leaf
+                for item in files:
+                    current, = client.get("/assets", params={"folder_id": item["folder_id"]}).json()
+                    assert current["id"] == item["id"]
+                    assert current["current_revision_id"] == item["current_revision_id"]
+                    assert client.get(current["url"]).content == b"cube([1, 2, 3]);\n"
+                back = {"parent_id": None, "expected_parent_id": target["id"]}
+                assert client.patch(url, headers=headers, json=back).json() == edited
+        finally:
+            for item in files:
+                client.delete(f"/asset/{item['id']}", headers=headers)
+            for folder in (leaf, source, target):
+                client.delete(f"/folder/{folder['id']}", headers=headers)
+
+
+def test_folder_move_rejects_invalid_destinations_and_opposing_moves() -> None:
+    with TestClient(app) as client:
+        headers = _headers(client)
+        a = _folder(client, headers, "A")
+        b = _folder(client, headers, "B")
+        leaf = _folder(client, headers, "Leaf", a["id"])
+
+        def move(source, dest):
+            return client.patch(f"/folder/{source['id']}", headers=headers, json={
+                "parent_id": dest, "expected_parent_id": None,
+            }).status_code
+
+        try:
+            assert move(a, "missing") == move(a, a["id"]) == move(a, leaf["id"]) == 400
+            assert client.patch(f"/folder/{a['id']}", headers=headers, json={"parent_id": None}).status_code == 422
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                moves = [executor.submit(move, a, b["id"]), executor.submit(move, b, a["id"])]
+                assert sorted(result.result() for result in moves) == [200, 400]
+            parents = {row["id"]: row["parent_id"] for row in client.get("/folders").json()}
+            assert (parents[a["id"]], parents[b["id"]]) in [(None, a["id"]), (b["id"], None)]
+        finally:
+            for folder in (leaf, a, b):
+                client.delete(f"/folder/{folder['id']}", headers=headers)
+
+
 def test_move_conflict_is_409_and_preserves_the_source_asset() -> None:
     with TestClient(app) as client:
         headers = _headers(client)

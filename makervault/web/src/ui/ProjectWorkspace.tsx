@@ -1,14 +1,11 @@
 import React from "react";
-import { Download, ExternalLink, Pencil, Plus, Search, X } from "lucide-react";
+import { Download, ExternalLink, Pencil, Plus, X } from "lucide-react";
 
 import {
-  Asset,
   Project,
   UnauthorizedError,
-  addProjectItem,
   downloadProjectExport,
   getProject,
-  listProjectCandidates,
   updateProject,
 } from "../lib/api";
 import { responseDownloadFilename } from "../lib/projectLifecycle";
@@ -21,12 +18,14 @@ import {
 import AssetGrid from "./AssetGrid";
 import ProjectRelationships from "./ProjectRelationships";
 import ProjectPlates from "./ProjectPlates";
+import ProjectCandidatePicker from "./ProjectCandidatePicker";
 import TagBadge from "./TagBadge";
 import TagInput from "./TagInput";
 import { useVaultCapabilities } from "../lib/CapabilityContext";
 
 type Props = {
   projectId: string;
+  foldersVersion?: number;
   onProjectChanged: () => void;
   onUnauthorized?: () => void;
   onSelectFolder: (id: string | null) => void;
@@ -36,10 +35,9 @@ type Props = {
   theme: ResolvedTheme;
 };
 
-const CANDIDATE_PAGE_SIZE = 40;
-
 export default function ProjectWorkspace({
   projectId,
+  foldersVersion,
   onProjectChanged,
   onUnauthorized,
   onSelectFolder,
@@ -62,12 +60,6 @@ export default function ProjectWorkspace({
     tags: [] as string[],
   });
   const [showCandidates, setShowCandidates] = React.useState(false);
-  const [candidateQuery, setCandidateQuery] = React.useState("");
-  const [candidates, setCandidates] = React.useState<Asset[]>([]);
-  const [candidateOffset, setCandidateOffset] = React.useState(0);
-  const [candidateHasMore, setCandidateHasMore] = React.useState(false);
-  const [candidateLoading, setCandidateLoading] = React.useState(false);
-  const [addingId, setAddingId] = React.useState<string | null>(null);
   const [membershipVersion, setMembershipVersion] = React.useState(0);
   const [exporting, setExporting] = React.useState(false);
 
@@ -132,49 +124,6 @@ export default function ProjectWorkspace({
     }
   };
 
-  const loadCandidates = async (reset: boolean, query = candidateQuery) => {
-    if (candidateLoading) return;
-    setCandidateLoading(true);
-    const offset = reset ? 0 : candidateOffset;
-    try {
-      const result = await listProjectCandidates(projectId, {
-        q: query.trim() || undefined,
-        limit: CANDIDATE_PAGE_SIZE,
-        offset,
-      });
-      setCandidates(current => reset ? result.items : [...current, ...result.items]);
-      setCandidateOffset(result.nextOffset ?? offset + result.items.length);
-      setCandidateHasMore(result.hasMore);
-    } catch (error) {
-      handleError(error, "Unable to load available artifacts");
-    } finally {
-      setCandidateLoading(false);
-    }
-  };
-
-  const openCandidates = () => {
-    setShowCandidates(true);
-    setCandidateQuery("");
-    setCandidates([]);
-    setCandidateOffset(0);
-    setCandidateHasMore(false);
-    queueMicrotask(() => void loadCandidates(true, ""));
-  };
-
-  const addCandidate = async (asset: Asset) => {
-    setAddingId(asset.id);
-    try {
-      await addProjectItem(projectId, asset.id);
-      setCandidates(current => current.filter(item => item.id !== asset.id));
-      setMembershipVersion(value => value + 1);
-      await refreshProject();
-    } catch (error) {
-      handleError(error, "Unable to add Project item");
-    } finally {
-      setAddingId(null);
-    }
-  };
-
   const membershipChanged = () => {
     setMembershipVersion(value => value + 1);
     void refreshProject();
@@ -231,7 +180,7 @@ export default function ProjectWorkspace({
             {capabilities.manageContent && <button
               type="button"
               className="inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-medium"
-              onClick={openCandidates}
+              onClick={() => setShowCandidates(true)}
             >
               <Plus className="h-4 w-4" /> Add existing items
             </button>}
@@ -283,6 +232,7 @@ export default function ProjectWorkspace({
         key={`${projectId}-${membershipVersion}`}
         projectId={projectId}
         projectName={project.name}
+        foldersVersion={foldersVersion}
         onMembershipChanged={membershipChanged}
         onSelectFolder={onSelectFolder}
         onUnauthorized={onUnauthorized}
@@ -293,28 +243,8 @@ export default function ProjectWorkspace({
       />
 
       {capabilities.manageContent && showCandidates && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Add existing Project items">
-          <section className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-panel-strong bg-panel shadow-xl">
-            <header className="flex items-center justify-between gap-3 border-b border-panel p-4">
-              <div><h2 className="font-semibold">Add existing Project items</h2><p className="text-xs text-muted">Artifacts stay in their current folders and keep one shared history.</p></div>
-              <button type="button" className="grid h-9 w-9 place-items-center rounded-md border border-panel-strong" onClick={() => setShowCandidates(false)} aria-label="Close"><X className="h-4 w-4" /></button>
-            </header>
-            <div className="flex gap-2 border-b border-panel p-4">
-              <label className="flex flex-1 items-center gap-2 rounded-md border border-panel-strong bg-panel-soft px-3"><Search className="h-4 w-4" /><input className="min-w-0 flex-1 bg-transparent py-2 outline-none" value={candidateQuery} onChange={event => setCandidateQuery(event.target.value)} onKeyDown={event => { if (event.key === "Enter") void loadCandidates(true); }} placeholder="Search the library" /></label>
-              <button type="button" className="rounded-md border border-panel-strong px-3 py-2 text-sm" onClick={() => void loadCandidates(true)} disabled={candidateLoading}>Search</button>
-            </div>
-            <div className="flex-1 overflow-auto p-4">
-              {candidates.length ? <div className="space-y-2">{candidates.map(asset => (
-                <div key={asset.id} className="flex items-center justify-between gap-3 rounded-lg border border-panel p-3">
-                  <div className="min-w-0"><p className="truncate font-medium">{asset.name}</p><p className="truncate text-xs text-muted">{asset.filename}</p></div>
-                  <button type="button" className="rounded-md bg-accent px-3 py-2 text-sm font-medium disabled:opacity-50" disabled={addingId === asset.id} onClick={() => void addCandidate(asset)}>{addingId === asset.id ? "Adding…" : "Add"}</button>
-                </div>
-              ))}</div> : !candidateLoading && <p className="py-8 text-center text-sm text-muted">No available artifacts match this search.</p>}
-              {candidateHasMore && <div className="mt-4 text-center"><button type="button" className="rounded-md border border-panel-strong px-3 py-2 text-sm" disabled={candidateLoading} onClick={() => void loadCandidates(false)}>{candidateLoading ? "Loading…" : "Load more"}</button></div>}
-              {candidateLoading && !candidates.length && <p className="py-8 text-center text-sm text-muted">Loading available artifacts…</p>}
-            </div>
-          </section>
-        </div>
+        <ProjectCandidatePicker key={projectId} projectId={projectId} onAdded={membershipChanged}
+          onClose={() => setShowCandidates(false)} onUnauthorized={onUnauthorized} />
       )}
     </div>
   );

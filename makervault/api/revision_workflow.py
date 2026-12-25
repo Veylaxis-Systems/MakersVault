@@ -20,6 +20,7 @@ from config import FILE_MAX_BYTES, PREVIEW_POLICY_VERSION
 from content_store import InvalidStoreKey
 from db import LOCAL_CONTENT_STORE, engine
 from file_utils import mime_from_content_type, sanitize_filename
+from kicad import classify_project
 from models import ArtifactRevision, Asset, AssetFile, MachineProfile
 from prepared_print import inspect_prepared_print
 from preview_policy import automatic_preview_disposition
@@ -202,8 +203,9 @@ def _finalize_staged_revision(
             thumb_relative = _create_revision_thumbnail(revision_id, final, filename, mime)
             created_thumb = managed_thumbnail_path(thumb_relative) if thumb_relative else None
 
+        mime = classify_project(filename, mime, final)
         preview_status, preview_reason = automatic_preview_disposition(
-            filename, size, bool(thumb_relative)
+            filename, size, bool(thumb_relative), mime
         )
         prepared_metadata = prepared_metadata_json
         if prepared_metadata is None and filename.lower().endswith(".3mf"):

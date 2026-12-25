@@ -203,7 +203,7 @@ func (c *Client) exchange(ctx context.Context, method, operation string, body []
 		req.Header.Set("X-MakersVault-Verifier", c.verifier)
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "MakersVault-Bridge/5.1")
+	req.Header.Set("User-Agent", "MakersVault-Bridge/5.2")
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}

@@ -17,6 +17,7 @@ from config import ARCHIVE_METADATA_MAX_BYTES, FILE_MAX_BYTES, IMAGE_MAX_PIXELS,
 from content_store import InvalidStoreKey
 from db import LOCAL_CONTENT_STORE, THUMBS, engine
 from file_utils import build_import_filename, mime_from_content_type, sanitize_filename
+from kicad import classify_project
 from models import Asset, Folder
 from prepared_print import inspect_prepared_print
 from preview_policy import apply_automatic_preview_disposition
@@ -418,12 +419,23 @@ def inspect_asset_prepared_print(asset: Asset, src: Optional[Path] = None) -> Op
     return inspect_prepared_print(candidate, asset.filename) if candidate.exists() else None
 
 
+def asset_thumbnail_path(asset: Asset) -> Optional[Path]:
+    try:
+        if asset.current_thumb_path and asset.current_thumb_path != f"thumbs/{asset.id}.jpg":
+            path = managed_thumbnail_path(asset.current_thumb_path)
+        else:
+            path = THUMBS / f"{asset.id}.jpg"
+    except HTTPException:
+        return None
+    return path if path.is_file() else None
+
+
 def backfill_embedded_thumbnails() -> None:
     with Session(engine) as session:
         assets = list(session.exec(select(Asset).where(Asset.deleted_at == None)))  # noqa: E711
     for asset in assets:
-        thumb = THUMBS / f"{asset.id}.jpg"
-        if not thumb.exists() and (asset.filename or "").lower().endswith(".3mf"):
+        legacy = not asset.current_thumb_path or asset.current_thumb_path == f"thumbs/{asset.id}.jpg"
+        if legacy and (asset.filename or "").lower().endswith(".3mf") and not asset_thumbnail_path(asset):
             src = managed_asset_path(asset)
             if not src.exists() and asset.source_path:
                 src = Path(asset.source_path)
@@ -431,7 +443,7 @@ def backfill_embedded_thumbnails() -> None:
         with Session(engine) as session:
             current = session.get(Asset, asset.id)
             if current and not current.deleted_at:
-                has_thumbnail = thumb.exists()
+                has_thumbnail = asset_thumbnail_path(current) is not None
                 # Cached previews are durable state, not a reason to rewrite
                 # every Asset/Revision on each restart. Those needless commits
                 # can starve authentication on SQLite-backed, slow storage.
@@ -490,6 +502,8 @@ def finalize_asset_record(
     size: int,
     mime: Optional[str] = None,
     content_sha256: Optional[str] = None,
+    *,
+    preview_path: Optional[Path] = None,
 ) -> Optional[Asset]:
     with Session(engine) as s:
         db_a = s.get(Asset, asset_id)
@@ -498,6 +512,7 @@ def finalize_asset_record(
         db_a.size = size
         if mime:
             db_a.mime = mime
+        db_a.mime = classify_project(db_a.filename, db_a.mime, preview_path or managed_asset_path(db_a))
         prepared = inspect_asset_prepared_print(db_a)
         if prepared:
             db_a.prepared_metadata_json = json.dumps(prepared)

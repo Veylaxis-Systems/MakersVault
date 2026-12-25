@@ -4,7 +4,7 @@
 
 | Version | Security updates |
 |---|---|
-| v5.1.x | Supported after v5.1.0 is published |
+| v5.2.x | Supported |
 | Historical beta / `v5` | Upgrade to the current supported release |
 
 The `main` branch and release-candidate commits are development state, not a
@@ -18,7 +18,7 @@ that includes private deployment data.
 
 Use GitHub's **Report a vulnerability** form in this repository's Security tab:
 
-https://github.com/GhostLabs-ent/MakersVault/security/advisories/new
+https://github.com/Veylaxis-Systems/MakersVault/security/advisories/new
 
 Include the affected version or source revision, deployment topology, reproduction
 steps, impact, and any safe proof-of-concept details. Remove passwords, tokens,
@@ -33,8 +33,9 @@ No fixed response-time or bounty program is currently promised.
 ## Supported deployment boundary
 
 - Use the versioned API, web, and bridge artifacts from the same release.
-- Configure unique production credentials and an HTTPS reverse proxy or private VPN
-  for remote access. Direct public exposure of application ports is unsupported.
+- Configure unique production credentials and an HTTPS reverse proxy. HTTPS remains
+  required over a private LAN or VPN. Direct public exposure of application ports
+  is unsupported.
 - Verify release checksums/attestations and follow the documented matched backup and
   upgrade procedure before changing versions.
 - Mounted libraries are read-only inputs; external no-copy bytes remain outside the

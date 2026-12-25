@@ -197,6 +197,7 @@ ROUTE_AUTHORIZATION: Mapping[tuple[str, str], RouteRule] = MappingProxyType(
         ("GET", "/file/{asset_id}/{name}"): _session(Permission.CONTENT_DOWNLOAD),
         ("GET", "/asset/{asset_id}/files/{file_id}"): _session(Permission.CONTENT_DOWNLOAD),
         ("GET", "/asset/{asset_id}/revisions/{revision_id}/file"): _session(Permission.CONTENT_DOWNLOAD),
+        ("GET", "/asset/{asset_id}/revisions/{revision_id}/kicad"): _session(Permission.CONTENT_DOWNLOAD),
         ("GET", "/asset/{asset_id}/revisions/{revision_id}/thumbnail"): _session(Permission.CONTENT_DOWNLOAD),
         ("GET", "/thumb/{asset_id}.jpg"): _session(Permission.CONTENT_DOWNLOAD),
 

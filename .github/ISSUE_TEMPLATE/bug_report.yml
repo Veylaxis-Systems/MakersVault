@@ -10,7 +10,7 @@ body:
     id: version
     attributes:
       label: MakersVault version and image tags
-      placeholder: v5.1.0 API, web, and bridge
+      placeholder: v5.2.0 API, web, and bridge
     validations:
       required: true
   - type: dropdown

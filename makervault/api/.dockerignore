@@ -1,12 +1,13 @@
-__pycache__
-*.py[cod]
-.pytest_cache
-.coverage
-htmlcov
-.env
-*.db
-*.db-shm
-*.db-wal
-*.sqlite
-*.sqlite3
-storage
+# The native package test reads the Dockerfile to check the shared base stage.
+**
+!Dockerfile
+!*.py
+!docker-entrypoint.sh
+!native-packages.lock
+!requirements*.txt
+!requirements*.lock
+!pytest.ini
+!tests/*.py
+!tests/fixtures/preset-bambu-v1.json
+!tests/fixtures/preset-orca-v1.json
+!tests/fixtures/preset-prusa-v1.json

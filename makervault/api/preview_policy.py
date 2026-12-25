@@ -12,6 +12,7 @@ from config import (
     PREVIEW_AUTO_MEMORY_BYTES,
     PREVIEW_AUTO_QUEUE,
     PREVIEW_AUTO_TIMEOUT_SECONDS,
+    PREVIEW_DEFERRED_MODELS,
     PREVIEW_DETAIL_3MF_ENTRIES,
     PREVIEW_DETAIL_3MF_EXPANDED_BYTES,
     PREVIEW_DETAIL_MAX_BYTES,
@@ -21,27 +22,35 @@ from config import (
     PREVIEW_POLICY_VERSION,
 )
 from models import Asset
+from kicad import DRAWINGS, PROJECT_MIME
 
 
 PREVIEW_MODEL_EXTENSIONS = {".stl", ".obj", ".3mf", ".step", ".stp"}
-PREVIEW_AUTOMATIC_EXTENSIONS = {".stl", ".obj", ".3mf", ".lbrn", ".lbrn2"}
+FABRICATION_EXTENSIONS = {
+    ".gbr", ".ger", ".gerber", ".gbrjob", ".drl", ".xln", ".exc",
+    ".gtl", ".gbl", ".gts", ".gbs", ".gtp", ".gbp", ".gto", ".gbo", ".gko", ".gml",
+    *(f".gm{i}" for i in range(1, 10)),
+    *(f".g{i}" for i in range(1, 33)),
+}
+PREVIEW_AUTOMATIC_EXTENSIONS = PREVIEW_MODEL_EXTENSIONS | FABRICATION_EXTENSIONS | set(DRAWINGS) | {
+    ".lbrn", ".lbrn2", ".kicad_mod", ".kicad_sym", ".kicad_pro", ".kicad_prl",
+}
 PREVIEW_STATES = {"pending", "ready", "failed", "skipped_policy", "retry_requested"}
+MODEL_LIMIT_REASONS = {"file_too_large", "too_many_triangles", "archive_entries", "archive_expanded", "memory_budget"}
 PREVIEW_REASON_CODES = {
-    "archive_entries",
-    "archive_expanded",
+    *MODEL_LIMIT_REASONS,
+    # A completed second pass must not start again whenever the grid remounts.
+    *(f"deferred_{reason}" for reason in MODEL_LIMIT_REASONS),
     "browser_unsupported",
     "cancelled",
-    "file_too_large",
     "invalid_geometry",
     "malformed_3mf",
     "malformed_lightburn",
     "malformed_obj",
     "malformed_step",
     "malformed_stl",
-    "memory_budget",
     "step_manual_only",
     "timeout",
-    "too_many_triangles",
     "unsupported_type",
 }
 
@@ -50,12 +59,13 @@ def preview_timestamp() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def automatic_preview_disposition(filename: str, size: int, has_thumbnail: bool = False) -> tuple[str, Optional[str]]:
+def automatic_preview_disposition(filename: str, size: int, has_thumbnail: bool = False, mime: str = "") -> tuple[str, Optional[str]]:
     if has_thumbnail:
         return "ready", None
     extension = Path(filename or "").suffix.lower()
-    if extension in {".step", ".stp"}:
-        return "skipped_policy", "step_manual_only"
+    if extension == ".zip" and mime == PROJECT_MIME:
+        # The browser requests only one drawing, not the surrounding archive.
+        return "pending", None
     if extension not in PREVIEW_AUTOMATIC_EXTENSIONS:
         return "skipped_policy", "unsupported_type"
     if max(0, size) > PREVIEW_AUTO_MAX_BYTES:
@@ -63,8 +73,18 @@ def automatic_preview_disposition(filename: str, size: int, has_thumbnail: bool 
     return "pending", None
 
 
+def card_preview_state(asset: Asset, has_thumbnail: bool) -> tuple[str, Optional[str]]:
+    if has_thumbnail:
+        return "ready", None
+    # Older libraries can have the same policy version pinned in Compose.
+    # Reconsider format-only skips on read, without mass writes during startup.
+    if asset.preview_status == "skipped_policy" and asset.preview_reason in {"step_manual_only", "unsupported_type"}:
+        return automatic_preview_disposition(asset.filename, asset.size, mime=asset.mime)
+    return asset.preview_status, asset.preview_reason
+
+
 def apply_automatic_preview_disposition(asset: Asset, has_thumbnail: bool = False) -> None:
-    state, reason = automatic_preview_disposition(asset.filename, asset.size, has_thumbnail)
+    state, reason = automatic_preview_disposition(asset.filename, asset.size, has_thumbnail, asset.mime)
     asset.preview_status = state
     asset.preview_reason = reason
     asset.preview_policy_version = PREVIEW_POLICY_VERSION
@@ -92,6 +112,7 @@ def preview_policy_payload() -> dict[str, int | bool]:
         "version": PREVIEW_POLICY_VERSION,
         "active_jobs": 1,
         "queue_limit": PREVIEW_AUTO_QUEUE,
+        "deferred_model_previews": PREVIEW_DEFERRED_MODELS,
         "automatic_max_bytes": PREVIEW_AUTO_MAX_BYTES,
         "automatic_max_triangles": PREVIEW_AUTO_MAX_TRIANGLES,
         "automatic_3mf_expanded_bytes": PREVIEW_AUTO_3MF_EXPANDED_BYTES,
@@ -104,5 +125,5 @@ def preview_policy_payload() -> dict[str, int | bool]:
         "detail_3mf_entries": PREVIEW_DETAIL_3MF_ENTRIES,
         "detail_memory_bytes": PREVIEW_DETAIL_MEMORY_BYTES,
         "detail_timeout_seconds": PREVIEW_DETAIL_TIMEOUT_SECONDS,
-        "automatic_step_enabled": False,
+        "automatic_step_enabled": True,
     }

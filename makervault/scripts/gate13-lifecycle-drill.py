@@ -124,18 +124,16 @@ def portable_members(archive):
 
 def expected_started_fixture_members(before):
     expected = dict(before)
-    # Import deliberately omits operational preview timestamps. On startup,
-    # backfill_embedded_thumbnails re-evaluates the legacy 3MF fixture with no
-    # thumbnail/timestamp. Assert exactly that derived-state transition; do not
-    # ignore arbitrary preview, metadata, graph, or payload differences.
+    # Converter policy 2 already reconciles this legacy 3MF during upgrade.
+    # Portable import omits timestamps, but reconsideration must preserve the
+    # same derived disposition and every other field.
     for catalog, owner_key in (("artifacts", "id"), ("revisions", "asset_id")):
         name = f"mvault/catalogs/{catalog}.jsonl"
         rows = json.loads(before[name])
         matches = [row for row in rows if row[owner_key] == "asset-prepared"]
         assert len(matches) == 1
-        assert matches[0]["preview"] == {"policy_version": 1, "reason": "embedded_complexity",
-                                          "source": "embedded_thumbnail", "status": "skipped_policy"}
-        matches[0]["preview"].update(status="pending", reason=None)
+        assert matches[0]["preview"] == {"policy_version": 2, "reason": None,
+                                          "source": "embedded_thumbnail", "status": "pending"}
         expected[name] = json.dumps(rows, sort_keys=True)
     return expected
 

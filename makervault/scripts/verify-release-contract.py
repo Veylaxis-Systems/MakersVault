@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when v5.1 release identity or publication safety drifts."""
+"""Fail when v5.2 release identity or publication safety drifts."""
 
 from __future__ import annotations
 
@@ -11,9 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "makervault"
-VERSION = "5.1.0"
+VERSION = "5.2.0"
 TAG = f"v{VERSION}"
-REPOSITORY = "GhostLabs-ent/MakersVault"
+RELEASE_NOTES = f"makervault/docs/RELEASE_NOTES_{TAG}.md"
+REPOSITORY = "Veylaxis-Systems/MakersVault"
 SOURCE_URL = f"https://github.com/{REPOSITORY}"
 
 
@@ -50,10 +51,18 @@ def verify_go_toolchain(sources: dict[str, str]) -> None:
     """Tests, shipped binaries and vulnerability scanning must use the same Go."""
     images = []
     for name, content in sources.items():
-        matches = re.findall(r"golang:1\.26\.10@sha256:[0-9a-f]{64}(?![0-9a-f])", content)
+        matches = re.findall(r"golang:1\.26\.12@sha256:[0-9a-f]{64}(?![0-9a-f])", content)
         require(len(matches) == 1, f"Missing pinned Go security toolchain: {name}")
         images.extend(matches)
     require(len(set(images)) == 1, "Go verification, release and audit image digests differ")
+
+
+def verify_release_defaults(builder: str, backup: str, workflow: str) -> None:
+    require(f'version="{TAG}"' in builder.splitlines(), "Local release version drifted")
+    require(f"release=${{MAKERSVAULT_RELEASE:-{TAG}}}" in backup.splitlines(),
+            "Backup release version drifted")
+    require(re.findall(r"--notes-file\s+(\S+)", workflow) == [RELEASE_NOTES],
+            "Publication must use the matching release notes")
 
 
 def main() -> int:
@@ -92,13 +101,14 @@ def main() -> int:
 
     workflow = read(ROOT / ".github/workflows/release.yml")
     verify_publication_repository(workflow)
+    verify_release_defaults(read(APP / "scripts/build-release.sh"), read(APP / "scripts/backup.sh"), workflow)
     verify_go_toolchain({name: read(ROOT / name) for name in (
         "Makefile", "makervault/scripts/build-release.sh", "makervault/scripts/gate13-advisory-audit.py")})
     require(f'"org.opencontainers.image.source": "{SOURCE_URL}"' in
             read(APP / "scripts/release-metadata.py"), "Release metadata source identity drifted")
     # Only current-facing entry points; never rewrite dated evidence or owner notes.
     for relative in ("README.md", "SECURITY.md", "CHANGELOG.md", ".github/ISSUE_TEMPLATE/config.yml",
-                     "makervault/web/src/ui/Settings.tsx", "makervault/docs/RELEASE_NOTES_v5.1.0.md"):
+                     "makervault/web/src/ui/Settings.tsx", RELEASE_NOTES):
         content = read(ROOT / relative)
         require(REPOSITORY in content and "VincentCinque/MakersVault" not in content,
                 f"Current repository links drifted: {relative}")
@@ -116,9 +126,9 @@ def main() -> int:
         ROOT / "SECURITY.md",
         ROOT / "CONTRIBUTING.md",
         APP / "docs/BACKUP_AND_RECOVERY.md",
-        APP / "docs/UPGRADE_V5.1.md",
+        APP / f"docs/UPGRADE_V{VERSION.rsplit('.', 1)[0]}.md",
         APP / "docs/KNOWN_LIMITATIONS.md",
-        APP / "docs/RELEASE_NOTES_v5.1.0.md",
+        ROOT / RELEASE_NOTES,
         ROOT / ".github/ISSUE_TEMPLATE/bug_report.yml",
         ROOT / ".github/ISSUE_TEMPLATE/feature_request.yml",
         ROOT / ".github/ISSUE_TEMPLATE/config.yml",

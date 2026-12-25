@@ -29,7 +29,7 @@ export async function checkSidebarMenus({ page, session, check, acceptNextFolder
   await trigger('Menu parent A').press('Enter');
   await actions('Menu parent A').waitFor();
   assert.deepEqual(await actions('Menu parent A').getByRole('button').allTextContents(),
-    [' Subfolder', ' Rename & edit', ' Download ZIP', ' Delete']);
+    [' Subfolder', ' Move folder…', ' Rename & edit', ' Download ZIP', ' Delete']);
   await trigger('Menu parent A').press('Tab');
   assert.equal(await actions('Menu parent A').getByRole('button', { name: 'Subfolder', exact: true })
     .evaluate(element => element === document.activeElement), true);

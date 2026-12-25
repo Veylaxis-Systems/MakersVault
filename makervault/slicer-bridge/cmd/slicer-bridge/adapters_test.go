@@ -16,7 +16,7 @@ func TestBuiltInAdapterCatalogIsVersionedAndQualified(t *testing.T) {
 	required := []string{
 		"orca", "bambu", "prusa", "superslicer", "cura", "ideamaker",
 		"simplify3d", "kisslicer", "repetier", "chitubox", "lychee",
-		"photon", "creality", "lightburn", "ezcad", "freecad", "inkscape",
+		"photon", "creality", "lightburn", "ezcad", "freecad", "inkscape", "kicad",
 	}
 	for _, id := range required {
 		adapter, ok := builtInAdapter(id)

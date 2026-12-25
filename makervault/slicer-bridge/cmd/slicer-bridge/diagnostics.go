@@ -93,7 +93,7 @@ func writeAdapterList(writer io.Writer, cfg Config) error {
 		status := "unsupported-platform"
 		if platform, ok := adapter.Platforms[runtime.GOOS]; ok {
 			status = "unavailable"
-			if resolveBuiltInExecutable(platform.Executables) != "" {
+			if resolveInstalledAdapter(adapter, platform).Command != "" {
 				status = "installed"
 			}
 		}

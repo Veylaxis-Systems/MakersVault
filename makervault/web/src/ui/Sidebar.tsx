@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Download,
   Folder as FolderIcon,
+  FolderInput,
   FolderOpen,
   FolderPlus,
   Layers3,
@@ -24,12 +25,14 @@ import {
   downloadFolderZip,
   listFolders,
   listProjects,
+  moveFolder,
   updateFolder,
 } from "../lib/api";
 import { entriesFromDataTransfer, uploadEntriesToFolder } from "../lib/uploadTree";
 import { buildUploadEntriesFromZip, isZipFile, readZipEntries } from "../lib/zipUtils";
 import TagInput from "./TagInput";
 import FolderActionMenu from "./FolderActionMenu";
+import FolderMoveDialog from "./FolderMoveDialog";
 import { useZipImportPrompt } from "./ZipImportModal";
 import { useVaultCapabilities } from "../lib/CapabilityContext";
 import type { VaultRole } from "../lib/capabilities";
@@ -53,6 +56,7 @@ type Props = {
 };
 
 const DROP_ALL_ID = "__all";
+const FOLDER_DRAG_TYPE = "application/x-makersvault-folder";
 
 export default function Sidebar({
   selectedId,
@@ -84,6 +88,13 @@ export default function Sidebar({
   const [editParent, setEditParent] = useState<string | null>(null);
   const [dropTargetId, setDropTargetId] = useState<string | null>(null);
   const [dropUploading, setDropUploading] = useState(false);
+  const [dragging, setDragging] = useState<Folder | null>(null);
+  const navigation = React.useRef<HTMLElement>(null);
+  const [scrollDirection, setScrollDirection] = useState(0);
+  const [moveSource, setMoveSource] = useState<Folder | null>(null);
+  const [moved, setMoved] = useState<Folder | null>(null);
+  const folderRequest = React.useRef(0);
+  const movedLabel = React.useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);
   const [projectQuery, setProjectQuery] = useState("");
@@ -93,6 +104,7 @@ export default function Sidebar({
   const [creatingProject, setCreatingProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState("");
   const zipPrompt = useZipImportPrompt();
+  const canMove = capabilities.manageContent && !busy && !dropUploading && !editing && !creating;
 
   const uploadWithZipPrompt = async (entries: Awaited<ReturnType<typeof entriesFromDataTransfer>>, folderId: string | null) => {
     try {
@@ -167,7 +179,22 @@ export default function Sidebar({
     return types.includes("Files");
   };
 
+  const endDrag = () => {
+    setScrollDirection(0);
+    setDragging(null);
+    setDropTargetId(null);
+  };
+
   const handleDragOverTarget = (targetId: string) => (e: React.DragEvent<HTMLElement>) => {
+    if (dragging) {
+      e.stopPropagation();
+      const parent = targetId === DROP_ALL_ID ? null : targetId;
+      const valid = canMove && canPlaceFolder(dragging, parent);
+      if (valid) e.preventDefault();
+      e.dataTransfer.dropEffect = valid ? "move" : "none";
+      setDropTargetId(valid ? targetId : null);
+      return;
+    }
     if (!isFileDrag(e)) return;
     e.preventDefault();
     e.stopPropagation();
@@ -177,9 +204,24 @@ export default function Sidebar({
     e.dataTransfer.dropEffect = "copy";
   };
 
-  const handleDropFiles = (folderId: string | null) => async (
+  const handleDrop = (folderId: string | null) => async (
     e: React.DragEvent<HTMLElement>
   ) => {
+    if (dragging) {
+      e.preventDefault();
+      e.stopPropagation();
+      endDrag();
+      if (canMove && e.dataTransfer.getData(FOLDER_DRAG_TYPE) === dragging.id && canPlaceFolder(dragging, folderId)) {
+        try {
+          await reparent(dragging, folderId);
+        } catch (err) {
+          if (!(err instanceof UnauthorizedError)) {
+            handleError(err, err instanceof Error ? err.message : "Folder move failed. Please try again.");
+          }
+        }
+      }
+      return;
+    }
     if (!isFileDrag(e)) return;
     e.preventDefault();
     e.stopPropagation();
@@ -196,11 +238,21 @@ export default function Sidebar({
   };
 
   const handleSidebarDragOver = (e: React.DragEvent<HTMLElement>) => {
+    // No folder accepts a drop in the gaps, Projects, or other controls.
+    if (dragging) {
+      setDropTargetId(null);
+      e.dataTransfer.dropEffect = "none";
+      return;
+    }
     if (!isFileDrag(e)) return;
     e.preventDefault();
   };
 
   const handleSidebarDragLeave = (e: React.DragEvent<HTMLElement>) => {
+    if (dragging) {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropTargetId(null);
+      return;
+    }
     if (!isFileDrag(e)) return;
     if (e.currentTarget !== e.target) return;
     e.preventDefault();
@@ -257,10 +309,12 @@ export default function Sidebar({
   };
 
   const refresh = async () => {
+    const request = ++folderRequest.current;
     try {
-      setFolders(await listFolders());
+      const rows = await listFolders();
+      if (request === folderRequest.current) setFolders(rows);
     } catch (err) {
-      handleError(err, "Unable to load folders.");
+      if (request === folderRequest.current) handleError(err, "Unable to load folders.");
     }
   };
   useEffect(() => { refresh(); }, [foldersVersion]);
@@ -381,19 +435,20 @@ export default function Sidebar({
     return map;
   }, [folders]);
 
-  useEffect(() => {
-    // Ensure selected folder path is expanded
-    if (!selectedId) return;
-    const next = new Set(expanded);
-    let current = folderById[selectedId];
+  const expandPath = React.useCallback((parent: string | null | undefined) => {
+    const ancestors: string[] = [];
     const guard = new Set<string>();
-    while (current?.parent_id && !guard.has(current.parent_id)) {
-      next.add(current.parent_id);
-      guard.add(current.parent_id);
-      current = folderById[current.parent_id];
+    while (parent && !guard.has(parent)) {
+      ancestors.push(parent);
+      guard.add(parent);
+      parent = folderById[parent]?.parent_id;
     }
-    setExpanded(next);
-  }, [selectedId, folderById]);
+    if (ancestors.length) setExpanded(prev => new Set([...prev, ...ancestors]));
+  }, [folderById]);
+
+  useEffect(() => {
+    if (selectedId) expandPath(folderById[selectedId]?.parent_id);
+  }, [selectedId, folderById, expandPath]);
 
   const isDescendant = React.useCallback(
     (candidateId: string, targetId: string) => {
@@ -464,16 +519,88 @@ export default function Sidebar({
     return visible;
   }, [folderById, folderPath, folders, query]);
 
-  // Default-expand root folders so they are visible
+  // Open roots on first load, then preserve the user's collapsed branches.
+  const initializedTree = React.useRef(false);
   useEffect(() => {
     const roots = childrenMap["__root"] || [];
-    if (!roots.length) return;
+    if (!roots.length || initializedTree.current) return;
+    initializedTree.current = true;
     setExpanded(prev => {
       const next = new Set(prev);
       roots.forEach(r => next.add(r.id));
       return next;
     });
   }, [childrenMap]);
+
+  const canPlaceFolder = (source: Folder, parent: string | null) => {
+    const current = folderById[source.id];
+    if (!current || (current.parent_id ?? null) !== (source.parent_id ?? null)) return false;
+    if (parent === (source.parent_id ?? null) || parent === source.id) return false;
+    return parent === null || (!!folderById[parent] && !isDescendant(parent, source.id));
+  };
+
+  const parentName = (folder: Folder) =>
+    folder.parent_id && folderById[folder.parent_id] ? folderPath(folderById[folder.parent_id]) : "the root";
+
+  const reparent = async (source: Folder, parent: string | null) => {
+    if (!canMove || !canPlaceFolder(source, parent)) throw new Error("Choose another location for this folder.");
+    setBusy(true);
+    try {
+      const updated = await moveFolder(source, parent);
+      // A list request issued before this PATCH must not undo it on screen.
+      folderRequest.current++;
+      setFolders(rows => rows.map(row => row.id === updated.id ? updated : row));
+      expandPath(parent);
+      if (moveSource) setQuery("");
+      setMoveSource(null);
+      setMoved(updated);
+      onFoldersChanged?.();
+    } catch (err) {
+      if (err instanceof UnauthorizedError) onUnauthorized?.();
+      else void refresh();
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!moved) return;
+    movedLabel.current?.focus({ preventScroll: true });
+    movedLabel.current?.scrollIntoView({ block: "nearest" });
+    const timer = window.setTimeout(() => setMoved(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [moved]);
+
+  useEffect(() => {
+    if (!dragging || scrollDirection || !dropTargetId || expanded.has(dropTargetId) || !childrenMap[dropTargetId]?.length) return;
+    const timer = window.setTimeout(() => setExpanded(prev => new Set(prev).add(dropTargetId)), 600);
+    return () => window.clearTimeout(timer);
+  }, [dragging, scrollDirection, dropTargetId, childrenMap, expanded]);
+
+  // Some browsers stop sending dragover events when the pointer stops moving.
+  useEffect(() => {
+    const nav = navigation.current;
+    if (!dragging || !nav || !scrollDirection) return;
+    const timer = window.setInterval(() => {
+      const before = nav.scrollTop;
+      nav.scrollTop += scrollDirection * 8;
+      if (nav.scrollTop === before) setScrollDirection(0);
+    }, 20);
+    return () => window.clearInterval(timer);
+  }, [dragging, scrollDirection]);
+
+  const scrollWhileDragging = (event: React.DragEvent<HTMLElement>) => {
+    const nav = event.currentTarget;
+    const rect = nav.getBoundingClientRect();
+    if (event.clientY > rect.bottom - 30 && nav.scrollTop + nav.clientHeight < nav.scrollHeight) {
+      setScrollDirection(1);
+    } else if (event.clientY < rect.top + 30 && nav.scrollTop > 0) {
+      setScrollDirection(-1);
+    } else {
+      setScrollDirection(0);
+    }
+  };
 
   const toggleExpand = (id: string) => {
     setExpanded(prev => {
@@ -492,13 +619,20 @@ export default function Sidebar({
     const isSelected = selectedId === folder.id;
     const isOpen = !!query.trim() || expanded.has(folder.id);
     const isDropTarget = dropTargetId === folder.id;
+    const rowClass = [
+      "sidebar-tree-row",
+      isSelected && "is-selected",
+      isDropTarget && "is-drop-target",
+      dragging?.id === folder.id && "is-dragging",
+      moved?.id === folder.id && "is-moved",
+    ].filter(Boolean).join(" ");
     return (
       <div key={folder.id} className="sidebar-tree-node">
         <div
-          className={`sidebar-tree-row ${isSelected ? "is-selected" : ""} ${isDropTarget ? "is-drop-target" : ""}`}
+          className={rowClass}
           style={{ paddingLeft: 10 }}
           onDragOver={capabilities.manageContent ? handleDragOverTarget(folder.id) : undefined}
-          onDrop={capabilities.manageContent ? handleDropFiles(folder.id) : undefined}
+          onDrop={capabilities.manageContent ? handleDrop(folder.id) : undefined}
         >
           {children.length ? (
             <button
@@ -514,6 +648,16 @@ export default function Sidebar({
           )}
           <button
             className="sidebar-tree-label"
+            ref={moved?.id === folder.id ? movedLabel : undefined}
+            draggable={canMove}
+            onDragStart={event => {
+              if (!canMove) { event.preventDefault(); return; }
+              event.dataTransfer.effectAllowed = "move";
+              event.dataTransfer.setData(FOLDER_DRAG_TYPE, folder.id);
+              setDragging(folder);
+              setMoved(null);
+            }}
+            onDragEnd={endDrag}
             onClick={() => onSelect(folder.id)}
             title={folderPath(folder)}
             aria-current={isSelected ? "page" : undefined}
@@ -534,6 +678,13 @@ export default function Sidebar({
                   onClick={() => { close(); startCreate(folder.id); }}
                 >
                   <FolderPlus className="h-4 w-4" /> Subfolder
+                </button>}
+                {capabilities.manageContent && <button
+                  className="sidebar-menu-item"
+                  disabled={!canMove}
+                  onClick={() => { close(); setMoveSource(folder); }}
+                >
+                  <FolderInput className="h-4 w-4" /> Move folder…
                 </button>}
                 {capabilities.manageContent && <button
                   className="sidebar-menu-item"
@@ -653,15 +804,19 @@ export default function Sidebar({
         )}
       </label>
 
-      <nav className="sidebar-navigation" aria-label="Library folders">
+      <nav ref={navigation} className="sidebar-navigation" aria-label="Library folders"
+        onDragOverCapture={dragging ? scrollWhileDragging : undefined}
+        onDragLeave={dragging ? event => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setScrollDirection(0);
+        } : undefined}>
         <button
           className={`sidebar-all-items ${activeView === "library" && !selectedId ? "is-selected" : ""} ${dropTargetId === DROP_ALL_ID ? "is-drop-target" : ""}`}
           onClick={() => onSelect(null)}
           onDragOver={capabilities.manageContent ? handleDragOverTarget(DROP_ALL_ID) : undefined}
-          onDrop={capabilities.manageContent ? handleDropFiles(null) : undefined}
+          onDrop={capabilities.manageContent ? handleDrop(null) : undefined}
         >
           <span className="sidebar-all-icon"><Layers3 className="h-4 w-4" /></span>
-          <span className="flex-1 text-left">All files</span>
+          <span className="flex-1 text-left">{dragging?.parent_id ? "Move to root" : "All files"}</span>
           <span className="sidebar-root-label">ROOT</span>
         </button>
 
@@ -698,6 +853,15 @@ export default function Sidebar({
           )}
         </div>
       </nav>
+
+      <span className="sr-only" role="status">{moved && `Moved ${moved.name} to ${parentName(moved)}.`}</span>
+      {capabilities.manageContent && moveSource && (
+        <FolderMoveDialog movingFolder name={moveSource.name} currentFolderId={moveSource.parent_id}
+          currentFolderName={parentName(moveSource)}
+          options={folderOptions.filter(opt => canPlaceFolder(moveSource, opt.id))}
+          onClose={() => setMoveSource(null)}
+          onConfirm={parent => reparent(moveSource, parent)} />
+      )}
 
       {capabilities.manageContent && creating && (
         <div className="sidebar-editor" role="dialog" aria-label="Create folder">

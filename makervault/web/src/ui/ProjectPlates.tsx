@@ -246,7 +246,7 @@ export default function ProjectPlates({ projectId, onUnauthorized }: Props) {
           if (Date.now() >= handoff.expiresAt) { event.preventDefault(); setMessage("Plate handoff expired. Prepare a fresh link."); }
           setHandoff(null);
         }}>Open in {plateAdapters[slicer]}</a>}</div>
-        <p className="text-xs text-muted">Requires the matching v5.1 workstation bridge. Opens only this saved unsliced plate; the bridge verifies its exact bytes. No printer or print settings are selected automatically. Choose and verify them in your slicer. Links expire within 90 seconds.</p>
+        <p className="text-xs text-muted">Requires the matching v5.2 workstation bridge. Opens only this saved unsliced plate; the bridge verifies its exact bytes. No printer or print settings are selected automatically. Choose and verify them in your slicer. Links expire within 90 seconds.</p>
       </div>}
       {picker && !readOnly && <section className="space-y-3 rounded-lg border border-panel-strong bg-panel p-3" aria-label="Select STL revision">
         <div className="flex flex-wrap gap-2"><label className="min-w-0 flex-1"><span className="text-sm">Search Project items</span><input className={`${input} w-full`} value={query} disabled={!!busy} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") search(); }} /></label>

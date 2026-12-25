@@ -6,12 +6,15 @@ WORKDIR /app
 COPY native-packages.lock ./
 # Gate 13 stable security refresh: exact existing packages, shared by tests/runtime.
 # Signed repository verification stays enabled; never remove packages or run a broad upgrade.
+# Discard build-time logs and ldconfig's auxiliary cache, which record timestamps
+# and inode numbers. Keep the runtime linker cache and the installed package database.
 RUN test -s native-packages.lock \
   && apt-get -o APT::Update::Error-Mode=any -o Acquire::AllowInsecureRepositories=false update \
   && DEBIAN_FRONTEND=noninteractive xargs -r apt-get \
        -o APT::Get::AllowUnauthenticated=false install --yes \
        --no-install-recommends --only-upgrade --no-remove < native-packages.lock \
-  && rm -rf /var/lib/apt/lists/*
+  && rm -rf /var/lib/apt/lists/* \
+  && rm -f /var/log/apt/history.log /var/log/apt/term.log /var/log/dpkg.log /var/cache/ldconfig/aux-cache
 
 COPY requirements-build.lock ./
 # The base image's installer/vendor packages are outside the application lock.
@@ -26,7 +29,7 @@ COPY . .
 ENV DB_URL=sqlite:////tmp/makersvault-test.db \
     FILE_STORAGE=/tmp/makersvault-storage \
     IMPORT_MOUNT_ON_STARTUP=false
-CMD ["python", "-m", "pytest", "-q"]
+CMD ["python", "-m", "pytest", "-q", "-o", "cache_dir=/tmp/pytest-cache"]
 
 FROM base AS runtime
 ARG MAKERSVAULT_VERSION=development
@@ -36,7 +39,7 @@ LABEL org.opencontainers.image.title="MakersVault API" \
   org.opencontainers.image.version="$MAKERSVAULT_VERSION" \
   org.opencontainers.image.revision="$MAKERSVAULT_REVISION" \
   org.opencontainers.image.created="$MAKERSVAULT_CREATED" \
-  org.opencontainers.image.source="https://github.com/GhostLabs-ent/MakersVault"
+  org.opencontainers.image.source="https://github.com/Veylaxis-Systems/MakersVault"
 ENV MAKERSVAULT_VERSION="$MAKERSVAULT_VERSION" \
   MAKERSVAULT_REVISION="$MAKERSVAULT_REVISION"
 COPY docker-entrypoint.sh /usr/local/bin/

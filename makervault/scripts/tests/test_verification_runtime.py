@@ -83,13 +83,13 @@ class RawRestoreAssertions(unittest.TestCase):
 
 
 class PortableAssertions(unittest.TestCase):
-    def test_startup_expectation_changes_only_known_legacy_preview(self):
+    def test_startup_preserves_reconciled_legacy_preview(self):
         before = {"payload": "sha256"}
         for catalog, owner_key in (("artifacts", "id"), ("revisions", "asset_id")):
             before[f"mvault/catalogs/{catalog}.jsonl"] = json.dumps([{
                 owner_key: "asset-prepared", "name": "unchanged", "preview": {
-                    "policy_version": 1, "reason": "embedded_complexity",
-                    "source": "embedded_thumbnail", "status": "skipped_policy"}}], sort_keys=True)
+                    "policy_version": 2, "reason": None,
+                    "source": "embedded_thumbnail", "status": "pending"}}], sort_keys=True)
         expected = lifecycle.expected_started_fixture_members(before)
         self.assertEqual(expected["payload"], before["payload"])
         for catalog in ("artifacts", "revisions"):
@@ -100,7 +100,7 @@ class PortableAssertions(unittest.TestCase):
             restarted["preview"] = original["preview"]
             self.assertEqual(original, restarted)
         # Unexpected source state is not silently accepted as the same transition.
-        before["mvault/catalogs/artifacts.jsonl"] = before["mvault/catalogs/artifacts.jsonl"].replace("embedded_complexity", "timeout")
+        before["mvault/catalogs/artifacts.jsonl"] = before["mvault/catalogs/artifacts.jsonl"].replace('"reason": null', '"reason": "timeout"')
         with self.assertRaises(AssertionError):
             lifecycle.expected_started_fixture_members(before)
 

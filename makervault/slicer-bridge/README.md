@@ -1,4 +1,4 @@
-# MakerVault Bridge
+# MakersVault Bridge
 
 The bridge registers `makersvault-slicer://`, `makersvault-engrave://`, and
 `makersvault-open://`, redeems a short-lived exact-file grant from a paired
@@ -10,9 +10,11 @@ default, and never falls back to the operating-system default file opener.
 
 ## Install
 
-v5.1 is currently local development, not a published release. Use a privately built
-bridge from the matching application revision; a binary from `releases/latest` is
-not evidence that it matches this worktree. Build instructions are below. Running
+Download the matching version's
+binary from the [repository releases](https://github.com/Veylaxis-Systems/MakersVault/releases).
+Choose your OS and processor (`amd64` for x64; `arm64` for ARM64), verify the release
+checksums, and install on the workstation that runs your slicer, not only on the
+Docker server. Build instructions are below. Running
 the binary with no arguments or `--install` copies it to a stable location and
 registers all three protocol handlers (this changes the current workstation):
 
@@ -51,7 +53,8 @@ still paired; repeat the selected local-tool action to receive a fresh grant.
 
 ## Build
 
-Go 1.26 or newer is required.
+The module requires Go 1.26; the December 8 candidate is tested and built with
+Go **1.26.12**. Use the repository's pinned release build for matched artifacts.
 
 Windows:
 
@@ -86,7 +89,7 @@ Native Windows/macOS application launch, macOS signing/notarization and physical
 device qualification remain separate release checks. Cross-compilation and Linux
 container tests are not substitutes for them.
 
-## Make Plate integration (local v5.1 candidate)
+## Make Plate integration
 
 Generated unsliced plates use a separate `generated_plate` role on
 `makersvault-open://open`, accepted only by the built-in Bambu Studio, OrcaSlicer
@@ -106,12 +109,28 @@ The generated artifact is unsliced: **choose and verify the printer, placement,
 units and print settings in your slicer**. No settings, G-code or printer-control
 authority is sent. Local CLI geometry round trips are not desktop UI qualification.
 
-Printer-preset discovery/import foundations remain inactive in production dispatch
-pending native/matched qualification. They use separate explicit local consent and
-scoped metadata-transfer authority, never these download grants or slicer accounts.
-See the [Make Plate runbook](../docs/MAKE_PLATE_RUNBOOK.md) for current evidence and
-remaining release gates. CNC/CAM additions are deferred. This local checkpoint is
-not a published or release-qualified bridge.
+Printer-preset import is available on Windows/Linux for Bambu Studio, OrcaSlicer
+and PrusaSlicer in the current candidate. It has separate explicit local consent
+and metadata-transfer authority; a file-opening grant cannot authorize it. New
+macOS preset discovery, import and refresh are unavailable. See the
+[platform limitations](../docs/KNOWN_LIMITATIONS.md#platform-scope).
+
+## Importing printer presets
+
+1. In MakersVault, open **Settings → Machines**, select **Printer presets** for an
+   active FDM printer, choose the slicer and start an import.
+2. Choose **Open bridge for this request**. Compare the exact vault address,
+   application and matching code on both pages, then approve the request in the vault.
+3. On the bridge page, explicitly approve reading and choose the local source.
+   Select and review the available presets before approving metadata transfer.
+4. Return to MakersVault to review the received geometry and save selected presets
+   to the Machine, or explicitly refresh an existing preset.
+
+The bridge does not write to your slicer profiles or transfer account credentials.
+Unsupported or Flatpak profile layouts require explicit local folder selection.
+Saved snapshots remain usable for planning while the bridge is offline. Importing
+a preset does not connect to a printer or automatically choose that printer when
+opening an exported plate.
 
 ## Configuration
 
@@ -146,7 +165,7 @@ Slicers: `orca`, `bambu`, `prusa`, `superslicer`, `cura`, `ideamaker`,
 
 Engravers: `lightburn` and `ezcad`.
 
-General Gate 8 catalog entries: `freecad` and `inkscape`. The legacy protocols do
+General local applications include `freecad`, `inkscape` and `kicad`. The legacy protocols do
 not invoke these entries. The `makersvault-open://` flow binds the selected
 adapter and content role through browser URL, grant, redemption headers, extension
 check, and local launch.
@@ -154,6 +173,40 @@ check, and local launch.
 If the selected application cannot be found, the bridge records an actionable
 error in its log and does not download or open the file. Custom applications
 must be explicitly configured locally.
+
+### Open in KiCad
+
+Install the bridge that matches the web and API release. Choose **Open in KiCad**
+on a trusted project card or revision. The built-in adapter accepts a ZIP with
+one modern `.kicad_pro` and a matching schematic or board. It validates the
+archive and opens the project file in a new `KiCad-*/project` directory under
+the bridge download directory. Each launch gets its own copy.
+
+The bridge extracts design inputs, local libraries, models and common documents.
+It skips scripts, jobsets and nested archives. Download the original ZIP for all
+files. Save edits to a permanent location before clearing the bridge cache.
+Upload the edited project as a new ZIP in **Version history** to save a revision.
+
+### Linux Flatpak discovery
+
+Explicitly configured commands and native executables take precedence. If no
+native executable is found, the candidate checks user then system installations
+for these fixed application IDs:
+
+| Adapter | Flatpak ID |
+| --- | --- |
+| Bambu Studio | `com.bambulab.BambuStudio` |
+| OrcaSlicer | `com.orcaslicer.OrcaSlicer` |
+| PrusaSlicer | `com.prusa3d.PrusaSlicer` |
+| KiCad | `org.kicad.KiCad` |
+
+Discovery has time/output limits. Slicers use fixed arguments and the document
+portal to forward the downloaded file. KiCad needs its neighboring files, so
+the project directory must already be readable by the Flatpak. The bridge
+does not add filesystem permissions, install apps or authorize profile reads.
+The December 8 check detected the workstation's installed Bambu Studio Flatpak;
+unit checks cover all three IDs and file-handoff arguments. No new interactive
+Flatpak slicer launch was performed in that batch.
 
 ## Logs
 

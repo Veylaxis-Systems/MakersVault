@@ -103,9 +103,27 @@ def test_missing_cached_preview_is_invalidated_once(library):
     assert writes == []
 
 
+def test_old_failed_3mf_is_retried_once_after_converter_update(library, monkeypatch):
+    engine, _thumbs, writes = library
+    monkeypatch.setattr(asset_service, "ensure_model_thumbnail", lambda *_args: None)
+    asset_id, revision_id = seed(library, thumbnail=False, filename="assembly.3mf",
+                                preview_status="failed", preview_reason="invalid_geometry",
+                                preview_policy_version=PREVIEW_POLICY_VERSION - 1)
+    asset_service.backfill_embedded_thumbnails()
+    with Session(engine) as session:
+        for row in [session.get(Asset, asset_id), session.get(ArtifactRevision, revision_id)]:
+            assert row.preview_status == "pending"
+            assert row.preview_reason is None
+            assert row.preview_policy_version == PREVIEW_POLICY_VERSION
+    writes.clear()
+    asset_service.backfill_embedded_thumbnails()
+    assert writes == []
+
+
 @pytest.mark.parametrize("fields", [
     {"preview_status": "failed", "preview_reason": "timeout"},
     {"preview_status": "skipped_policy", "preview_reason": "file_too_large"},
+    {"preview_status": "skipped_policy", "preview_reason": "deferred_too_many_triangles"},
     {"preview_status": "retry_requested"},
     {"preview_status": "pending"},
     {"deleted_at": "2026-01-02T00:00:00Z"},

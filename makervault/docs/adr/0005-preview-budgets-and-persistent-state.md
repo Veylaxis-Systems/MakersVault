@@ -44,9 +44,8 @@ MakersVault treats card previews as derived, bounded, persistent work.
 - Make automatic, on-demand, and disabled modes apply consistently to model and
   LightBurn cards.
 
-The initial defaults are the approved values in
-[Gate 2 owner checkpoint](../evidence/gate-2/OWNER_CHECKPOINT.md). Operators may
-change them through validated integer environment settings. A deliberate policy
+See the [configuration reference](../architecture/CONFIGURATION.md) for preview
+defaults. Operators may change them through validated integer environment settings. A deliberate policy
 version bump may reconsider old policy skips; normal startup must preserve terminal
 outcomes.
 
