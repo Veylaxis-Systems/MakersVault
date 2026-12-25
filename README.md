@@ -2,6 +2,12 @@
   <img src="makervault/docs/images/holiday-logo.png" width="540" alt="MakersVault holiday logo" />
 </p>
 
+<p align="center">
+  <a href="https://buymeacoffee.com/supportw0?new=1">
+    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee" />
+  </a>
+</p>
+
 [![Status: stable](https://img.shields.io/badge/status-stable-brightgreen)](https://github.com/Veylaxis-Systems/MakersVault/releases)
 [![Version 5.2.0](https://img.shields.io/badge/version-5.2.0-blue)](https://github.com/Veylaxis-Systems/MakersVault/releases/tag/v5.2.0)
 ![Docker Pulls](https://img.shields.io/docker/pulls/shotgunwilly555/makersvault-web)
